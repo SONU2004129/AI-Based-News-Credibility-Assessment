@@ -1,0 +1,37 @@
+% =============================================================================
+% SECTION 3: RESEARCH GAP AND FORMAL HYPOTHESES
+% =============================================================================
+
+\section{Research Gap and Formal Hypotheses}
+\label{sec:research_gap}
+
+\subsection{Identified Research Gap}
+While multi-source fact-checking and automated claim verification have advanced substantially through deep transformer representations, current literature exhibits a critical methodological gap:
+\begin{quote}
+\textit{Existing multi-source verification approaches aggregate retrieved evidence documents under the assumption of mutual independence, but the extent to which heuristic source-dependency and redundancy modeling improves credibility estimation remains insufficiently established on empirical benchmarks.}
+\end{quote}
+
+Specifically:
+\begin{enumerate}
+    \item \textbf{Redundancy Blindness}: Systems rarely distinguish between ten independent news outlets reporting identical facts versus ten regional republishers syndicating a single wire report.
+    \item \textbf{Uncertainty Neglect}: Cross-source disagreements and direct contradictions between retrieved articles are seldom formalized as explicit signals to modulate prediction confidence and calibrate credibility scores.
+    \item \textbf{Confounding in Evaluation}: Prior studies that fine-tune large language models simultaneously with aggregation mechanisms confound encoder adaptation with fusion strategy, obscuring whether improvements stem from the aggregation logic or representation shifts.
+\end{enumerate}
+
+\subsection{Pre-Registered Research Questions}
+We formulate four primary research questions:
+\begin{itemize}
+    \item \textbf{RQ1 (Multi-Source Benefit)}: Does incorporating multiple retrieved news articles significantly improve credibility assessment accuracy over evaluating claim text alone?
+    \item \textbf{RQ2 (Source Independence Weighting)}: Does an evidence fusion mechanism weighted by pairwise source independence outperform naive uniform pooling on the same evidence set?
+    \item \textbf{RQ3 (Contradiction Modeling)}: Does cross-document contradiction detection provide an effective signal for credibility assessment and confidence calibration?
+    \item \textbf{RQ4 (Probability Calibration)}: Does post-hoc temperature scaling produce reliable credibility probabilities with reduced Expected Calibration Error?
+\end{itemize}
+
+\subsection{Formal Hypotheses}
+We define two core testable hypotheses:
+\begin{itemize}
+    \item \textbf{Hypothesis $H_1$ (Independence Weighting)}: A credibility estimator incorporating source-independence weights $\bar{w}_i$ achieves higher Macro-F1 and lower Brier score than a baseline using relevance-only attention ($A_4 > A_2$).
+    \item \textbf{Hypothesis $H_2$ (Contradiction Complementarity)}: Adding pairwise contradiction scores $\kappa_c$ to the evidence representation improves classification discrimination and probability calibration over relevance-only aggregation ($A_3 > A_2$ and $A_{4b} > A_4$).
+\end{itemize}
+
+Following strict scientific reporting standards, the outcomes of $H_1$ and $H_2$ are treated as empirical hypotheses to be tested, with null or negative findings documented without post-hoc rationalization.

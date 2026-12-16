@@ -1,0 +1,38 @@
+% =============================================================================
+% SECTION 4: PROBLEM FORMULATION
+% =============================================================================
+
+\section{Problem Formulation}
+\label{sec:problem_formulation}
+
+\subsection{Input and Output Space}
+Let $c$ denote a news claim characterized by its textual statement $q_c$, a ground-truth veracity label $y_c \in \{0, 1\}$ (where $1$ denotes credible/true and $0$ denotes not credible/false), and a set of $N$ retrieved evidence documents:
+\begin{equation}
+\mathcal{A}_c = \{a_1, a_2, \dots, a_N\}
+\end{equation}
+Each retrieved article $a_i \in \mathcal{A}_c$ is associated with:
+\begin{itemize}
+    \item $\text{text}(a_i)$: the raw body text of the article.
+    \item $t_i \in \mathbb{R}$: the publication timestamp (Unix epoch).
+    \item $s_i \in \mathcal{S}$: the publishing source outlet or domain (e.g., \texttt{nytimes.com}).
+\end{itemize}
+
+The objective of the system is to estimate a continuous credibility score:
+\begin{equation}
+\hat{y} = f(c, \mathcal{A}_c) \in [0, 1]
+\end{equation}
+where $\hat{y} \rightarrow 1$ reflects high credibility and $\hat{y} \rightarrow 0$ reflects low credibility. 
+
+\subsection{Post-Hoc Probability Calibration}
+The raw sigmoid prediction $\hat{y}$ is not assumed to be a calibrated probability by construction. Following Guo et al.~\cite{guo2017calibration}, post-hoc temperature scaling is applied on validation partition logits:
+\begin{equation}
+\hat{y}_\text{cal} = \sigma\left(\frac{\text{logit}(\hat{y})}{T}\right) = \frac{1}{1 + \exp(-\text{logit}(\hat{y})/T)}
+\end{equation}
+where $T > 0$ is a scalar temperature parameter optimized via L-BFGS to minimize Negative Log-Likelihood (NLL). Calibration quality is evaluated empirically using Expected Calibration Error (ECE) and Brier score.
+
+\subsection{Uncertainty Estimation}
+In addition to point estimates, the system outputs a composite uncertainty value $u \in [0, 1]$ combining epistemic cross-source contradiction and aleatoric prediction entropy:
+\begin{equation}
+u = \lambda_1 \cdot u_\text{contradiction} + \lambda_2 \cdot u_\text{entropy}
+\end{equation}
+where $u_\text{contradiction} = \kappa_c \in [0, 1]$ is the global pairwise contradiction score, $u_\text{entropy} = 1 - |2\hat{y}_\text{cal} - 1| \in [0, 1]$, and $\lambda_1 = 0.6, \lambda_2 = 0.4$ ($\lambda_1 + \lambda_2 = 1$).

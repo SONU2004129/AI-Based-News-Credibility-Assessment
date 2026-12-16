@@ -1,0 +1,18 @@
+% =============================================================================
+% SECTION 11: THREATS TO VALIDITY
+% =============================================================================
+
+\section{Threats to Validity}
+\label{sec:threats_to_validity}
+
+\subsection{Internal Validity}
+Internal validity concerns whether observed differences arise from the evaluated mechanisms rather than experimental artifacts or data leakage. We conducted an automated partition audit confirming zero claim overlap between train, validation, and test splits. Encoders remained frozen across all ablations, ensuring identical input representations. Temperature scaling was strictly optimized on validation logits, and all test predictions were evaluated after calibration without feedback into training.
+
+\subsection{External Validity}
+External validity addresses the generalizability of our findings to real-world news ecosystems. Our evaluation is grounded in 1,800 claims across political fact-checking (MultiFC) and breaking rumor reporting (Emergent). However, domain shifts, emerging news topics, multimodal misinformation (memes, manipulated imagery), and non-English reporting may exhibit different evidence structures that require specialized modeling.
+
+\subsection{Construct Validity}
+Construct validity evaluates whether our operational metrics accurately reflect theoretical constructs. While source independence in journalism involves complex editorial relationships and wire subscriptions, our proxy operationalizes independence through lead-sentence semantic similarity and domain matching. Similarly, contradiction is operationalized via sentence-level NLI max-pooling, which may overlook implicit or pragmatic cross-document conflicts.
+
+\subsection{Statistical Validity}
+Statistical validity concerns the robustness of our conclusions against sample variance and false positive discovery. To mitigate type-I error inflation from multiple hypothesis testing, we pre-registered six hypothesis tests (T1–T6) and applied Bonferroni correction ($\alpha = 0.0083$). Non-parametric bootstrap resampling ($B = 10{,}000$) was employed to estimate 95\% confidence intervals for all reported metrics.

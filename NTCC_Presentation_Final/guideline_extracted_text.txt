@@ -1,0 +1,9 @@
+﻿=== SLIDE 1 ===
+Click to Add NTCC Project TitleDepartment:Section:Batch:
+Presenter Name:
+
+=== SLIDE 2 ===
+Dear Presenter,Please find below some important guidelines for the oral presentation at NTCC vivaA. Duration of presentation would be 10 (min presentation) + 2 (min Q&A) with total time not exceeding 15 min.B. Please be present during the entire technical session in which your presentation is scheduled.C. Please ensure that your mic and video is muted except while you are presenting.D. The content of the ppt should be as below (kindly use the template provided by organizers)1.Title Page2. Presentation Layout/ Content3. Problem Statement4. Existing Solutions (max 3 slides)5. Proposed work (max 3 slides)6. Result & discussions (max 3 slides)
+
+=== SLIDE 3 ===
+

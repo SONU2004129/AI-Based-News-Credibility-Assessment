@@ -1,0 +1,16 @@
+% =============================================================================
+% SECTION 10: LIMITATIONS
+% =============================================================================
+
+\section{Limitations}
+\label{sec:limitations}
+
+We acknowledge several important limitations of this study:
+
+\begin{enumerate}
+    \item \textbf{Absence of Ground-Truth Article Timestamps}: Public benchmark datasets (MultiFC and Emergent) do not preserve exact publication timestamps for search-retrieved evidence documents. The temporal proximity component ($\phi_\text{tmp}$) was forced to default to $0.5$ (DEC-012), limiting the independence proxy to semantic and domain signals.
+    \item \textbf{Heuristic Redundancy vs. True Provenance}: The pairwise similarity function $\phi(a_i, a_j)$ models surface textual redundancy rather than ground-truth journalistic syndication, wire licensing agreements, or citation chains.
+    \item \textbf{Frozen Encoder Representation Bottleneck}: To ensure that ablation comparisons cleanly reflected aggregation mechanics rather than encoder fine-tuning shifts (C-4), transformer encoders were kept completely frozen. Fine-tuning the full transformer backbone end-to-end could potentially extract richer discriminative features.
+    \item \textbf{Historical Web Retrieval Constraints}: Evaluating historical claims against live web APIs (such as GDELT) is hindered by severe URL decay ($>78\%$ dead links) and dynamic paywalls, necessitating reliance on curated benchmark evidence sets.
+    \item \textbf{Binary Credibility Formulation}: The binary classification framing ($y \in \{0, 1\}$) collapses nuanced intermediate verdicts (such as \textit{Half-True} or \textit{Unproven}) into an excluded category, which simplifies evaluation but omits partially true claims.
+\end{enumerate}

@@ -1,0 +1,32 @@
+% =============================================================================
+% CHAPTER 8: FUTURE SCOPE AND EXTENSIONS
+% =============================================================================
+
+\chapter{Future Scope and Extensions}
+\label{chap:future_scope}
+
+Building on our findings and identified constraints, this chapter outlines several promising directions for advancing multi-source credibility systems.
+
+\section{Causal Provenance and Citation Lineage Modeling}
+\label{sec:future_provenance}
+Future work should move from heuristic text similarity toward supervised causal provenance modeling. Curating datasets with explicit journalistic attribution annotations (such as wire credit tags, direct quotes, and inline hyperlink trees) will allow graph neural networks (GNNs) to reconstruct the actual diffusion tree of news stories, separating genuine investigative reporting from syndicated republishing.
+
+\section{Temporal-Aware Fact-Checking Benchmarks}
+\label{sec:future_temporal}
+Validating temporal independence functions requires next-generation fact-checking corpora with verified, minute-level ISO article timestamps. Standardized temporal metadata will enable models to track the lifecycle of breaking rumors as they evolve from early speculative tweets to verified news dispatches.
+
+\section{End-to-End Differentiable Fusion}
+\label{sec:future_e2e}
+While freezing transformer encoders was necessary to isolate aggregation mechanics in this study, future research could explore end-to-end differentiable architectures. Propagating loss gradients through both the transformer encoders and the aggregation attention layers could allow encoders to learn fine-grained distinctions between content redundancy and factual corroboration.
+
+\section{Multilingual and Regional Language Verification}
+\label{sec:future_multilingual}
+Deploying multi-source verification across multilingual environments (such as Hindi, Bengali, Tamil, and regional social messaging networks) represents an urgent practical need. Integrating multilingual encoders like XLM-RoBERTa and IndicBERT into the pipeline will allow cross-lingual evidence retrieval and verification across regional language boundaries.
+
+\section{Multimodal Evidence Verification}
+\label{sec:future_multimodal}
+Misinformation campaigns increasingly deploy AI-generated imagery, out-of-context video footage, and synthetic audio. Extending cross-encoder contradiction detection to cross-modal verification (using vision-language models to detect image-caption conflicts or out-of-context footage reuse) is a vital next step.
+
+\section{Interactive Decision Dashboards for Journalists}
+\label{sec:future_interfaces}
+Rather than operating as opaque binary predictors, veracity models should be deployed as interactive assistant tools for newsrooms. Feeding calibrated probabilities ($\hat{y}_\text{cal}$), contradiction matrices ($\tilde{\mathbf{K}}$), and composite uncertainty metrics ($u$) into editorial dashboards will give human fact-checkers clear, interpretable signals to guide their investigative reporting.

@@ -1,0 +1,415 @@
+{
+  "module": "M4: Contradiction Detection",
+  "model": "cross-encoder/nli-deberta-v3-large",
+  "total_claims_processed": 1800,
+  "n_less_than_2_claims": 24,
+  "n_ge_2_claims": 1776,
+  "total_processing_time_sec": 7907.9,
+  "overall_kappa_stats": {
+    "count": 1800,
+    "mean": 0.7119,
+    "std": 0.2945,
+    "median": 0.8202,
+    "min": 0.0,
+    "max": 1.0,
+    "q25": 0.6515,
+    "q75": 0.918,
+    "histogram": {
+      "[0.00, 0.10)": 165,
+      "[0.10, 0.20)": 52,
+      "[0.20, 0.30)": 48,
+      "[0.30, 0.40)": 37,
+      "[0.40, 0.50)": 32,
+      "[0.50, 0.60)": 61,
+      "[0.60, 0.70)": 146,
+      "[0.70, 0.80)": 284,
+      "[0.80, 0.90)": 431,
+      "[0.90, 1.00)": 544
+    }
+  },
+  "multi_article_kappa_stats": {
+    "count": 1776,
+    "mean": 0.7215,
+    "std": 0.2845,
+    "median": 0.8236,
+    "min": 0.0,
+    "max": 1.0,
+    "q25": 0.6607,
+    "q75": 0.9198,
+    "histogram": {
+      "[0.00, 0.10)": 141,
+      "[0.10, 0.20)": 52,
+      "[0.20, 0.30)": 48,
+      "[0.30, 0.40)": 37,
+      "[0.40, 0.50)": 32,
+      "[0.50, 0.60)": 61,
+      "[0.60, 0.70)": 146,
+      "[0.70, 0.80)": 284,
+      "[0.80, 0.90)": 431,
+      "[0.90, 1.00)": 544
+    }
+  },
+  "multifc_multi_art_kappa_stats": {
+    "count": 1499,
+    "mean": 0.8262,
+    "std": 0.1407,
+    "median": 0.8587,
+    "min": 0.0385,
+    "max": 1.0,
+    "q25": 0.7523,
+    "q75": 0.9326,
+    "histogram": {
+      "[0.00, 0.10)": 1,
+      "[0.10, 0.20)": 2,
+      "[0.20, 0.30)": 7,
+      "[0.30, 0.40)": 15,
+      "[0.40, 0.50)": 20,
+      "[0.50, 0.60)": 57,
+      "[0.60, 0.70)": 143,
+      "[0.70, 0.80)": 283,
+      "[0.80, 0.90)": 429,
+      "[0.90, 1.00)": 542
+    }
+  },
+  "emergent_multi_art_kappa_stats": {
+    "count": 277,
+    "mean": 0.1552,
+    "std": 0.1788,
+    "median": 0.0976,
+    "min": 0.0,
+    "max": 0.9989,
+    "q25": 0.0024,
+    "q75": 0.2485,
+    "histogram": {
+      "[0.00, 0.10)": 140,
+      "[0.10, 0.20)": 50,
+      "[0.20, 0.30)": 41,
+      "[0.30, 0.40)": 22,
+      "[0.40, 0.50)": 12,
+      "[0.50, 0.60)": 4,
+      "[0.60, 0.70)": 3,
+      "[0.70, 0.80)": 1,
+      "[0.80, 0.90)": 2,
+      "[0.90, 1.00)": 2
+    }
+  },
+  "true_claims_multi_art_kappa_stats": {
+    "count": 708,
+    "mean": 0.7371,
+    "std": 0.2407,
+    "median": 0.806,
+    "min": 0.0,
+    "max": 1.0,
+    "q25": 0.6778,
+    "q75": 0.8981,
+    "histogram": {
+      "[0.00, 0.10)": 40,
+      "[0.10, 0.20)": 9,
+      "[0.20, 0.30)": 11,
+      "[0.30, 0.40)": 13,
+      "[0.40, 0.50)": 15,
+      "[0.50, 0.60)": 32,
+      "[0.60, 0.70)": 83,
+      "[0.70, 0.80)": 141,
+      "[0.80, 0.90)": 189,
+      "[0.90, 1.00)": 175
+    }
+  },
+  "false_claims_multi_art_kappa_stats": {
+    "count": 951,
+    "mean": 0.7867,
+    "std": 0.2316,
+    "median": 0.8679,
+    "min": 0.0,
+    "max": 0.9999,
+    "q25": 0.7355,
+    "q75": 0.9413,
+    "histogram": {
+      "[0.00, 0.10)": 25,
+      "[0.10, 0.20)": 22,
+      "[0.20, 0.30)": 25,
+      "[0.30, 0.40)": 20,
+      "[0.40, 0.50)": 16,
+      "[0.50, 0.60)": 27,
+      "[0.60, 0.70)": 63,
+      "[0.70, 0.80)": 143,
+      "[0.80, 0.90)": 241,
+      "[0.90, 1.00)": 369
+    }
+  },
+  "top_5_highest_contradiction_claims": [
+    {
+      "claim_id": "pomt-10266",
+      "dataset": "multifc",
+      "label": 1,
+      "n_articles": 2,
+      "kappa_c": 0.999963,
+      "claim_text": "More than 12,500 service men and women have been discharged on the basis of sexual orientation since the Don't Ask, Don'"
+    },
+    {
+      "claim_id": "pomt-11068",
+      "dataset": "multifc",
+      "label": 0,
+      "n_articles": 9,
+      "kappa_c": 0.999935,
+      "claim_text": "Busted: Obama is holding secret meetings to overtake the White House"
+    },
+    {
+      "claim_id": "pomt-04945",
+      "dataset": "multifc",
+      "label": 0,
+      "n_articles": 7,
+      "kappa_c": 0.999913,
+      "claim_text": "Says PolitiFact \"validated and independently documented\" its \"criminal history\" claims about Adan Ballesteros."
+    },
+    {
+      "claim_id": "pomt-12022",
+      "dataset": "multifc",
+      "label": 0,
+      "n_articles": 9,
+      "kappa_c": 0.999878,
+      "claim_text": "U.S. comedian Kevin Hart in critical condition after gory car crash."
+    },
+    {
+      "claim_id": "pomt-11945",
+      "dataset": "multifc",
+      "label": 0,
+      "n_articles": 9,
+      "kappa_c": 0.999855,
+      "claim_text": "Jason Aldean gig canceled after he sells out to liberals on ‘SNL’."
+    }
+  ],
+  "top_5_lowest_contradiction_claims": [
+    {
+      "claim_id": "emergent-f44f2ea0-9cd3-11e4-bf59-1bb8b99952ce",
+      "dataset": "emergent",
+      "label": null,
+      "n_articles": 2,
+      "kappa_c": 2e-05,
+      "claim_text": "A man caught stealing women's underwear was forced to wear it and walk around in public"
+    },
+    {
+      "claim_id": "emergent-0fe84c40-9ffa-11e4-a353-5b831fe927be",
+      "dataset": "emergent",
+      "label": null,
+      "n_articles": 2,
+      "kappa_c": 1.6e-05,
+      "claim_text": "Mob Strips Adulterous Woman"
+    },
+    {
+      "claim_id": "emergent-557db830-c28c-11e4-8747-5b024dd6dd6c",
+      "dataset": "emergent",
+      "label": null,
+      "n_articles": 2,
+      "kappa_c": 1.5e-05,
+      "claim_text": "Apple will sell 24 million Apple Watches in the first nine months"
+    },
+    {
+      "claim_id": "emergent-19acfe50-c382-11e4-9435-a96703525a9e",
+      "dataset": "emergent",
+      "label": 1,
+      "n_articles": 2,
+      "kappa_c": 1.3e-05,
+      "claim_text": "Apple will release iOS 8.2 on March 9"
+    },
+    {
+      "claim_id": "emergent-5a4ffdb0-c371-11e4-9435-a96703525a9e",
+      "dataset": "emergent",
+      "label": null,
+      "n_articles": 2,
+      "kappa_c": 8e-06,
+      "claim_text": "Apple will offer custom engraving on the Apple Watch"
+    }
+  ],
+  "sample_5_claims_contradiction_matrices": [
+    {
+      "claim_id": "pomt-10266",
+      "dataset": "multifc",
+      "label": 1,
+      "claim_text": "More than 12,500 service men and women have been discharged on the basis of sexual orientation since the Don't Ask, Don'",
+      "n_articles": 2,
+      "kappa_c": 0.999963,
+      "K_sym_matrix": [
+        [
+          0.0,
+          0.9999634623527527
+        ],
+        [
+          0.9999634623527527,
+          0.0
+        ]
+      ]
+    },
+    {
+      "claim_id": "pomt-11068",
+      "dataset": "multifc",
+      "label": 0,
+      "claim_text": "Busted: Obama is holding secret meetings to overtake the White House",
+      "n_articles": 9,
+      "kappa_c": 0.999935,
+      "K_sym_matrix": [
+        [
+          0.0,
+          0.9997996687889099,
+          0.9998737573623657,
+          0.9999744296073914,
+          0.999917209148407,
+          0.9999323487281799,
+          0.9997841119766235,
+          0.9998083710670471,
+          0.99991375207901
+        ],
+        [
+          0.9997996687889099,
+          0.0,
+          0.9999504089355469,
+          0.99997478723526,
+          0.9999438524246216,
+          0.999954104423523,
+          0.9998565912246704,
+          0.9999135732650757,
+          0.9998785257339478
+        ],
+        [
+          0.9998737573623657,
+          0.9999504089355469,
+          0.0,
+          0.9999755620956421,
+          0.9999685287475586,
+          0.9999648332595825,
+          0.9999668598175049,
+          0.9999679327011108,
+          0.9999608993530273
+        ],
+        [
+          0.9999744296073914,
+          0.99997478723526,
+          0.9999755620956421,
+          0.0,
+          0.9999800324440002,
+          0.9999653100967407,
+          0.999973714351654,
+          0.9999715089797974,
+          0.9999729990959167
+        ],
+        [
+          0.999917209148407,
+          0.9999438524246216,
+          0.9999685287475586,
+          0.9999800324440002,
+          0.0,
+          0.999970018863678,
+          0.9998974800109863,
+          0.9999645948410034,
+          0.9999760985374451
+        ]
+      ]
+    },
+    {
+      "claim_id": "pomt-13109",
+      "dataset": "multifc",
+      "label": 0,
+      "claim_text": "I have tremendous support from women.",
+      "n_articles": 10,
+      "kappa_c": 0.823462,
+      "K_sym_matrix": [
+        [
+          0.0,
+          0.9997580051422119,
+          0.9996837377548218,
+          0.9997274875640869,
+          0.9990431070327759,
+          0.5326844453811646,
+          0.9941467642784119,
+          0.9998780488967896,
+          0.2876591086387634,
+          0.9995094537734985
+        ],
+        [
+          0.9997580051422119,
+          0.0,
+          0.9909870624542236,
+          0.9982246160507202,
+          0.9998764991760254,
+          0.999254584312439,
+          0.9991044998168945,
+          0.9997075796127319,
+          0.9979811906814575,
+          0.9998371601104736
+        ],
+        [
+          0.9996837377548218,
+          0.9909870624542236,
+          0.0,
+          0.005118937697261572,
+          0.999781608581543,
+          0.011978416703641415,
+          0.005539918318390846,
+          0.9996468424797058,
+          0.9982856512069702,
+          0.8773812651634216
+        ],
+        [
+          0.9997274875640869,
+          0.9982246160507202,
+          0.005118937697261572,
+          0.0,
+          0.8670340180397034,
+          0.502938985824585,
+          0.8262181282043457,
+          0.9997944235801697,
+          0.9991436004638672,
+          0.5394681692123413
+        ],
+        [
+          0.9990431070327759,
+          0.9998764991760254,
+          0.999781608581543,
+          0.8670340180397034,
+          0.0,
+          0.9998521208763123,
+          0.5846314430236816,
+          0.9995949268341064,
+          0.9946235418319702,
+          0.9999161958694458
+        ]
+      ]
+    },
+    {
+      "claim_id": "emergent-19acfe50-c382-11e4-9435-a96703525a9e",
+      "dataset": "emergent",
+      "label": 1,
+      "claim_text": "Apple will release iOS 8.2 on March 9",
+      "n_articles": 2,
+      "kappa_c": 1.3e-05,
+      "K_sym_matrix": [
+        [
+          0.0,
+          1.2633681762963533e-05
+        ],
+        [
+          1.2633681762963533e-05,
+          0.0
+        ]
+      ]
+    },
+    {
+      "claim_id": "emergent-5a4ffdb0-c371-11e4-9435-a96703525a9e",
+      "dataset": "emergent",
+      "label": null,
+      "claim_text": "Apple will offer custom engraving on the Apple Watch",
+      "n_articles": 2,
+      "kappa_c": 8e-06,
+      "K_sym_matrix": [
+        [
+          0.0,
+          7.500547326344531e-06
+        ],
+        [
+          7.500547326344531e-06,
+          0.0
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "diagnostic_summary": {
+    "total_claims": 1800,
+    "multifc_claims": 1500,
+    "emergent_claims": 300,
+    "hyperparameters_locked": {
+      "beta_1_semantic": 0.5,
+      "beta_2_temporal": 0.3,
+      "beta_3_outlet": 0.2,
+      "tau_seconds": 3600.0,
+      "epsilon_floor": 0.01
+    }
+  },
+  "overall": {
+    "subset_name": "Overall (MultiFC + Emergent)",
+    "total_claims": 1800,
+    "total_evidence_items": 16482,
+    "valid_timestamp_items": 0,
+    "valid_timestamp_percentage": 0.0,
+    "missing_timestamp_items": 16482,
+    "missing_timestamp_percentage": 100.0,
+    "claims_all_timestamps_missing": 1800,
+    "claims_all_timestamps_missing_percentage": 100.0,
+    "claims_with_some_valid_timestamps": 0,
+    "non_first_evidence_items": 14682,
+    "wi_equals_05_fallback_count": 14682,
+    "wi_equals_05_fallback_percentage": 100.0,
+    "wi_differs_from_05_count": 0,
+    "wi_differs_from_05_percentage": 0.0,
+    "first_article_count_w1_equals_1": 1800,
+    "w1_dominant_claims_2x_avg_count": 0,
+    "w1_dominant_claims_2x_avg_percentage": 0.0,
+    "w1_dominant_claims_ge_03_count": 109,
+    "w1_dominant_claims_ge_03_percentage": 6.06,
+    "total_pairs_evaluated": 75691,
+    "phi_sem_distribution": {
+      "mean": 0.792,
+      "std": 0.0924,
+      "median": 0.8008,
+      "min": 0.4485,
+      "max": 1.0,
+      "q25": 0.73,
+      "q75": 0.8614
+    },
+    "phi_tmp_distribution": {
+      "mean": 0.5,
+      "std": 0.0,
+      "median": 0.5,
+      "min": 0.5,
+      "max": 0.5,
+      "q25": 0.5,
+      "q75": 0.5
+    },
+    "phi_out_distribution": {
+      "mean": 0.0303,
+      "std": 0.1714,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "q25": 0.0,
+      "q75": 0.0
+    },
+    "w_raw_distribution": {
+      "mean": 0.5546,
+      "std": 0.156,
+      "median": 0.5,
+      "min": 0.5,
+      "max": 1.0,
+      "q25": 0.5,
+      "q75": 0.5
+    },
+    "w_bar_distribution": {
+      "mean": 0.1092,
+      "std": 0.0602,
+      "median": 0.1,
+      "min": 0.0196,
+      "max": 1.0,
+      "q25": 0.0909,
+      "q75": 0.1
+    }
+  },
+  "multifc": {
+    "subset_name": "MultiFC (PolitiFact)",
+    "total_claims": 1500,
+    "total_evidence_items": 13887,
+    "valid_timestamp_items": 0,
+    "valid_timestamp_percentage": 0.0,
+    "missing_timestamp_items": 13887,
+    "missing_timestamp_percentage": 100.0,
+    "claims_all_timestamps_missing": 1500,
+    "claims_all_timestamps_missing_percentage": 100.0,
+    "claims_with_some_valid_timestamps": 0,
+    "non_first_evidence_items": 12387,
+    "wi_equals_05_fallback_count": 12387,
+    "wi_equals_05_fallback_percentage": 100.0,
+    "wi_differs_from_05_count": 0,
+    "wi_differs_from_05_percentage": 0.0,
+    "first_article_count_w1_equals_1": 1500,
+    "w1_dominant_claims_2x_avg_count": 0,
+    "w1_dominant_claims_2x_avg_percentage": 0.0,
+    "w1_dominant_claims_ge_03_count": 13,
+    "w1_dominant_claims_ge_03_percentage": 0.87,
+    "total_pairs_evaluated": 57777,
+    "phi_sem_distribution": {
+      "mean": 0.7756,
+      "std": 0.0909,
+      "median": 0.7811,
+      "min": 0.4485,
+      "max": 1.0,
+      "q25": 0.7142,
+      "q75": 0.843
+    },
+    "phi_tmp_distribution": {
+      "mean": 0.5,
+      "std": 0.0,
+      "median": 0.5,
+      "min": 0.5,
+      "max": 0.5,
+      "q25": 0.5,
+      "q75": 0.5
+    },
+    "phi_out_distribution": {
+      "mean": 0.0366,
+      "std": 0.1878,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "q25": 0.0,
+      "q75": 0.0
+    },
+    "w_raw_distribution": {
+      "mean": 0.554,
+      "std": 0.1552,
+      "median": 0.5,
+      "min": 0.5,
+      "max": 1.0,
+      "q25": 0.5,
+      "q75": 0.5
+    },
+    "w_bar_distribution": {
+      "mean": 0.108,
+      "std": 0.0339,
+      "median": 0.1,
+      "min": 0.0909,
+      "max": 1.0,
+      "q25": 0.0909,
+      "q75": 0.1
+    }
+  },
+  "emergent": {
+    "subset_name": "Emergent",
+    "total_claims": 300,
+    "total_evidence_items": 2595,
+    "valid_timestamp_items": 0,
+    "valid_timestamp_percentage": 0.0,
+    "missing_timestamp_items": 2595,
+    "missing_timestamp_percentage": 100.0,
+    "claims_all_timestamps_missing": 300,
+    "claims_all_timestamps_missing_percentage": 100.0,
+    "claims_with_some_valid_timestamps": 0,
+    "non_first_evidence_items": 2295,
+    "wi_equals_05_fallback_count": 2295,
+    "wi_equals_05_fallback_percentage": 100.0,
+    "wi_differs_from_05_count": 0,
+    "wi_differs_from_05_percentage": 0.0,
+    "first_article_count_w1_equals_1": 300,
+    "w1_dominant_claims_2x_avg_count": 0,
+    "w1_dominant_claims_2x_avg_percentage": 0.0,
+    "w1_dominant_claims_ge_03_count": 96,
+    "w1_dominant_claims_ge_03_percentage": 32.0,
+    "total_pairs_evaluated": 17914,
+    "phi_sem_distribution": {
+      "mean": 0.8449,
+      "std": 0.0761,
+      "median": 0.8558,
+      "min": 0.4982,
+      "max": 1.0,
+      "q25": 0.8038,
+      "q75": 0.8988
+    },
+    "phi_tmp_distribution": {
+      "mean": 0.5,
+      "std": 0.0,
+      "median": 0.5,
+      "min": 0.5,
+      "max": 0.5,
+      "q25": 0.5,
+      "q75": 0.5
+    },
+    "phi_out_distribution": {
+      "mean": 0.0099,
+      "std": 0.0989,
+      "median": 0.0,
+      "min": 0.0,
+      "max": 1.0,
+      "q25": 0.0,
+      "q75": 0.0
+    },
+    "w_raw_distribution": {
+      "mean": 0.5578,
+      "std": 0.1599,
+      "median": 0.5,
+      "min": 0.5,
+      "max": 1.0,
+      "q25": 0.5,
+      "q75": 0.5
+    },
+    "w_bar_distribution": {
+      "mean": 0.1156,
+      "std": 0.1297,
+      "median": 0.0833,
+      "min": 0.0196,
+      "max": 1.0,
+      "q25": 0.05,
+      "q75": 0.125
+    }
+  }
+}

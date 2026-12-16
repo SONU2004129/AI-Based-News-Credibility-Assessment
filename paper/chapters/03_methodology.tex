@@ -1,0 +1,175 @@
+% =============================================================================
+% CHAPTER 3: METHODOLOGY
+% =============================================================================
+
+\chapter{Methodology}
+\label{chap:methodology}
+
+This chapter details the design of our modular framework for automated news credibility assessment. The pipeline is divided into six discrete stages (Modules M1 through M6), engineered to ingest raw news claims, retrieve and filter supporting evidence, quantify pairwise source redundancy and narrative conflict, and output a calibrated credibility probability alongside explicit uncertainty bounds.
+
+\section{System Architecture Overview}
+\label{sec:meth_overview}
+Fig.~\ref{fig:arch_pipeline} illustrates the end-to-end dataflow across the six pipeline stages.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig1_pipeline_architecture.png}
+\caption{End-to-End Modular System Architecture across Modules M1–M6.}
+\label{fig:arch_pipeline}
+\end{figure*}
+
+The pipeline processes each input query through the following steps:
+\begin{enumerate}
+    \item \textbf{M1 (Evidence Retrieval \& Cleaning)}: Extracts readable text from retrieved URLs, removes near-duplicate articles, and ranks informative passages using BM25.
+    \item \textbf{M2 (Contextual Text Encoding)}: Generates dense claim-evidence interaction representations ($\mathbf{h}_c, \mathbf{h}_i$) with RoBERTa and semantic sentence embeddings ($\hat{\mathbf{e}}_c, \hat{\mathbf{e}}_i$) with Sentence-BERT.
+    \item \textbf{M3 (Source Independence Proxy)}: Computes pairwise non-independence scores $\phi(a_i, a_j)$ using semantic similarity, temporal proximity, and domain overlap, deriving normalized independence weights $\bar{w}_i$.
+    \item \textbf{M4 (NLI Contradiction Detection)}: Evaluates pairwise sentence-level cross-document conflict using a DeBERTa-v3 cross-encoder, yielding a scalar contradiction index $\kappa_c \in [0, 1]$.
+    \item \textbf{M5 (Evidence Aggregation)}: Modulates relevance attention with independence weights, building an aggregated multi-source feature vector $\mathbf{z} \in \mathbb{R}^{1539}$.
+    \item \textbf{M6 (Scoring \& Calibration)}: Feeds $\mathbf{z}$ to a 2-layer MLP head to produce raw logit predictions, followed by post-hoc temperature scaling to obtain a calibrated probability $\hat{y}_\text{cal}$ and uncertainty score $u$.
+\end{enumerate}
+
+\section{Underlying Component Foundations}
+\label{sec:meth_pedagogy}
+To ensure clarity across computational disciplines, we outline the foundational role of each core algorithm and transformer architecture used:
+
+\begin{itemize}
+    \item \textbf{BM25 (Best Matching 25)}: A probabilistic retrieval scoring function that ranks document passages using term frequency and inverse document frequency with document length penalization, extracting the most query-relevant sentences.
+    \item \textbf{RoBERTa (Robustly Optimized BERT Approach)}~\cite{liu2019roberta}: A bidirectional transformer encoder pre-trained with dynamic masked language modeling. The $[\text{CLS}]$ token representation captures contextual cross-attention between concatenated claim and article passages.
+    \item \textbf{Sentence-BERT (SBERT)}~\cite{reimers2019sbert}: A siamese network architecture fine-tuned with contrastive objectives, yielding dense $\ell_2$-normalized vector representations ($\mathbb{R}^{768}$) where cosine similarity directly measures semantic proximity.
+    \item \textbf{DeBERTa-v3 (Decoding-Enhanced BERT)}~\cite{he2020deberta}: An advanced transformer employing disentangled attention (separating word content and relative positional vectors) and enhanced mask training, providing sensitive sentence-pair contradiction classification.
+\end{itemize}
+
+\section{Module M1: Evidence Retrieval and Processing}
+\label{sec:meth_m1}
+For each query statement $q_c$, candidate evidence articles are sourced from the benchmark corpus. The raw text passes through three filtering stages:
+\begin{enumerate}
+    \item \textbf{Text Extraction}: Trafilatura extracts clean article bodies, stripping boilerplate headers, navigation bars, and embedded scripts.
+    \item \textbf{Deduplication}: Near-identical articles are flagged using character 5-gram Jaccard similarity ($\theta_\text{dedup} = 0.90$) and deduplicated to remove exact copies.
+    \item \textbf{BM25 Passage Ranking}: Articles exceeding 512 tokens are segmented into 3-sentence sliding passages. Passages are indexed and scored against query $q_c$ with BM25, selecting the top $N \le 10$ most relevant documents $\mathcal{A}_c = \{a_1, a_2, \dots, a_N\}$.
+\end{enumerate}
+
+\section{Module M2: Contextual Text Encoding}
+\label{sec:meth_m2}
+To ensure that performance variations reflect fusion mechanics rather than shifting transformer parameters, all underlying transformer encoders remain **strictly frozen** (zero gradient updates or backpropagation fine-tuning).
+
+\subsection{Contextual Claim-Evidence Representations (RoBERTa-base)}
+For each article $a_i \in \mathcal{A}_c$, the query $q_c$ and truncated article passage $a_i^\text{trunc}$ (max 512 tokens) are concatenated with the $[\text{SEP}]$ delimiter:
+\begin{equation}
+\mathbf{h}_i = \text{RoBERTa}([q_c \,;\, a_i^\text{trunc}])_{[\text{CLS}]} \in \mathbb{R}^{768}
+\end{equation}
+The claim text in isolation is encoded as:
+\begin{equation}
+\mathbf{h}_c = \text{RoBERTa}(q_c)_{[\text{CLS}]} \in \mathbb{R}^{768}
+\end{equation}
+
+\subsection{Semantic Embeddings (Sentence-BERT)}
+Using \texttt{all-mpnet-base-v2}, the lead-5 sentences of $a_i$ and the query $q_c$ are projected into unit-normalized embeddings $\hat{\mathbf{e}}_i \in \mathbb{R}^{768}$ and $\hat{\mathbf{e}}_c \in \mathbb{R}^{768}$ ($\|\hat{\mathbf{e}}\|_2 = 1$).
+
+\section{Module M3: Source Independence Proxy}
+\label{sec:meth_m3}
+The source independence proxy estimates evidential redundancy across retrieved articles. For an ordered pair of articles $(a_i, a_j)$ associated with claim $c$ (where publication order satisfies $i < j$), we define a composite pairwise non-independence score $\phi(a_i, a_j) \in [0, 1]$:
+\begin{equation}
+\phi(a_i, a_j) = \beta_1 \cdot \phi_\text{sem}(a_i, a_j) + \beta_2 \cdot \phi_\text{tmp}(a_i, a_j) + \beta_3 \cdot \phi_\text{out}(a_i, a_j)
+\label{eq:phi_composite}
+\end{equation}
+subject to $\beta_1 + \beta_2 + \beta_3 = 1$ ($\beta_1 = 0.5, \beta_2 = 0.3, \beta_3 = 0.2$):
+\begin{itemize}
+    \item \textbf{Semantic Similarity ($\phi_\text{sem}$)}: Computes text overlap via SBERT cosine similarity:
+    \begin{equation}
+    \phi_\text{sem}(a_i, a_j) = \frac{1}{2}(\hat{\mathbf{e}}_i \cdot \hat{\mathbf{e}}_j + 1) \in [0, 1]
+    \end{equation}
+    \item \textbf{Temporal Proximity ($\phi_\text{tmp}$)}: Applies exponential decay with time constant $\tau = 3600\text{s}$:
+    \begin{equation}
+    \phi_\text{tmp}(a_i, a_j) = \exp\left(-\frac{|t_j - t_i|}{\tau}\right) \in [0, 1]
+    \end{equation}
+    \textit{Implementation Note}: If exact publication timestamps are missing in the dataset, $\phi_\text{tmp}$ defaults to $0.5$ (the neutral maximum-entropy prior).
+    \item \textbf{Outlet Overlap ($\phi_\text{out}$)}: Flags matching publisher domains:
+    \begin{equation}
+    \phi_\text{out}(a_i, a_j) = \mathbb{1}[s_i = s_j] \in \{0, 1\}
+    \end{equation}
+\end{itemize}
+
+The raw independence weight $w_i$ and normalized weight $\bar{w}_i$ for article $a_i$ are:
+\begin{equation}
+w_i = \max\left(1 - \max_{j < i} \phi(a_j, a_i), \; \epsilon\right), \quad \epsilon = 0.01
+\label{eq:w_raw}
+\end{equation}
+\begin{equation}
+\bar{w}_i = \frac{w_i}{\sum_{k=1}^N w_k}, \quad \text{such that } \sum_{i=1}^N \bar{w}_i = 1.0
+\label{eq:w_norm}
+\end{equation}
+
+\section{Module M4: NLI Contradiction Detection}
+\label{sec:meth_m4}
+To evaluate cross-article narrative disagreement, the top-3 most claim-relevant sentences $\mathcal{S}_i = \{\sigma_{i,1}, \sigma_{i,2}, \sigma_{i,3}\}$ are extracted from each article $a_i$ based on SBERT cosine similarity to $\hat{\mathbf{e}}_c$.
+
+For every pair of articles $(a_i, a_j)$, candidate sentence pairs are scored using a frozen DeBERTa-v3-large cross-encoder fine-tuned on MNLI:
+\begin{equation}
+k_{ij} = \max_{\sigma \in \mathcal{S}_i, \rho \in \mathcal{S}_j} P(\text{contradiction} \mid \text{premise}=\sigma, \text{hypothesis}=\rho) \in [0, 1]
+\end{equation}
+We apply mean symmetrization to neutralize premise-hypothesis ordering effects:
+\begin{equation}
+\tilde{K}_{ij} = \begin{cases} 
+\frac{1}{2}(k_{ij} + k_{ji}) & \text{if } i \neq j \\ 
+0 & \text{if } i = j 
+\end{cases}
+\end{equation}
+The global scalar contradiction index $\kappa_c$ is calculated as the upper-triangular mean:
+\begin{equation}
+\kappa_c = \frac{2}{N(N-1)} \sum_{i=1}^N \sum_{j=i+1}^N \tilde{K}_{ij} \in [0, 1]
+\label{eq:kappa_c}
+\end{equation}
+For claims with fewer than two evidence documents ($N < 2$), $\kappa_c$ is set to $0.0$ by definition.
+
+\section{Module M5: Evidence Aggregation}
+\label{sec:meth_m5}
+Relevance attention weights $r_i$ are computed via scaled dot-product attention between claim vector $\mathbf{h}_c$ and article vectors $\mathbf{h}_i$:
+\begin{equation}
+r_i = \frac{\exp(\mathbf{h}_c^\top \mathbf{h}_i / \sqrt{d_h})}{\sum_{j=1}^N \exp(\mathbf{h}_c^\top \mathbf{h}_j / \sqrt{d_h})}, \quad d_h = 768
+\end{equation}
+Relevance scores are scaled by the normalized independence weights $\bar{w}_i$:
+\begin{equation}
+\tilde{a}_i = \frac{r_i \cdot \bar{w}_i}{\sum_{j=1}^N r_j \cdot \bar{w}_j}
+\label{eq:mod_attn}
+\end{equation}
+The aggregated evidence embedding is $\mathbf{z}_\text{ev} = \sum_{i=1}^N \tilde{a}_i \mathbf{h}_i \in \mathbb{R}^{768}$. The combined feature vector $\mathbf{z}$ passed to the classification head is:
+\begin{equation}
+\mathbf{z} = [\mathbf{h}_c \;\|\; \mathbf{z}_\text{ev} \;\|\; \kappa_c \;\|\; \text{std}(\tilde{\mathbf{a}}) \;\|\; N/N_\text{max}] \in \mathbb{R}^{1539}
+\label{eq:z_vector}
+\end{equation}
+where $N_\text{max} = 10$, $\text{std}(\tilde{\mathbf{a}})$ denotes the standard deviation of attention weights, and total input dimension is $d_\text{in} = 768 + 768 + 1 + 1 + 1 = 1539$.
+
+\section{Module M6: Credibility Scoring and Calibration}
+\label{sec:meth_m6}
+Credibility classification is performed by a 2-layer MLP head with GELU activations:
+\begin{equation}
+\text{logit}(\mathbf{z}) = \mathbf{W}_2 \cdot \text{GELU}(\mathbf{W}_1 \mathbf{z} + \mathbf{b}_1) + b_2
+\end{equation}
+\begin{equation}
+\hat{y} = \sigma(\text{logit}(\mathbf{z})) \in [0, 1]
+\end{equation}
+where $\mathbf{W}_1 \in \mathbb{R}^{256 \times 1539}$, $\mathbf{W}_2 \in \mathbb{R}^{1 \times 256}$, and $\sigma(x) = \frac{1}{1 + e^{-x}}$.
+
+\subsection{A5 Independence Regularization Loss}
+For the full model configuration ($A_5$), the training objective augments binary cross-entropy with an independence penalty:
+\begin{equation}
+\mathcal{L} = \mathcal{L}_\text{BCE}(\hat{y}, y) + \nu \cdot \mathcal{L}_\text{ind}, \quad \nu = 0.05
+\end{equation}
+\begin{equation}
+\mathcal{L}_\text{ind} = \frac{1}{N} \sum_{i=1}^N \tilde{a}_i (1 - w_i)
+\end{equation}
+where $\mathcal{L}_\text{ind}$ penalizes allocating high attention $\tilde{a}_i$ to articles with low independence weights $w_i$.
+
+\subsection{Post-Hoc Temperature Scaling}
+To produce calibrated posterior probabilities, scalar temperature $T > 0$ is optimized via L-BFGS on validation logits to minimize Negative Log-Likelihood (NLL) without modifying the learned MLP weights:
+\begin{equation}
+\hat{y}_\text{cal} = \sigma\left(\frac{\text{logit}(\mathbf{z})}{T}\right)
+\label{eq:temp_scaling}
+\end{equation}
+
+\subsection{Composite Uncertainty Estimation}
+Finally, the framework outputs a composite uncertainty metric $u \in [0, 1]$:
+\begin{equation}
+u = 0.6 \cdot \kappa_c + 0.4 \cdot (1 - |2\hat{y}_\text{cal} - 1|)
+\end{equation}
+coupling epistemic narrative disagreement ($\kappa_c$) with model prediction confidence ($1 - |2\hat{y}_\text{cal} - 1|$).

@@ -1,0 +1,159 @@
+% =============================================================================
+% PRELIMINARY PAGES: TITLE PAGE, DECLARATION, CERTIFICATE, ACKNOWLEDGEMENT, ABSTRACT
+% =============================================================================
+
+% -----------------------------------------------------------------------------
+% 1. TITLE PAGE (Exact Amity University Jharkhand Layout)
+% -----------------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+
+% Double Border Frame around Page
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[line width = 2pt] ($(current page.north west) + (0.6in,-0.6in)$) rectangle ($(current page.south east) + (-0.6in,0.6in)$);
+  \draw[line width = 0.6pt] ($(current page.north west) + (0.66in,-0.66in)$) rectangle ($(current page.south east) + (-0.66in,0.66in)$);
+\end{tikzpicture}
+
+\begin{center}
+    \vspace*{0.3cm}
+    {\Huge \textbf{AMITY UNIVERSITY}}\\[0.1cm]
+    \rule{0.85\textwidth}{1.5pt}\\[0.15cm]
+    {\LARGE \textbf{JHARKHAND}}\\[0.8cm]
+
+    {\large \textbf{AI-Based News Credibility Assessment: A Multi-Source Evidence Fusion Framework with Source Independence Modeling and Contradiction Detection}}\\[0.6cm]
+
+    \textit{Submitted to}\\[0.2cm]
+    {\Large \textbf{Amity University Jharkhand}}\\[0.5cm]
+
+    \includegraphics[width=2.3cm]{amity_logo.png}\\[0.5cm]
+
+    \textit{In partial fulfillment of the requirements for the award of the degree of}\\[0.3cm]
+    {\large \textbf{BACHELOR OF TECHNOLOGY}}\\[0.1cm]
+    \textit{in}\\[0.1cm]
+    {\large \textbf{COMPUTER SCIENCE AND ENGINEERING}}\\[0.6cm]
+
+    \textit{By}\\[0.2cm]
+    {\Large \textbf{MEGHNATH MARNDI}}\\[0.1cm]
+    {\large \textbf{A35705223104}}\\[0.6cm]
+
+    \textit{UNDER THE GUIDANCE OF}\\[0.2cm]
+    {\Large \textbf{DR. PALLAB BANERJEE}}\\[0.6cm]
+
+    {\large \textbf{AMITY SCHOOL OF ENGINEERING AND TECHNOLOGY}}\\[0.15cm]
+    {\large \textbf{AMITY UNIVERSITY JHARKHAND, RANCHI}}\\[0.2cm]
+    {\large \textbf{2023--2027}}
+\end{center}
+\end{titlepage}
+
+% -----------------------------------------------------------------------------
+% 2. DECLARATION
+% -----------------------------------------------------------------------------
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{2}
+\chapter*{DECLARATION}
+\addcontentsline{toc}{chapter}{DECLARATION}
+
+I, \textbf{Meghnath Marndi}, student of Bachelor of Technology in Computer Science and Engineering, hereby declare that the NTCC Project Report titled \textbf{``AI-Based News Credibility Assessment: A Multi-Source Evidence Fusion Framework with Source Independence Modeling and Contradiction Detection''} which is submitted by me to the Department of Computer Science and Engineering, Amity School of Engineering and Technology, Amity University Jharkhand, in partial fulfillment of the requirements for the award of the degree of \textbf{Bachelor of Technology in Computer Science and Engineering}, has not been previously formed the basis for the award of any degree, diploma, or other similar title or recognition.
+
+\vspace{3.5cm}
+
+\noindent
+\begin{minipage}[t]{0.45\textwidth}
+    \textbf{Amity University Jharkhand,}\\[0.1cm]
+    \textbf{Ranchi}\\[0.1cm]
+    \textbf{Date:} 01 September 2026
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \begin{flushright}
+        \rule{5.5cm}{0.4pt}\\[0.2cm]
+        \textbf{Sign. of the student}\\[0.4cm]
+        \textbf{Name of Student:}\\
+        Meghnath Marndi\\[0.2cm]
+        \textbf{Enrolment Number:}\\
+        A35705223104
+    \end{flushright}
+\end{minipage}
+
+% -----------------------------------------------------------------------------
+% 3. CERTIFICATE
+% -----------------------------------------------------------------------------
+\newpage
+\chapter*{CERTIFICATE}
+\addcontentsline{toc}{chapter}{CERTIFICATE}
+
+On the basis of the Project Report submitted by \textbf{Meghnath Marndi}, a student of Bachelor of Technology in Computer Science and Engineering (Enrollment No.: \textbf{A35705223104}), I hereby certify that the Project Report titled \textbf{``AI-Based News Credibility Assessment: A Multi-Source Evidence Fusion Framework with Source Independence Modeling and Contradiction Detection,''} which is submitted to the Department of Computer Science and Engineering, Amity School of Engineering and Technology, Amity University Jharkhand, in partial fulfillment of the requirements for the award of the degree of \textbf{Bachelor of Technology}, is an original contribution with existing knowledge and a faithful record of the work carried out by him under my guidance and supervision. To the best of my knowledge, this work has not been submitted in part or in full for any Degree or Diploma to this University or elsewhere.
+
+\vspace{3.0cm}
+
+\noindent
+\textbf{Amity University, Ranchi}\\
+\textbf{Date:} 01 September 2026\\[1.5cm]
+
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+    \rule{5.5cm}{0.4pt}\\[0.2cm]
+    \textbf{Signature of Guide (Internal)}\\[0.4cm]
+    \textbf{Dr. Pallab Banerjee}\\
+    Assistant Professor\\
+    Amity School of Engineering and Technology\\
+    Amity University Jharkhand, Ranchi
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+    \begin{flushright}
+        \rule{5.5cm}{0.4pt}\\[0.2cm]
+        \textbf{Signature of Guide (External)}\\[0.4cm]
+        \textbf{Name:} \rule{3.5cm}{0.4pt}\\[0.3cm]
+        \textbf{Designation:} \rule{2.8cm}{0.4pt}
+    \end{flushright}
+\end{minipage}
+
+% -----------------------------------------------------------------------------
+% 4. ACKNOWLEDGEMENT
+% -----------------------------------------------------------------------------
+\newpage
+\chapter*{ACKNOWLEDGEMENT}
+\addcontentsline{toc}{chapter}{ACKNOWLEDGEMENT}
+
+I express my deepest gratitude to my supervisor, \textbf{Dr. Pallab Banerjee}, Assistant Professor and Head of the Department of Computer Science \& Engineering, Amity School of Engineering and Technology, Amity University Jharkhand. His insightful guidance, technical critiques, and consistent encouragement throughout each phase of this NTCC project were invaluable in refining the experimental framework and sharpening the mathematical formulations.
+
+I also extend my sincere thanks to the faculty members and departmental staff of the Department of Computer Science \& Engineering for providing an environment conducive to rigorous academic research and technical inquiry. 
+
+I am thankful to my peers and classmates for their engaging discussions, valuable feedback during preliminary code audits, and moral support throughout this semester. 
+
+Finally, I owe an immense debt of gratitude to my family for their continuous patience, understanding, and unwavering support during the course of my studies. Above all, I thank the Almighty for granting me the focus and perseverance needed to complete this work.
+
+\vspace{1.5cm}
+\noindent
+\begin{flushright}
+    \textbf{Meghnath Marndi}\\
+    Enrollment No.: A35705223104\\
+    B.Tech CSE (Batch 2023--2027)\\
+    Amity University Jharkhand
+\end{flushright}
+
+% -----------------------------------------------------------------------------
+% 5. ABSTRACT
+% -----------------------------------------------------------------------------
+\newpage
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{ABSTRACT}
+
+Misinformation in digital media often bypasses automated filters because surface-level linguistic features alone cannot verify real-world facts. While contemporary verification systems retrieve external documents to corroborate claims, most treat retrieved news articles as statistically independent observations. In practice, however, journalistic syndication and wire services frequently produce redundant copying cascades, while conflicting coverage introduces narrative contradictions that simple aggregation overlooks.
+
+In this work, we investigate whether modeling source independence and cross-document contradiction provides measurable gains over naive uniform evidence pooling for neural credibility assessment. We formulate and implement an end-to-end six-stage pipeline (M1--M6) comprising: structured evidence retrieval (M1), frozen transformer feature extraction via RoBERTa-base and Sentence-BERT (M2), a multi-factor source independence proxy based on semantic, temporal, and domain overlap (M3), pairwise Natural Language Inference (NLI) contradiction scoring with DeBERTa-v3-large (M4), independence-modulated attention aggregation (M5), and a temperature-calibrated MLP scoring head (M6).
+
+We evaluated the framework on 1,800 news claims from the MultiFC and Emergent benchmarks, spanning 16,482 evidence documents. Hypothesis testing was pre-registered with Bonferroni-corrected McNemar tests ($\alpha = 0.0083$) alongside $10{,}000$ bootstrap resamples. Our experiments yield four concrete findings:
+\begin{enumerate}
+    \item \textbf{Value of External Evidence}: Multi-source aggregation ($A_1$) decisively outperforms claim-only classification ($A_0$), improving Macro-F1 from $0.6088$ to $0.6387$ ($\chi^2 = 20.25, p = 6.80 \times 10^{-6}$).
+    \item \textbf{Resilience of Uniform Pooling}: Heuristic independence weighting ($A_4$, Acc = $65.17\%$) does not statistically outperform simple uniform pooling ($A_1$, Acc = $65.47\%$, $p = 1.00000$). Under frozen embeddings, uniform averaging serves as an exceptionally strong variance-reduction baseline that resists heuristic noise.
+    \item \textbf{Contradiction for Uncertainty & Ranking}: Cross-document contradiction modeling ($\kappa_c$) improves soft ranking discrimination (AUC-ROC = $0.6978$) and provides essential interpretability regarding inter-source dispute.
+    \item \textbf{Post-Hoc Calibration}: Temperature scaling ($T \approx 0.5589$) effectively rectifies model overconfidence, yielding a $33.1\%$ relative drop in Expected Calibration Error ($0.0867 \rightarrow 0.0580$).
+\end{enumerate}
+
+This report presents the mathematical formulations, dataset preparation, controlled ablation experiments, and critical design takeaways for provenance-aware credibility systems.
+
+\vspace{0.8cm}
+\noindent \textbf{Keywords:} News credibility assessment, misinformation detection, multi-source evidence fusion, source independence, natural language inference, contradiction detection, probability calibration, fake news detection.

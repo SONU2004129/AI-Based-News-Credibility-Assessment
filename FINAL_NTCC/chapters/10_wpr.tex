@@ -1,0 +1,227 @@
+% =============================================================================
+% NTCC WEEKLY PROGRESS REPORTS (WPR 1 TO WPR 7)
+% Formatted to match the official Amity University Jharkhand layout exactly
+% =============================================================================
+
+\cleardoublepage
+\phantomsection
+\label{chap:wpr}
+\addcontentsline{toc}{chapter}{NTCC Weekly Progress Reports (WPR 1--7)}
+
+% Helper styling for WPR header (properly scaled to fit 1.25in margins perfectly)
+\newcommand{\wprheader}[1]{%
+    \begin{center}
+        {\normalsize \textbf{---AMITY UNIVERSITY JHARKHAND, RANCHI---}}\\[0.35cm]
+        \noindent
+        \parbox{\textwidth}{%
+            \textbf{Student Name: Meghnath Marndi} \hfill \textbf{Program:} \underline{B.Tech CSE}\\[0.15cm]
+            \textbf{Enrollment No.: A35705223104} \hfill \textbf{Batch:} \underline{2023-27}\\[0.25cm]
+            \textbf{Title:} AI-Based News Credibility Assessment: A Multi-Source Evidence Fusion Framework with Source Independence Modeling and Contradiction Detection
+        }\\[0.3cm]
+        {\small \underline{\textbf{NTCC Weekly Progress Report -- In-House Practical Training [ETPT100] -- Wk No. #1}}}\\[0.15cm]
+        {\normalsize \underline{\textbf{Duration 60 Days}}}\\[0.25cm]
+    \end{center}
+}
+
+\newcommand{\wprfooter}{%
+    \vspace{3.8cm}
+    \noindent
+    \parbox{\textwidth}{%
+        \textbf{(Student Signature with Date)} \hfill \textbf{(Faculty Guide Signature with Date)}
+    }
+}
+
+% -----------------------------------------------------------------------------
+% WPR 1
+% -----------------------------------------------------------------------------
+\wprheader{1}
+
+\noindent
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{3.8cm}|X|}
+\hline
+\underline{\textbf{Day / Date}} & \centering \underline{\textbf{Summary}} \tabularnewline
+\hline
+\underline{\textbf{MON / 14-07-2026}} & Initial research orientation and extensive review of literature about automated news credibility assessment and fact-checking. \\
+\hline
+\underline{\textbf{TUE / 15-07-2026}} & Studied single-document stylometric limitations, clickbait anomaly cues, and domain shift vulnerabilities in fake news detection. \\
+\hline
+\underline{\textbf{WED / 16-07-2026}} & Investigated the necessity of external multi-source evidence retrieval over evaluating isolated claim text. \\
+\hline
+\underline{\textbf{THU / 17-07-2026}} & Reviewed foundational benchmark datasets including LIAR, FakeNewsNet, FEVER, MultiFC, and Emergent. \\
+\hline
+\underline{\textbf{FRI / 18-07-2026}} & Formulated the primary research problem on source redundancy, information cascades, and wire copying bias. \\
+\hline
+\underline{\textbf{SAT / 19-07-2026}} & Outlined the six-stage modular architecture (M1--M6) and verified project scope with Faculty Guide Dr. Pallab Banerjee. \\
+\hline
+\end{tabularx}
+
+\wprfooter
+
+% -----------------------------------------------------------------------------
+% WPR 2
+% -----------------------------------------------------------------------------
+\newpage
+\wprheader{2}
+
+\noindent
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{3.8cm}|X|}
+\hline
+\underline{\textbf{Day / Date}} & \centering \underline{\textbf{Summary}} \tabularnewline
+\hline
+\underline{\textbf{MON / 21-07-2026}} & Dissected news propagation dynamics, syndication networks, and wire copying cascades across mainstream agencies. \\
+\hline
+\underline{\textbf{TUE / 22-07-2026}} & Mathematically formulated the Source Independence Proxy ($\phi$) combining semantic cosine similarity, temporal decay, and domain overlap. \\
+\hline
+\underline{\textbf{WED / 23-07-2026}} & Designed the sequential independence weighting algorithm ($w_i$) with floor boundary constraint ($\epsilon = 0.01$). \\
+\hline
+\underline{\textbf{THU / 24-07-2026}} & Conducted empirical retrieval feasibility audit on historical news URLs using GDELT DOC 2.0 API and Wayback Machine. \\
+\hline
+\underline{\textbf{FRI / 25-07-2026}} & Formulated exponential temporal decay ($\tau = 3600\text{s}$) and publishing outlet overlap indicators. \\
+\hline
+\underline{\textbf{SAT / 26-07-2026}} & Finalized mathematical specifications and formal algorithmic design documents for Module M3. \\
+\hline
+\end{tabularx}
+
+\wprfooter
+
+% -----------------------------------------------------------------------------
+% WPR 3
+% -----------------------------------------------------------------------------
+\newpage
+\wprheader{3}
+
+\noindent
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{3.8cm}|X|}
+\hline
+\underline{\textbf{Day / Date}} & \centering \underline{\textbf{Summary}} \tabularnewline
+\hline
+\underline{\textbf{MON / 28-07-2026}} & Acquired and structured the MultiFC benchmark (1,500 PolitiFact claims) and Emergent dataset (300 rumor claims). \\
+\hline
+\underline{\textbf{TUE / 29-07-2026}} & Implemented HTML body text extraction and boilerplate cleaning using Trafilatura. \\
+\hline
+\underline{\textbf{WED / 30-07-2026}} & Developed 5-gram character Jaccard deduplication ($\theta_\text{dedup} = 0.90$) to eliminate duplicate retrieved articles. \\
+\hline
+\underline{\textbf{THU / 31-07-2026}} & Built local BM25 paragraph reranking to score passage relevance over 3-sentence sliding context windows. \\
+\hline
+\underline{\textbf{FRI / 01-08-2026}} & Executed stratified 60/20/20 train/val/test partitioning and locked split indices (`experiment\_splits.json`). \\
+\hline
+\underline{\textbf{SAT / 02-08-2026}} & Validated total corpus statistics: 1,800 claims, 16,482 evidence documents, 1,776 multi-source claims ($N \ge 2$). \\
+\hline
+\end{tabularx}
+
+\wprfooter
+
+% -----------------------------------------------------------------------------
+% WPR 4
+% -----------------------------------------------------------------------------
+\newpage
+\wprheader{4}
+
+\noindent
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{3.8cm}|X|}
+\hline
+\underline{\textbf{Day / Date}} & \centering \underline{\textbf{Summary}} \tabularnewline
+\hline
+\underline{\textbf{MON / 04-08-2026}} & Implemented Module M2: Frozen Sentence-BERT (`all-mpnet-base-v2`) for $\mathbb{R}^{768}$ dense semantic vector representations. \\
+\hline
+\underline{\textbf{TUE / 05-08-2026}} & Configured frozen RoBERTa-base (`roberta-base`) for claim-evidence pair cross-attention and $[CLS]$ token extraction. \\
+\hline
+\underline{\textbf{WED / 06-08-2026}} & Executed full batch feature encoding across all 1,800 claims and 16,482 evidence documents on GPU and cached tensors. \\
+\hline
+\underline{\textbf{THU / 07-08-2026}} & Implemented Module M3 pairwise independence calculations across 75,691 article pairs. \\
+\hline
+\underline{\textbf{FRI / 08-08-2026}} & Verified weight sum normalization constraint ($\sum \bar{w}_i = 1.0$) across all multi-source claims. \\
+\hline
+\underline{\textbf{SAT / 09-08-2026}} & Conducted diagnostic tests on semantic domain separation and timestamp decay distributions. \\
+\hline
+\end{tabularx}
+
+\wprfooter
+
+% -----------------------------------------------------------------------------
+% WPR 5
+% -----------------------------------------------------------------------------
+\newpage
+\wprheader{5}
+
+\noindent
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{3.8cm}|X|}
+\hline
+\underline{\textbf{Day / Date}} & \centering \underline{\textbf{Summary}} \tabularnewline
+\hline
+\underline{\textbf{MON / 11-08-2026}} & Implemented Module M4: Natural Language Inference contradiction detection using `cross-encoder/nli-deberta-v3-large`. \\
+\hline
+\underline{\textbf{TUE / 12-08-2026}} & Formulated top-3 sentence extraction per article based on SBERT semantic proximity to the target claim. \\
+\hline
+\underline{\textbf{WED / 13-08-2026}} & Implemented matrix symmetrization $\tilde{K}_{ij} = \frac{1}{2}(k_{ij} + k_{ji})$ and global scalar contradiction index $\kappa_c \in [0, 1]$. \\
+\hline
+\underline{\textbf{THU / 14-08-2026}} & Benchmarked DeBERTa-v3 inference on NVIDIA GPU, processing all pairwise sentence combinations. \\
+\hline
+\underline{\textbf{FRI / 15-08-2026}} & Verified boundary conditions: enforcing $\kappa_c = 0.0$ for single-source claims ($N < 2$) per specification. \\
+\hline
+\underline{\textbf{SAT / 16-08-2026}} & Validated contradiction distribution statistics across MultiFC and Emergent corpora. \\
+\hline
+\end{tabularx}
+
+\wprfooter
+
+% -----------------------------------------------------------------------------
+% WPR 6
+% -----------------------------------------------------------------------------
+\newpage
+\wprheader{6}
+
+\noindent
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{3.8cm}|X|}
+\hline
+\underline{\textbf{Day / Date}} & \centering \underline{\textbf{Summary}} \tabularnewline
+\hline
+\underline{\textbf{MON / 18-08-2026}} & Implemented Module M5 evidence aggregation, assembling 1539-dimensional feature vector $\mathbf{z} = [\mathbf{h}_c \,\|\, \mathbf{z}_\text{ev} \,\|\, \kappa_c \,\|\, \text{std}(\tilde{\mathbf{a}}) \,\|\, N/N_\text{max}]$. \\
+\hline
+\underline{\textbf{TUE / 19-08-2026}} & Built Module M6: 2-layer MLP credibility scoring head ($1539 \rightarrow 256 \rightarrow 1$) with GELU activation and AdamW optimizer. \\
+\hline
+\underline{\textbf{WED / 20-08-2026}} & Implemented regularized training loss ($\mathcal{L} = \mathcal{L}_\text{BCE} + 0.05 \cdot \mathcal{L}_\text{ind}$) with early stopping (patience = 3). \\
+\hline
+\underline{\textbf{THU / 21-08-2026}} & Executed controlled ablation training across all 7 configurations: $A_0, A_1, A_2, A_3, A_4, A_{4b}, A_5$. \\
+\hline
+\underline{\textbf{FRI / 22-08-2026}} & Fitted post-hoc temperature scaling ($T = 0.5589$) via L-BFGS on validation logits. \\
+\hline
+\underline{\textbf{SAT / 23-08-2026}} & Evaluated supervised binary test set predictions ($n = 333$) and computed calibration metrics. \\
+\hline
+\end{tabularx}
+
+\wprfooter
+
+% -----------------------------------------------------------------------------
+% WPR 7
+% -----------------------------------------------------------------------------
+\newpage
+\wprheader{7}
+
+\noindent
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{3.8cm}|X|}
+\hline
+\underline{\textbf{Day / Date}} & \centering \underline{\textbf{Summary}} \tabularnewline
+\hline
+\underline{\textbf{MON / 25-08-2026}} & Executed pre-registered statistical hypothesis tests (T1--T6) using paired McNemar tests with Bonferroni correction ($\alpha = 0.0083$). \\
+\hline
+\underline{\textbf{TUE / 26-08-2026}} & Computed Expected Calibration Error (10 bins), Brier scores, and non-parametric bootstrap 95\% confidence intervals ($B = 10{,}000$). \\
+\hline
+\underline{\textbf{WED / 27-08-2026}} & Generated publication-quality 300 DPI figures for calibration curves, reliability diagrams, and ablation charts. \\
+\hline
+\underline{\textbf{THU / 28-08-2026}} & Compiled the full NTCC project report in LaTeX following Amity University Jharkhand formatting guidelines. \\
+\hline
+\underline{\textbf{FRI / 29-08-2026}} & Conducted final thesis review, plagiarism similarity audit, and Overleaf source packaging with Faculty Guide Dr. Pallab Banerjee. \\
+\hline
+\underline{\textbf{SAT / 30-08-2026}} & Completed final presentation preparation, live inference verification, and viva defense rehearsal. \\
+\hline
+\end{tabularx}
+
+\wprfooter

@@ -1,0 +1,71 @@
+% =============================================================================
+% CHAPTER 2: REVIEW OF LITERATURE
+% =============================================================================
+
+\chapter{Review of Literature}
+\label{chap:literature_review}
+
+Automated news credibility assessment connects several distinct subfields within natural language processing, information retrieval, and computational journalism. This chapter surveys relevant literature across seven key dimensions, tracing the transition from early stylometric classification to modern evidence-grounded neural architectures.
+
+\section{Fake News Detection and Credibility Scoring}
+\label{sec:lit_fakenews}
+Early automated misinformation detection relied primarily on supervised document classification~\cite{oshikawa2020survey}. Researchers initially asked whether stylistic signatures, lexical sentiment, and clickbait syntax could reliably flag fabricated claims. Wang~\cite{wang2017liar} introduced the LIAR dataset, offering 12.8K human-labeled statements from PolitiFact scored on a fine-grained six-tier scale. While deep architectures (such as CNNs and LSTMs) outperformed bag-of-words baselines, Wang noted that stylistic classifiers degraded when exposed to shifts in political topics or formal propaganda.
+
+Shu et al.~\cite{shu2020fakenewsnet} expanded this scope by releasing FakeNewsNet, augmenting news articles from PolitiFact and GossipCop with social engagement metadata (retweets, user interaction graphs, and temporal reply cascades). Although propagation graphs provide useful signals, social-network-based verification suffers from an inherent latency bottleneck: a rumor must propagate widely before enough engagement graph data accumulates to flag it~\cite{yuan2020early, wang2020wefend}.
+
+\section{Automated Claim Verification and Evidence Retrieval}
+\label{sec:lit_factchecking}
+To detect unverified claims at ingestion rather than post-propagation, researchers pivoted toward evidence-grounded verification~\cite{thorne2018survey}. Thorne et al.~\cite{thorne2018fever} formalized this paradigm with the FEVER benchmark, pairing 185K synthetic claims with Wikipedia sentences and decomposing verification into three steps: document retrieval, sentence selection, and textual entailment classification.
+
+Moving from curated encyclopedias to messy web journalism, Augenstein et al.~\cite{augenstein2019multifc} constructed MultiFC, collecting 34.9K real-world political claims across 26 fact-checking portals alongside the top-10 search results per claim. Recent surveys by Dmonte et al.~\cite{dmonte2024survey} and Akhtar et al.~\cite{akhtar2026ev2r} document how contemporary systems increasingly rely on dense semantic retrieval and retrieval-augmented language models to gather multi-document contexts for open-domain claims.
+
+\section{Multi-Source Evidence Fusion Frameworks}
+\label{sec:lit_fusion}
+Once multiple evidence documents are retrieved, aggregating their contextual representations into a coherent veracity estimate is non-trivial. While early systems used simple vector concatenation or mean pooling~\cite{thorne2018survey}, recent work explores graph neural networks and hierarchical attention to capture inter-document dependencies~\cite{dong2024emif, xu2022get}.
+
+For example, Dong et al.~\cite{dong2024emif} proposed EMIF (Evidence-aware Multi-source Information Fusion), employing hierarchical graph attention to model claim-evidence and evidence-evidence links for explainable classification. Similarly, Xu et al.~\cite{xu2022get} introduced GET, constructing graph convolutional networks over shared semantic entities across articles. However, these fusion frameworks share a common limitation: they assume every retrieved document represents an independent observation, combining them with uniform pooling or unweighted dot-product attention without checking whether several articles stem from a single syndicated wire dispatch.
+
+\section{Source Redundancy, Syndication, and Dependency Modeling}
+\label{sec:lit_dependency}
+In mainstream journalism, wire services (such as Reuters, AP, and PTI) feed stories to regional outlets, creating massive cross-publication redundancy. When an agency issues a dispatch, dozens of regional portals republish it verbatim or with superficial edits. While near-duplicate detection is well-studied in topic detection and tracking (TDT) and document clustering~\cite{jiang2021tdt, fabbri2019multinews}, its role in neural fact-checking has received less attention.
+
+Ignoring source dependency distorts credibility scoring: fifty copies of an unverified syndicated wire report can masquerade as fifty independent corroborating witnesses. While recent retrieval-augmented frameworks like ArbGraph~\cite{niu2026arbgraph} and ConFact~\cite{ge2025confact} address conflicting source arbitration, explicitly incorporating statistical source-independence weighting into discriminative credibility classifiers remains largely unstudied.
+
+\section{Contradiction Detection via Natural Language Inference}
+\label{sec:lit_nli}
+Natural Language Inference (NLI) evaluates whether a hypothesis sentence is entailed by, neutral to, or contradicted by a premise sentence. Modern cross-encoders like DeBERTa-v3~\cite{he2020deberta}, pre-trained with disentangled attention and fine-tuned on large-scale NLI corpora (MNLI and FEVER), exhibit high sensitivity in detecting subtle sentence-level contradictions.
+
+In multi-source verification, evaluating pairwise cross-document NLI uncovers narrative disputes between reporting outlets. When articles disagree on casualties, dates, or agency quotes, the resulting contradiction index provides an explicit mathematical signal of narrative dispute, alerting the downstream classifier to high epistemic uncertainty.
+
+\section{Uncertainty Quantification and Model Calibration}
+\label{sec:lit_calibration}
+Deep neural networks frequently output overconfident probability estimates that diverge from their empirical accuracy~\cite{guo2017calibration}. Guo et al.~\cite{guo2017calibration} demonstrated that modern architectures display high Expected Calibration Error (ECE), and showed that post-hoc temperature scaling on validation logits offers a simple, parameter-free mechanism to align confidence with empirical accuracy without altering classification decisions.
+
+In news credibility evaluation, calibrated probabilities and explicit uncertainty bounds are vital~\cite{siwek2026xai, athira2022xai}. An uncalibrated probability of $P = 0.94$ may mislead human fact-checkers, whereas a calibrated score of $P = 0.58$ accompanied by a high contradiction flag accurately conveys that the underlying evidence is ambiguous.
+
+\section{Literature Gap Analysis and Synthesis}
+\label{sec:lit_gap}
+Table~\ref{tab:lit_comparison} maps existing literature across four key capabilities: multi-source retrieval, source independence modeling, cross-document contradiction detection, and post-hoc probability calibration.
+
+\begin{table}[t]
+\centering
+\caption{Comparative Synthesis of Related Literature}
+\label{tab:lit_comparison}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Work / Framework} & \textbf{Multi-Source} & \textbf{Independence} & \textbf{Contradiction} & \textbf{Calibrated} \\
+\midrule
+Wang (LIAR)~\cite{wang2017liar} & No & No & No & No \\
+Shu et al. (FakeNewsNet)~\cite{shu2020fakenewsnet} & No & No & No & No \\
+Thorne et al. (FEVER)~\cite{thorne2018fever} & Yes (Wiki) & No & Yes (Claim-Ev) & No \\
+Augenstein et al. (MultiFC)~\cite{augenstein2019multifc} & Yes (Web) & No & No & No \\
+Dong et al. (EMIF)~\cite{dong2024emif} & Yes (Web) & No & No & No \\
+Xu et al. (GET)~\cite{xu2022get} & Yes (Web) & No & No & No \\
+Niu et al. (ArbGraph)~\cite{niu2026arbgraph} & Yes (RAG) & Partial & Yes (Graph) & No \\
+\midrule
+\textbf{Our Proposed Pipeline (M1--M6)} & \textbf{Yes} & \textbf{Yes (Proxy)} & \textbf{Yes (Pairwise)} & \textbf{Yes (T-Scaled)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+While existing systems aggregate evidence, none systematically combine multi-source retrieval, pairwise independence weighting, cross-document NLI contradiction modeling, and post-hoc temperature calibration within a controlled ablation framework. This study addresses that gap.

@@ -1,0 +1,145 @@
+% =============================================================================
+% CHAPTER 5: ANALYSIS AND EXPERIMENTAL SETUP
+% =============================================================================
+
+\chapter{Analysis and Experimental Setup}
+\label{chap:analysis}
+
+This chapter details our experimental setup, ablation configurations, computational infrastructure, evaluation metrics, and the pre-registered hypothesis testing framework used to evaluate our research questions.
+
+\section{Hardware and Computational Environment}
+\label{sec:ana_hardware}
+To execute large-scale NLI cross-encoding across 16,482 evidence documents, all neural inference and training runs were executed on a dedicated local deep learning setup. Table~\ref{tab:hardware_specs} summarizes the hardware and library specifications.
+
+\begin{table}[t]
+\centering
+\caption{Computational Hardware and Software Environment}
+\label{tab:hardware_specs}
+\begin{tabular}{ll}
+\toprule
+\textbf{Component} & \textbf{Specification} \\
+\midrule
+Operating System & Microsoft Windows 11 64-bit \\
+Host Processor (CPU) & 13th Gen Intel Core i5 Processor \\
+Graphics Card (GPU) & NVIDIA GeForce RTX 4050 Laptop GPU \\
+Dedicated Video Memory & 6.0 GB GDDR6 VRAM \\
+CUDA Toolkit Version & CUDA 12.6 \\
+Deep Learning Framework & PyTorch 2.13.0+cu126 \\
+Transformer Libraries & Hugging Face Transformers 4.49.0, Sentence-Transformers 3.4.1 \\
+Statistical Libraries & SciPy 1.15.2, Scikit-learn 1.6.1 \\
+\midrule
+M4 Contradiction Runtime & 7,907.9 seconds ($\approx 2.2$ hours) across 1,800 claims \\
+Average Execution Speed & \textbf{4.393 seconds / claim} (Batch size = 64) \\
+GPU Speedup vs CPU Baseline & \textbf{4.2$\times$ throughput increase} over CPU execution \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{Note on Hardware Attribution}: The GPU environment was used purely to accelerate pairwise sentence inferences; it is reported here for reproducibility rather than as an algorithmic contribution.
+
+\section{Ablation Study Architecture}
+\label{sec:ana_ablations}
+To isolate the performance impact of each pipeline component, we evaluate seven distinct ablation configurations ($A_0$ to $A_5$), summarized in Table~\ref{tab:ablation_systems}.
+
+\begin{table}[t]
+\centering
+\caption{Systematic Ablation Design and Feature Isolation}
+\label{tab:ablation_systems}
+\begin{tabular}{lllccc}
+\toprule
+\textbf{System} & \textbf{Description} & \textbf{Evidence Weights} & \textbf{$\kappa_c$?} & \textbf{$\mathcal{L}_\text{ind}$?} & \textbf{Dim ($d_\text{in}$)} \\
+\midrule
+\textbf{A0} & Claim-Only Text Baseline & None (No Evidence) & No & No & 768 \\
+\textbf{A1} & Naive Multi-Source & Uniform ($1/N$) & No & No & 1539 \\
+\textbf{A2} & Relevance Attention & Attention ($r_i$) & No & No & 1539 \\
+\textbf{A3} & Relevance + Contradiction & Attention ($r_i$) & Yes & No & 1539 \\
+\textbf{A4} & Independence Proxy & Proxy Weights ($\tilde{a}_i$) & No & No & 1539 \\
+\textbf{A4b}& Independence + Contradiction & Proxy Weights ($\tilde{a}_i$) & Yes & No & 1539 \\
+\textbf{A5} & Full Proposed System & Proxy Weights ($\tilde{a}_i$) & Yes & Yes & 1539 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The role of each ablation system is defined as follows:
+\begin{itemize}
+    \item \textbf{A0}: Classifies claims using only the claim embedding $\mathbf{h}_c$ without external evidence.
+    \item \textbf{A1}: Adds multi-source evidence via uniform mean pooling $\mathbf{z}_\text{ev} = \frac{1}{N}\sum \mathbf{h}_i$, with $\kappa_c = 0$.
+    \item \textbf{A2}: Replaces uniform averaging with scaled dot-product relevance attention $r_i$.
+    \item \textbf{A3}: Appends the pairwise contradiction index $\kappa_c$ to relevance attention features.
+    \item \textbf{A4}: Scales relevance attention by source independence proxy weights $\bar{w}_i$ ($\tilde{a}_i$) without contradiction features.
+    \item \textbf{A4b}: Combines independence-weighted attention with contradiction scoring $\kappa_c$.
+    \item \textbf{A5}: The full architecture, combining all modules and training with the independence consistency penalty $\mathcal{L}_\text{ind}$ ($\nu = 0.05$).
+\end{itemize}
+
+\section{Training Protocol and Frozen-Encoder Policy}
+\label{sec:ana_training}
+All MLP heads were trained with the AdamW optimizer in PyTorch using identical hyperparameters across ablations:
+\begin{itemize}
+    \item \textbf{Learning Rate}: $\eta = 10^{-4}$
+    \item \textbf{Weight Decay}: $\lambda_\text{wd} = 0.01$
+    \item \textbf{Batch Size}: 16
+    \item \textbf{Max Epochs}: 10
+    \item \textbf{Early Stopping}: Monitored on validation Macro-F1 with a patience of 3 epochs.
+    \item \textbf{Random Seed}: 42 (fixed for deterministic initialization).
+\end{itemize}
+
+\subsection{Frozen Encoder Policy (Constraint C-4)}
+To ensure observed differences stem strictly from fusion mechanics rather than fine-tuning shifts, all transformer encoders (RoBERTa-base, SBERT, and DeBERTa-v3) remained **completely frozen**. Only the lightweight MLP scoring heads (197,121 parameters for $A_0$; 394,497 parameters for $A_1$--$A_5$) were trained.
+
+\section{Evaluation Metrics Formulation}
+\label{sec:ana_metrics}
+We assess model performance across five complementary classification, ranking, and calibration metrics:
+
+\begin{enumerate}
+    \item \textbf{Accuracy}: Proportion of correct predictions at a standard decision threshold of $\theta = 0.5$:
+    \begin{equation}
+    \text{Accuracy} = \frac{\text{TP} + \text{TN}}{\text{TP} + \text{TN} + \text{FP} + \text{FN}}
+    \end{equation}
+    \item \textbf{Macro-F1 (Primary Metric)}: Unweighted average of class-specific F1 scores across credible ($y=1$) and non-credible ($y=0$) categories:
+    \begin{equation}
+    \text{Macro-F1} = \frac{1}{2}\left(\text{F1}_{\text{credible}} + \text{F1}_{\text{not-credible}}\right)
+    \end{equation}
+    Macro-F1 serves as our primary metric because it accounts for class imbalance and penalizes trivial majority-class classifiers.
+    \item \textbf{Area Under the ROC Curve (AUC-ROC)}: Measures soft ranking discrimination across all thresholds, evaluating whether credible claims consistently receive higher predicted probabilities than false claims.
+    \item \textbf{Expected Calibration Error (ECE)}: Measures divergence between confidence scores and observed accuracy across $M = 10$ equal-width probability bins:
+    \begin{equation}
+    \text{ECE} = \sum_{m=1}^M \frac{|B_m|}{n} \left| \text{acc}(B_m) - \text{conf}(B_m) \right|
+    \end{equation}
+    where $\text{acc}(B_m)$ and $\text{conf}(B_m)$ denote empirical accuracy and average confidence within bin $B_m$.
+    \item \textbf{Brier Score}: Mean squared error between predicted probabilities and binary ground-truth labels:
+    \begin{equation}
+    \text{Brier} = \frac{1}{n} \sum_{i=1}^n (\hat{y}_i - y_i)^2
+    \end{equation}
+\end{enumerate}
+
+\section{Pre-Registered Statistical Hypothesis Testing}
+\label{sec:ana_stats}
+To prevent post-hoc bias and selective reporting, six pairwise hypothesis tests (T1 through T6) were formally pre-registered prior to running test-set evaluations:
+\begin{itemize}
+    \item \textbf{T1 ($A_0$ vs $A_1$)}: Tests whether multi-source evidence improves upon claim-only text.
+    \item \textbf{T2 ($A_1$ vs $A_2$)}: Tests whether relevance attention outperforms uniform pooling.
+    \item \textbf{T3 ($A_2$ vs $A_3$)}: Tests whether contradiction features improve relevance attention ($H_2$).
+    \item \textbf{T4 ($A_2$ vs $A_4$)}: Tests whether independence weighting improves relevance attention ($H_1$).
+    \item \textbf{T5 ($A_4$ vs $A_{4b}$)}: Tests whether contradiction features improve independence-weighted fusion.
+    \item \textbf{T6 ($A_{4b}$ vs $A_5$)}: Tests whether independence consistency regularization improves predictions.
+\end{itemize}
+
+\subsection{Paired McNemar Tests and Bonferroni Correction}
+Because all ablation models are evaluated on the exact same $n = 333$ supervised test claims ($y \in \{0, 1\}$), paired McNemar tests~\cite{mcnemar1947} are used to evaluate discordant prediction pairs $(b, c)$:
+\begin{equation}
+\chi^2 = \frac{(|b - c| - 1)^2}{b + c}
+\end{equation}
+(applying exact binomial tests when $b+c < 25$). To control family-wise error across the six tests, we enforce Bonferroni correction:
+\begin{equation}
+\alpha_\text{corrected} = \frac{0.05}{6} \approx 0.0083
+\end{equation}
+A result is deemed statistically significant only if its two-tailed $p$-value falls below $0.0083$.
+
+\subsection{Bootstrap Confidence Intervals and Effect Sizes}
+Non-parametric bootstrap resampling ($B = 10{,}000$ iterations with replacement) is used to estimate 95\% confidence intervals for all metrics. Effect sizes for proportion differences are computed using Cohen's $h$~\cite{cohen1988}:
+\begin{equation}
+h = 2\arcsin(\sqrt{p_1}) - 2\arcsin(\sqrt{p_2})
+\end{equation}
+
+\subsection{Exploratory vs Confirmatory Designations}
+Any comparisons outside the pre-registered T1–T6 framework (such as direct checks between $A_0$ and $A_5$) are explicitly treated as **exploratory post-hoc analyses**.

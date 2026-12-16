@@ -1,0 +1,25 @@
+% =============================================================================
+% SECTION 9: DISCUSSION
+% =============================================================================
+
+\section{Discussion}
+\label{sec:discussion}
+
+The experimental findings provide critical empirical insights into the mechanics of multi-source evidence fusion and the role of heuristic proxy modeling in credibility assessment.
+
+\subsection{Why Multi-Source Evidence Provides Robust Gains}
+The statistically confirmed superiority of multi-source evidence ($A_1$) over claim-only evaluation ($A_0$) ($\chi^2 = 20.25, p = 6.80 \times 10^{-6}$) underscores a fundamental reality of automated fact-checking: isolated claim statements rarely contain sufficient semantic evidence to determine factual veracity. By retrieving external journalistic reporting, the classifier obtains factual context, investigative debunkings, and cross-source corroboration that cannot be inferred from the claim statement alone.
+
+\subsection{Why Naive Uniform Pooling Remains Highly Competitive}
+A central finding of this investigation is that naive uniform pooling ($A_1$) achieves higher nominal accuracy ($65.47\%$) and Macro-F1 ($0.6387$) than learned relevance attention ($A_2$, $64.86\%$) or independence weighting ($A_4$, $65.17\%$). Under frozen transformer representations, simple uniform averaging over $N \approx 10$ high-quality retrieved articles acts as an effective \textit{variance reduction mechanism}. In contrast, soft attention weights ($r_i$) and heuristic proxy weights ($\bar{w}_i$) introduce non-uniform weighting that can occasionally amplify noisy or partially off-topic articles, offsetting the intended benefits of down-weighting redundant sources.
+
+\subsection{Analysis of the Source Independence Proxy}
+The finding that independence weighting ($A_4$) does not statistically outperform uniform pooling ($A_1$) or relevance attention ($A_2$) should be interpreted as an informative, pre-registered neutral result rather than a failure of experimental design:
+\begin{enumerate}
+    \item \textbf{Heuristic vs. Causal Lineage}: The proxy $\phi(a_i, a_j)$ estimates evidential redundancy via surface semantic similarity and domain matching, but cannot reconstruct true causal wire copying or citation lineage without explicit attribution metadata.
+    \item \textbf{Impact of Neutral Temporal Fallback}: In public fact-checking corpora (MultiFC and Emergent), reliable publication timestamps are unavailable for search-retrieved snippets. Defaulting $\phi_\text{tmp} = 0.5$ (DEC-012) meant that temporal decay could not assist in establishing directional reporting sequences.
+    \item \textbf{Representation Bottleneck}: Because transformer encoders remained frozen per specification (C-4), the model could not adapt sentence embeddings to distinguish stylistic overlap from factual redundancy.
+\end{enumerate}
+
+\subsection{The Value of Contradiction and Calibration}
+While cross-document contradiction scores ($\kappa_c$) did not alter discrete binary accuracy, they provided measurable benefits for continuous ranking (AUC-ROC reaching $0.6978$) and probability calibration (Brier score $0.2183$, calibrated ECE $0.0580$). In practical deployment scenarios, calibrated confidence scores and explicit contradiction indicators enable fact-checking systems to highlight highly contested claims for human editorial review, rather than issuing misleadingly confident automated verdicts.

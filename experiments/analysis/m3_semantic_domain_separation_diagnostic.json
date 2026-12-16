@@ -1,0 +1,574 @@
+{
+  "diagnostic_name": "Semantic Similarity Domain Separation Analysis",
+  "total_pairs_evaluated": 75691,
+  "same_domain_pairs_count": 2293,
+  "cross_domain_pairs_count": 73398,
+  "same_domain_stats": {
+    "count": 2293,
+    "mean": 0.8419,
+    "std": 0.0878,
+    "median": 0.8523,
+    "min": 0.5075,
+    "max": 1.0,
+    "q25": 0.7897,
+    "q75": 0.9054,
+    "histogram": {
+      "[0.00, 0.10)": 0,
+      "[0.10, 0.20)": 0,
+      "[0.20, 0.30)": 0,
+      "[0.30, 0.40)": 0,
+      "[0.40, 0.50)": 0,
+      "[0.50, 0.60)": 20,
+      "[0.60, 0.70)": 147,
+      "[0.70, 0.80)": 489,
+      "[0.80, 0.90)": 1007,
+      "[0.90, 1.00)": 630
+    }
+  },
+  "cross_domain_stats": {
+    "count": 73398,
+    "mean": 0.7904,
+    "std": 0.0922,
+    "median": 0.7991,
+    "min": 0.4485,
+    "max": 1.0,
+    "q25": 0.7286,
+    "q75": 0.8598,
+    "histogram": {
+      "[0.00, 0.10)": 0,
+      "[0.10, 0.20)": 0,
+      "[0.20, 0.30)": 0,
+      "[0.30, 0.40)": 0,
+      "[0.40, 0.50)": 63,
+      "[0.50, 0.60)": 2115,
+      "[0.60, 0.70)": 10609,
+      "[0.70, 0.80)": 24143,
+      "[0.80, 0.90)": 28305,
+      "[0.90, 1.00)": 8163
+    }
+  },
+  "top_20_highest_similarity_cross_domain_pairs": [
+    {
+      "claim_id": "emergent-01b83440-75e4-11e4-99be-fb3662a4a6dd",
+      "claim_text": "A woman lost her eye after being hit with a bean bag shot by police in Ferguson...",
+      "pair_idx": [
+        1,
+        10
+      ],
+      "domain_i": "mediablackoutusa.com",
+      "domain_j": "saycheesetv.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Ferguson protester shot in the eye with rubber bullet by police...",
+      "snippet_j": "Ferguson protester shot in the eye with rubber bullet by police..."
+    },
+    {
+      "claim_id": "emergent-0305ec60-ab0a-11e4-9a23-0b6010caa867",
+      "claim_text": "A fourth-grade student from Texas was suspended after threatening another student with mag...",
+      "pair_idx": [
+        5,
+        6
+      ],
+      "domain_i": "thesudburystar.com",
+      "domain_j": "torontosun.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Suspended boy threatened to make student disappear with Lord of the Rings replica ring...",
+      "snippet_j": "Suspended boy threatened to make student disappear with Lord of the Rings replica ring..."
+    },
+    {
+      "claim_id": "emergent-03eb2ff0-9809-11e4-bb36-07f7e019de19",
+      "claim_text": "Fidel Castro has died...",
+      "pair_idx": [
+        0,
+        10
+      ],
+      "domain_i": "abcnews.go.com",
+      "domain_j": "usnews.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Fidel Castro Rumors Sweep Internet, but No Sign in Cuba...",
+      "snippet_j": "Fidel Castro Rumors Sweep Internet, But No Sign in Cuba..."
+    },
+    {
+      "claim_id": "emergent-07ceb8b0-9298-11e4-b271-b1de57982894",
+      "claim_text": "Some ISIS fighters have contracted Ebola...",
+      "pair_idx": [
+        3,
+        23
+      ],
+      "domain_i": "news.yahoo.com",
+      "domain_j": "reuters.com",
+      "phi_sem": 1.0,
+      "snippet_i": "WHO says reports of suspected Ebola cases in Iraq are untrue...",
+      "snippet_j": "WHO says reports of suspected Ebola cases in Iraq are untrue..."
+    },
+    {
+      "claim_id": "emergent-197a19a0-8aba-11e4-adc5-33f8455b16a2",
+      "claim_text": "Seven underage Bosnian girls got pregnant on a school trip...",
+      "pair_idx": [
+        6,
+        11
+      ],
+      "domain_i": "couriermail.com.au",
+      "domain_j": "news.com.au",
+      "phi_sem": 1.0,
+      "snippet_i": "Seven girls fall pregnant after five day school trip in Bosnia and Herzegovina...",
+      "snippet_j": "Seven girls fall pregnant after five day school trip in Bosnia and Herzegovina..."
+    },
+    {
+      "claim_id": "emergent-229a2900-2d66-11e4-89c5-1d389b94bc4b",
+      "claim_text": "There's an audio recording of the Michael Brown shooting...",
+      "pair_idx": [
+        8,
+        33
+      ],
+      "domain_i": "news.yahoo.com",
+      "domain_j": "thewire.com",
+      "phi_sem": 1.0,
+      "snippet_i": "An audio recording of the Michael Brown shooting has reportedly surfaced...",
+      "snippet_j": "An Audio Recording of the Michael Brown Shooting Has Reportedly Surfaced..."
+    },
+    {
+      "claim_id": "emergent-2a9cb710-3673-11e4-ae63-d5574342724c",
+      "claim_text": "ISIS leader Abu Bakr al-Baghdadi was killed by an U.S. airstrike...",
+      "pair_idx": [
+        5,
+        6
+      ],
+      "domain_i": "townhall.com",
+      "domain_j": "washingtonexaminer.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Rumors of ISIS leader's death debunked...",
+      "snippet_j": "Rumors of ISIS leader's death debunked..."
+    },
+    {
+      "claim_id": "emergent-32793990-a699-11e4-aa4f-ff16e52e0d56",
+      "claim_text": "Saudi TV blurred out Michelle Obama's uncovered face during a visit to the country...",
+      "pair_idx": [
+        3,
+        7
+      ],
+      "domain_i": "freerepublic.com",
+      "domain_j": "washingtontimes.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Michelle Obama's face blurred by Saudi state television...",
+      "snippet_j": "Michelle Obama's face blurred by Saudi state television..."
+    },
+    {
+      "claim_id": "emergent-484a5f20-4e19-11e4-949b-f14041b20838",
+      "claim_text": "There is a case of Ebola in Kansas City...",
+      "pair_idx": [
+        4,
+        7
+      ],
+      "domain_i": "kctv5.com",
+      "domain_j": "kwch.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Hospital: Man not being treated for Ebola in Kansas City...",
+      "snippet_j": "Hospital: Man not being treated for Ebola in Kansas City..."
+    },
+    {
+      "claim_id": "emergent-48a17fa0-5f0b-11e4-a887-2324afc3f9a8",
+      "claim_text": "Jose Canseco was shot...",
+      "pair_idx": [
+        3,
+        7
+      ],
+      "domain_i": "hardballtalk.nbcsports.com",
+      "domain_j": "csnwashington.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Jose Canseco accidentally shot...",
+      "snippet_j": "Jose Canseco accidentally shot..."
+    },
+    {
+      "claim_id": "emergent-4c6e1e50-a1c2-11e4-a353-5b831fe927be",
+      "claim_text": "A Michigan pizza delivery guy received a 2,084 tip...",
+      "pair_idx": [
+        3,
+        5
+      ],
+      "domain_i": "freep.com",
+      "domain_j": "wzzm13.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Ann Arbor pizza delivery driver surprised with 2,000 tip...",
+      "snippet_j": "Ann Arbor pizza delivery driver surprised with 2,000 tip..."
+    },
+    {
+      "claim_id": "emergent-4d949950-78b7-11e4-b794-93ed794d7b91",
+      "claim_text": "Canadian-Israeli Gill Rosenberg captured by ISIS while fighting with Kurdish forces...",
+      "pair_idx": [
+        0,
+        14
+      ],
+      "domain_i": "hundrednews.com",
+      "domain_j": "liveleak.com",
+      "phi_sem": 1.0,
+      "snippet_i": "YPG Confirms: Gill Rosenberg Not Captured in Kobani...",
+      "snippet_j": "YPG Confirms: Gill Rosenberg Not Captured in Kobani..."
+    },
+    {
+      "claim_id": "emergent-575bfcb0-ae15-11e4-9a23-0b6010caa867",
+      "claim_text": "Tom Brokaw wants Brian Williams fired...",
+      "pair_idx": [
+        1,
+        5
+      ],
+      "domain_i": "pagesix.com",
+      "domain_j": "theblaze.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Tom Brokaw wants Brian Williams fired...",
+      "snippet_j": "Tom Brokaw Wants Brian Williams Fired..."
+    },
+    {
+      "claim_id": "emergent-5e0b9be0-8775-11e4-b1b5-4f1bd36cbfc6",
+      "claim_text": "McDonald's will stop serving overweight customers...",
+      "pair_idx": [
+        0,
+        2
+      ],
+      "domain_i": "dailybuzzlive.com",
+      "domain_j": "nymeta.co",
+      "phi_sem": 1.0,
+      "snippet_i": "McDonald's Will Stop Serving Overweight Customers Beginning 1115...",
+      "snippet_j": "MCDONALD'S WILL STOP SERVING OVERWEIGHT CUSTOMERS BEGINNING 1115..."
+    },
+    {
+      "claim_id": "emergent-876154d0-6123-11e4-b6e9-e5f029e25965",
+      "claim_text": "Apple added additional reinforcement to its iPhone 6 Plus to ensure it doesn't bend...",
+      "pair_idx": [
+        1,
+        2
+      ],
+      "domain_i": "bgr.com",
+      "domain_j": "news.yahoo.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Has Apple quietly fixed its iPhone 6 Plus Bendgate problem?...",
+      "snippet_j": "Has Apple quietly fixed its iPhone 6 Plus Bendgate problem?..."
+    },
+    {
+      "claim_id": "emergent-8e577f90-69ba-11e4-b528-9d5aa2d2e8e7",
+      "claim_text": "Big Bank Hank of the Sugarhill Gang is dead...",
+      "pair_idx": [
+        1,
+        10
+      ],
+      "domain_i": "time.com",
+      "domain_j": "tmz.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Sugarhill Gang Rapper Big Bank Hank Dies at 57...",
+      "snippet_j": "Sugarhill Gang Rapper Big Bank Hank Dies at 57..."
+    },
+    {
+      "claim_id": "emergent-8e577f90-69ba-11e4-b528-9d5aa2d2e8e7",
+      "claim_text": "Big Bank Hank of the Sugarhill Gang is dead...",
+      "pair_idx": [
+        5,
+        11
+      ],
+      "domain_i": "huffingtonpost.com",
+      "domain_j": "torontosun.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Sugarhill Gang's Big Bank Hank Dead At 57...",
+      "snippet_j": "Sugarhill Gang's Big Bank Hank dead at 57..."
+    },
+    {
+      "claim_id": "emergent-90356230-c35d-11e4-9435-a96703525a9e",
+      "claim_text": "Samsung is producing a new chip for Apple Watch...",
+      "pair_idx": [
+        0,
+        1
+      ],
+      "domain_i": "bgr.com",
+      "domain_j": "yahoo.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Samsung is reportedly making a secret new chip in the Apple Watch...",
+      "snippet_j": "Samsung is reportedly making a secret new chip in the Apple Watch..."
+    },
+    {
+      "claim_id": "emergent-98933d20-2bec-11e4-89c5-1d389b94bc4b",
+      "claim_text": "Abdel-Majed Abdel Bary beheaded James Wright Foley...",
+      "pair_idx": [
+        13,
+        14
+      ],
+      "domain_i": "smh.com.au",
+      "domain_j": "stuff.co.nz",
+      "phi_sem": 1.0,
+      "snippet_i": "Rapper identified as James Foley's executioner: reports...",
+      "snippet_j": "Rapper identified as James Foley's executioner: reports..."
+    },
+    {
+      "claim_id": "emergent-9a1efdd0-4cc8-11e4-949b-f14041b20838",
+      "claim_text": "Google will purchase roughly half of Pacific Shores office park...",
+      "pair_idx": [
+        2,
+        3
+      ],
+      "domain_i": "bloomberg.com",
+      "domain_j": "businessweek.com",
+      "phi_sem": 1.0,
+      "snippet_i": "Google Said to Buy Redwood City Offices for 585 Million...",
+      "snippet_j": "Google Said to Buy Redwood City Offices for 585 Million..."
+    }
+  ],
+  "top_20_lowest_similarity_same_domain_pairs": [
+    {
+      "claim_id": "pomt-09870",
+      "claim_text": "The John McCain Twitter account has more than 1.1 million followers. The official White Ho...",
+      "pair_idx": [
+        0,
+        4
+      ],
+      "domain_i": "dailymail.co.uk",
+      "domain_j": "dailymail.co.uk",
+      "phi_sem": 0.5075,
+      "snippet_i": "BBC spends over £27k every working day on taxis for staff over .... Dec 7, 2014 ... BBC's £21million taxi bill: Corporat...",
+      "snippet_j": "American mum drops her son's rainbow birthday cake in front of .... Sep 29, 2016 ... His mother proudly smiles as she ho..."
+    },
+    {
+      "claim_id": "pomt-11834",
+      "claim_text": "Since 1965, California has built \"six (college) campuses but 23 prisons.\"...",
+      "pair_idx": [
+        5,
+        7
+      ],
+      "domain_i": "en.wikipedia.org",
+      "domain_j": "en.wikipedia.org",
+      "phi_sem": 0.523,
+      "snippet_i": "Ted Bundy - Wikipedia. Theodore Robert Bundy was an American serial killer, kidnapper, rapist, burglar,  and ... Bundy w...",
+      "snippet_j": "Simon Fraser University - Wikipedia. Simon Fraser University (SFU) is a public research university in British Columbia, ..."
+    },
+    {
+      "claim_id": "pomt-02137",
+      "claim_text": "Idaho Republican Rep. Mike Simpson is a \"liberal\" who voted with Nancy Pelosi to \"fund sex...",
+      "pair_idx": [
+        2,
+        4
+      ],
+      "domain_i": "en.wikipedia.org",
+      "domain_j": "en.wikipedia.org",
+      "phi_sem": 0.5312,
+      "snippet_i": "Darrell Issa - Wikipedia. Darrell Edward Issa is the Republican U.S. Representative for California's 49th  congressional...",
+      "snippet_j": "Planned Parenthood - Wikipedia. Planned Parenthood Federation of America, Inc. (PPFA), or Planned Parenthood,  is a nonp..."
+    },
+    {
+      "claim_id": "pomt-02908",
+      "claim_text": "Says Rick Scott \"didn’t even come to his own education summit. But he did take time to go ...",
+      "pair_idx": [
+        3,
+        5
+      ],
+      "domain_i": "en.wikipedia.org",
+      "domain_j": "en.wikipedia.org",
+      "phi_sem": 0.5376,
+      "snippet_i": "Tea Party movement - Wikipedia. The Tea Party movement is an American fiscally conservative political movement  within t...",
+      "snippet_j": "Rick Scott - Wikipedia. Richard Lynn Scott (né Myers; born December 1, 1952) is an American  businessman and politician,..."
+    },
+    {
+      "claim_id": "emergent-dfc3a4a0-5964-11e4-aaf5-a1ddcfbcd5a9",
+      "claim_text": "ISIS captured a U.S. airdrop of weapons intended for Kurdish fighters...",
+      "pair_idx": [
+        16,
+        17
+      ],
+      "domain_i": "theatlantic.com",
+      "domain_j": "theatlantic.com",
+      "phi_sem": 0.549,
+      "snippet_i": "More American Weapons for ISIS...",
+      "snippet_j": "Cold Turkey..."
+    },
+    {
+      "claim_id": "pomt-09870",
+      "claim_text": "The John McCain Twitter account has more than 1.1 million followers. The official White Ho...",
+      "pair_idx": [
+        2,
+        4
+      ],
+      "domain_i": "dailymail.co.uk",
+      "domain_j": "dailymail.co.uk",
+      "phi_sem": 0.5504,
+      "snippet_i": "Married At First Sight finale tops the ratings beating House Rules .... Apr 28, 2016 ... Married At First Sight finale t...",
+      "snippet_j": "American mum drops her son's rainbow birthday cake in front of .... Sep 29, 2016 ... His mother proudly smiles as she ho..."
+    },
+    {
+      "claim_id": "pomt-11834",
+      "claim_text": "Since 1965, California has built \"six (college) campuses but 23 prisons.\"...",
+      "pair_idx": [
+        3,
+        7
+      ],
+      "domain_i": "en.wikipedia.org",
+      "domain_j": "en.wikipedia.org",
+      "phi_sem": 0.5542,
+      "snippet_i": "List of school shootings in the United States - Wikipedia. This article lists in chronology and provides additional deta...",
+      "snippet_j": "Simon Fraser University - Wikipedia. Simon Fraser University (SFU) is a public research university in British Columbia, ..."
+    },
+    {
+      "claim_id": "pomt-07669",
+      "claim_text": "Any child born prematurely, according to the president, in his own words, can be killed....",
+      "pair_idx": [
+        4,
+        6
+      ],
+      "domain_i": "en.wikipedia.org",
+      "domain_j": "en.wikipedia.org",
+      "phi_sem": 0.5568,
+      "snippet_i": "Will Rogers - Wikipedia. William Penn Adair \"Will\" Rogers (November 4, 1879 – August 15, 1935) was a  stage and motion p...",
+      "snippet_j": "Calvin Coolidge - Wikipedia. His response to the Boston Police Strike of 1919 thrust him into the national  spotlight an..."
+    },
+    {
+      "claim_id": "pomt-09301",
+      "claim_text": "Says Crist campaign website \"has eliminated all references to our Republican Party.\"...",
+      "pair_idx": [
+        2,
+        8
+      ],
+      "domain_i": "nytimes.com",
+      "domain_j": "nytimes.com",
+      "phi_sem": 0.5618,
+      "snippet_i": "Pressured in Senate Race, Crist May Leave G.O.P. - The New York .... Apr 19, 2010 ... “It really doesn't have any impact...",
+      "snippet_j": "How the 'War on Christmas' Controversy Was Created - The New .... Dec 19, 2016 ... The idea that the Christian holiday w..."
+    },
+    {
+      "claim_id": "pomt-09870",
+      "claim_text": "The John McCain Twitter account has more than 1.1 million followers. The official White Ho...",
+      "pair_idx": [
+        0,
+        2
+      ],
+      "domain_i": "dailymail.co.uk",
+      "domain_j": "dailymail.co.uk",
+      "phi_sem": 0.5628,
+      "snippet_i": "BBC spends over £27k every working day on taxis for staff over .... Dec 7, 2014 ... BBC's £21million taxi bill: Corporat...",
+      "snippet_j": "Married At First Sight finale tops the ratings beating House Rules .... Apr 28, 2016 ... Married At First Sight finale t..."
+    },
+    {
+      "claim_id": "pomt-05338",
+      "claim_text": "Sources show (Connie) Mack as a resident of California, living with his wife in Palm Sprin...",
+      "pair_idx": [
+        5,
+        7
+      ],
+      "domain_i": "en.wikipedia.org",
+      "domain_j": "en.wikipedia.org",
+      "phi_sem": 0.5738,
+      "snippet_i": "Coachella Valley - Wikipedia. The Coachella Valley is a desert valley in Southern California which extends for  approxim...",
+      "snippet_j": "Palm Beach County, Florida - Wikipedia. Palm Beach County is a county in the state of Florida that is directly north of ..."
+    },
+    {
+      "claim_id": "pomt-05374",
+      "claim_text": "The Obama White House recognizes a \"baby that has not been born\" for security purposes....",
+      "pair_idx": [
+        1,
+        5
+      ],
+      "domain_i": "obamawhitehouse.archives.gov",
+      "domain_j": "obamawhitehouse.archives.gov",
+      "phi_sem": 0.5776,
+      "snippet_i": "President Obama's Long Form Birth Certificate | whitehouse.gov. Apr 27, 2011 ... Since President Obama believed the dist...",
+      "snippet_j": "Address by President Obama to the 71st Session of the United .... Sep 20, 2016 ... I do not believe those visions can de..."
+    },
+    {
+      "claim_id": "pomt-05309",
+      "claim_text": "Gov. Scott Walker is helping pay for the criminal defense of a man accused of \"boy rape.\"...",
+      "pair_idx": [
+        3,
+        5
+      ],
+      "domain_i": "en.wikipedia.org",
+      "domain_j": "en.wikipedia.org",
+      "phi_sem": 0.581,
+      "snippet_i": "Scott Walker (politician) - Wikipedia. Scott Kevin Walker (born November 2, 1967) is an American politician who  served ...",
+      "snippet_j": "Scottsboro Boys - Wikipedia. The Scottsboro Boys were nine African American teenagers, ages 13 to 20,  falsely accused i..."
+    },
+    {
+      "claim_id": "pomt-05338",
+      "claim_text": "Sources show (Connie) Mack as a resident of California, living with his wife in Palm Sprin...",
+      "pair_idx": [
+        3,
+        7
+      ],
+      "domain_i": "en.wikipedia.org",
+      "domain_j": "en.wikipedia.org",
+      "phi_sem": 0.5817,
+      "snippet_i": "Sonny Bono - Wikipedia. Salvatore Phillip \"Sonny\" Bono was an American singer-songwriter, producer,  actor, and politici...",
+      "snippet_j": "Palm Beach County, Florida - Wikipedia. Palm Beach County is a county in the state of Florida that is directly north of ..."
+    },
+    {
+      "claim_id": "pomt-12945",
+      "claim_text": "Says a celebrity praises locals for their help after an automotive breakdown....",
+      "pair_idx": [
+        3,
+        5
+      ],
+      "domain_i": "ajc.com",
+      "domain_j": "ajc.com",
+      "phi_sem": 0.582,
+      "snippet_i": "Georgia Southern students who survived kidnapping, sex assault .... Aug 27, 2018 ... “These women are survivors, warrior...",
+      "snippet_j": "Karen Handel knocks Jon Ossoff's Hollywood help after Alyssa .... A day after actress Alyssa Milano and actor Christophe..."
+    },
+    {
+      "claim_id": "pomt-09862",
+      "claim_text": "Page 992 of the health care bill will \"establish school-based 'health' clinics. Your child...",
+      "pair_idx": [
+        4,
+        5
+      ],
+      "domain_i": "issuu.com",
+      "domain_j": "issuu.com",
+      "phi_sem": 0.5846,
+      "snippet_i": "Jp090117 low by JewishPress.com - issuu. Title: Jp090117 low, Author: JewishPress.com, Name: Jp090117 low, Length:  119 ...",
+      "snippet_j": "Jp041516 low by JewishPress.com - issuu. Apr 12, 2016 ... “No,” I told her, “that's it, she's frozen in time, she'll alw..."
+    },
+    {
+      "claim_id": "pomt-07669",
+      "claim_text": "Any child born prematurely, according to the president, in his own words, can be killed....",
+      "pair_idx": [
+        5,
+        8
+      ],
+      "domain_i": "biography.com",
+      "domain_j": "biography.com",
+      "phi_sem": 0.5932,
+      "snippet_i": "Joe Biden - U.S. Representative, U.S. Vice President - Biography.com. Nov 10, 2017 ... While serving as councilman, in 1...",
+      "snippet_j": "Andrew Jackson - Lawyer, U.S. Representative, U.S. Senator, U.S. .... 2 days ago ... President Andrew Jackson was the fi..."
+    },
+    {
+      "claim_id": "pomt-04560",
+      "claim_text": "Barack Hussein Obama will ... force courts to accept Islamic Sharia law in domestic disput...",
+      "pair_idx": [
+        5,
+        8
+      ],
+      "domain_i": "obamawhitehouse.archives.gov",
+      "domain_j": "obamawhitehouse.archives.gov",
+      "phi_sem": 0.5942,
+      "snippet_i": "Remarks by President Obama to the United Nations General Assembly. Sep 28, 2015 ... No nation in this Assembly can insul...",
+      "snippet_j": "President Barack Obama's Inaugural Address | whitehouse.gov. Jan 21, 2009 ... Yesterday, President Obama delivered his I..."
+    },
+    {
+      "claim_id": "pomt-07669",
+      "claim_text": "Any child born prematurely, according to the president, in his own words, can be killed....",
+      "pair_idx": [
+        3,
+        8
+      ],
+      "domain_i": "biography.com",
+      "domain_j": "biography.com",
+      "phi_sem": 0.5944,
+      "snippet_i": "Chief Joseph - - Biography.com. Apr 22, 2015 ... Early Years. The leader of one band of the Nez Perce people, Chief Jose...",
+      "snippet_j": "Andrew Jackson - Lawyer, U.S. Representative, U.S. Senator, U.S. .... 2 days ago ... President Andrew Jackson was the fi..."
+    },
+    {
+      "claim_id": "pomt-07669",
+      "claim_text": "Any child born prematurely, according to the president, in his own words, can be killed....",
+      "pair_idx": [
+        2,
+        4
+      ],
+      "domain_i": "en.wikipedia.org",
+      "domain_j": "en.wikipedia.org",
+      "phi_sem": 0.599,
+      "snippet_i": "John Tyler - Wikipedia. After the American Civil War began in 1861, Tyler won election to the  Confederate House of Repr...",
+      "snippet_j": "Will Rogers - Wikipedia. William Penn Adair \"Will\" Rogers (November 4, 1879 – August 15, 1935) was a  stage and motion p..."
+    }
+  ]
+}

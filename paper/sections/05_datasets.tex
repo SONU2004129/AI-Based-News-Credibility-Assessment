@@ -1,0 +1,44 @@
+% =============================================================================
+% SECTION 5: DATASETS AND BENCHMARK AUDIT
+% =============================================================================
+
+\section{Datasets and Benchmark Audit}
+\label{sec:datasets}
+
+To ensure reproducible, high-quality empirical evaluation, we evaluate across two established fact-checking benchmarks comprising 1,800 total claims and 16,482 evidence documents.
+
+\subsection{MultiFC Benchmark}
+MultiFC~\cite{augenstein2019multifc} is a multi-domain fact-checking benchmark containing claims from prominent professional fact-checking organizations. We utilize the PolitiFact portal subset (\texttt{pomt}), which provides claim statements, contextual fact-check metadata, original verdict ratings, and search-retrieved news articles. 
+Following standard fact-checking evaluation protocols, fine-grained ratings are mapped to binary veracity labels: \textit{True} and \textit{Mostly True} map to $y=1$ (credible); \textit{False}, \textit{Mostly False}, and \textit{Pants on Fire} map to $y=0$ (not credible); ambiguous intermediate ratings (\textit{Half-True}) are excluded to eliminate label ambiguity. In total, 1,500 MultiFC claims (1,200 dev partition + 300 train partition) are incorporated.
+
+\subsection{Emergent Benchmark}
+Emergent~\cite{ferreira2016emergent} is a rumor verification dataset comprising 300 real-world news claims associated with 2,595 journalistic articles gathered from diverse online news outlets during breaking news events. Each article contains headline, body text, outlet domain, and stance annotations (for, against, or observing the claim). Binary veracity ground-truth is available for resolved rumors ($y \in \{0, 1\}$), while 23 unresolved rumors ($y = \text{None}$) are retained for representation modeling and excluded from supervised binary loss computation.
+
+\subsection{Empirical Retrieval Feasibility and Benchmark Audit}
+In preliminary feasibility investigations, we evaluated live evidence retrieval via the GDELT DOC 2.0 API over historical claims from FakeNewsNet~\cite{shu2020fakenewsnet}. However, empirical audits revealed severe data engineering bottlenecks: historical news URLs exhibited over $78\%$ link-rot (404/dead links), while live archival recovery via the Wayback Machine introduced unpredictable crawler rate-limiting and paywall degradation. Consequently, to guarantee rigorous reproducibility, experiments are conducted over the verified multi-source evidence sets of MultiFC and Emergent.
+
+\subsection{Dataset Partitions and Inclusions}
+Table~\ref{tab:dataset_summary} summarizes the complete corpus. Under the minimum evidence inclusion policy (§\ref{sec:problem_formulation}), multi-source experiments ($A_1$--$A_5$) require $N \ge 2$ evidence documents ($n = 1,776$ claims). Claims with $N < 2$ ($n = 24$) are retained for single-claim baseline comparisons ($A_0$).
+
+\begin{table}[t]
+\centering
+\caption{Dataset Summary and Stratified Split Partitions}
+\label{tab:dataset_summary}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Metric / Partition} & \textbf{MultiFC} & \textbf{Emergent} & \textbf{Combined} \\
+\midrule
+Total Claims Evaluated & 1,500 & 300 & \textbf{1,800} \\
+Total Evidence Documents & 13,887 & 2,595 & \textbf{16,482} \\
+Mean Documents per Claim & 9.26 & 8.65 & \textbf{9.16} \\
+Multi-Source Claims ($N \ge 2$) & 1,499 & 277 & \textbf{1,776} \\
+Single-Article Claims ($N < 2$) & 1 & 23 & \textbf{24} \\
+\midrule
+\textbf{Train Partition (60\%)} & 899 & 166 & \textbf{1,065} \\
+\textbf{Validation Partition (20\%)} & 300 & 55 & \textbf{355} \\
+\textbf{Test Partition (20\%)} & 300 & 56 & \textbf{356} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The dataset is partitioned using stratified 60/20/20 train/validation/test splits based on class labels, ensuring identical label proportions across partitions. An independent audit confirmed zero claim overlap between train, validation, and test sets ($\text{Train} \cap \text{Val} \cap \text{Test} = \emptyset$).

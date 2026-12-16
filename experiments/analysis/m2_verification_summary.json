@@ -1,0 +1,185 @@
+{
+  "gate_status": "PASS",
+  "total_claims_encoded": 364,
+  "total_evidence_items_encoded": 3375,
+  "sbert_model": "all-mpnet-base-v2 (frozen)",
+  "sbert_dim": 768,
+  "sbert_l2_normalized": true,
+  "roberta_model": "roberta-base (frozen)",
+  "roberta_dim": 768,
+  "nan_inf_errors": 0,
+  "sbert_norm_errors": 0,
+  "disk_usage_mb": 20.85,
+  "sample_records": [
+    {
+      "claim_id": "pomt-00064",
+      "label": 0,
+      "n_evidence": 9,
+      "e_c_shape": [
+        768
+      ],
+      "e_c_l2_norm": 1.0,
+      "h_c_shape": [
+        768
+      ],
+      "e_a_shape": [
+        9,
+        768
+      ],
+      "h_a_shape": [
+        9,
+        768
+      ],
+      "sample_e_c_values": [
+        -0.04566,
+        0.08564,
+        0.02558,
+        0.06338,
+        0.00614
+      ],
+      "sample_h_c_values": [
+        -0.08159,
+        0.06605,
+        0.00466,
+        -0.09716,
+        0.10489
+      ]
+    },
+    {
+      "claim_id": "pomt-00076",
+      "label": 0,
+      "n_evidence": 9,
+      "e_c_shape": [
+        768
+      ],
+      "e_c_l2_norm": 1.0,
+      "h_c_shape": [
+        768
+      ],
+      "e_a_shape": [
+        9,
+        768
+      ],
+      "h_a_shape": [
+        9,
+        768
+      ],
+      "sample_e_c_values": [
+        -0.03634,
+        0.06679,
+        -0.01789,
+        0.07041,
+        -0.04772
+      ],
+      "sample_h_c_values": [
+        0.00068,
+        0.07276,
+        -0.01046,
+        -0.14133,
+        0.03833
+      ]
+    },
+    {
+      "claim_id": "pomt-00143",
+      "label": 0,
+      "n_evidence": 9,
+      "e_c_shape": [
+        768
+      ],
+      "e_c_l2_norm": 1.0,
+      "h_c_shape": [
+        768
+      ],
+      "e_a_shape": [
+        9,
+        768
+      ],
+      "h_a_shape": [
+        9,
+        768
+      ],
+      "sample_e_c_values": [
+        -0.01278,
+        0.05766,
+        -0.01354,
+        -0.02723,
+        0.00755
+      ],
+      "sample_h_c_values": [
+        -0.0884,
+        0.15384,
+        0.00889,
+        -0.15885,
+        0.02286
+      ]
+    },
+    {
+      "claim_id": "pomt-00147",
+      "label": 0,
+      "n_evidence": 9,
+      "e_c_shape": [
+        768
+      ],
+      "e_c_l2_norm": 1.0,
+      "h_c_shape": [
+        768
+      ],
+      "e_a_shape": [
+        9,
+        768
+      ],
+      "h_a_shape": [
+        9,
+        768
+      ],
+      "sample_e_c_values": [
+        -0.0472,
+        0.06841,
+        0.02046,
+        0.06296,
+        -0.01755
+      ],
+      "sample_h_c_values": [
+        -0.06592,
+        0.1175,
+        -0.01897,
+        -0.11442,
+        0.04344
+      ]
+    },
+    {
+      "claim_id": "pomt-00259",
+      "label": 0,
+      "n_evidence": 9,
+      "e_c_shape": [
+        768
+      ],
+      "e_c_l2_norm": 1.0,
+      "h_c_shape": [
+        768
+      ],
+      "e_a_shape": [
+        9,
+        768
+      ],
+      "h_a_shape": [
+        9,
+        768
+      ],
+      "sample_e_c_values": [
+        -0.00718,
+        0.07376,
+        0.04023,
+        0.00628,
+        -0.01825
+      ],
+      "sample_h_c_values": [
+        -0.07261,
+        0.06362,
+        -0.02531,
+        -0.10749,
+        0.07948
+      ]
+    }
+  ]
+}

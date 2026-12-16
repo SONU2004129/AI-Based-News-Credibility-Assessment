@@ -1,0 +1,26 @@
+# Datasets (large raw & processed files; keep data/splits/)
+data/raw/
+data/processed/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual environments & environment variables
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Temporary report/cover rendering images & scratch files
+demo/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

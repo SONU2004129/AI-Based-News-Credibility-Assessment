@@ -1,0 +1,98 @@
+{
+  "T1": {
+    "comparison": "A0 vs A1",
+    "description": "T1: Does multi-source evidence help over claim-only?",
+    "accuracy_a": 0.6426,
+    "accuracy_b": 0.6547,
+    "mcnemar": {
+      "b": 4,
+      "c": 32,
+      "statistic": 20.25,
+      "p_value": 6.795346249477419e-06,
+      "test_type": "chi_squared"
+    },
+    "cohens_h": 0.0252,
+    "p_corrected_threshold": 0.0083,
+    "significant_after_bonferroni": true
+  },
+  "T2": {
+    "comparison": "A1 vs A2",
+    "description": "T2: Does relevance attention help over uniform aggregation?",
+    "accuracy_a": 0.6547,
+    "accuracy_b": 0.6486,
+    "mcnemar": {
+      "b": 1,
+      "c": 1,
+      "statistic": 2.0,
+      "p_value": 1.0,
+      "test_type": "exact_binomial"
+    },
+    "cohens_h": 0.0126,
+    "p_corrected_threshold": 0.0083,
+    "significant_after_bonferroni": false
+  },
+  "T3": {
+    "comparison": "A2 vs A3",
+    "description": "T3: Does contradiction signal help over relevance-only? (H2)",
+    "accuracy_a": 0.6486,
+    "accuracy_b": 0.6486,
+    "mcnemar": {
+      "b": 1,
+      "c": 1,
+      "statistic": 2.0,
+      "p_value": 1.0,
+      "test_type": "exact_binomial"
+    },
+    "cohens_h": 0.0,
+    "p_corrected_threshold": 0.0083,
+    "significant_after_bonferroni": false
+  },
+  "T4": {
+    "comparison": "A2 vs A4",
+    "description": "T4: Does independence weighting help over relevance-only? (H1, primary)",
+    "accuracy_a": 0.6486,
+    "accuracy_b": 0.6517,
+    "mcnemar": {
+      "b": 2,
+      "c": 1,
+      "statistic": 3.0,
+      "p_value": 1.0,
+      "test_type": "exact_binomial"
+    },
+    "cohens_h": 0.0063,
+    "p_corrected_threshold": 0.0083,
+    "significant_after_bonferroni": false
+  },
+  "T5": {
+    "comparison": "A4 vs A4b",
+    "description": "T5: Does adding contradiction to independence-weighted system help?",
+    "accuracy_a": 0.6517,
+    "accuracy_b": 0.6517,
+    "mcnemar": {
+      "b": 1,
+      "c": 1,
+      "statistic": 2.0,
+      "p_value": 1.0,
+      "test_type": "exact_binomial"
+    },
+    "cohens_h": 0.0,
+    "p_corrected_threshold": 0.0083,
+    "significant_after_bonferroni": false
+  },
+  "T6": {
+    "comparison": "A4b vs A5",
+    "description": "T6: Does L_ind regularizer improve A4b?",
+    "accuracy_a": 0.6517,
+    "accuracy_b": 0.6517,
+    "mcnemar": {
+      "b": 0,
+      "c": 0,
+      "statistic": 0.0,
+      "p_value": 1.0,
+      "test_type": "exact"
+    },
+    "cohens_h": 0.0,
+    "p_corrected_threshold": 0.0083,
+    "significant_after_bonferroni": false
+  }
+}

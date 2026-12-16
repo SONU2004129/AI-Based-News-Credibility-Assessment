@@ -1,0 +1,85 @@
+\contentsline {chapter}{DECLARATION}{ii}{chapter*.1}%
+\contentsline {chapter}{Certificate}{iii}{chapter*.2}%
+\contentsline {chapter}{ACKNOWLEDGEMENT}{iv}{chapter*.3}%
+\contentsline {chapter}{NTCC APPROVAL LETTER}{v}{section*.4}%
+\contentsline {chapter}{ABSTRACT}{vi}{chapter*.5}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Background and Motivation}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Problem Statement}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Research Objectives}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Research Questions}{3}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Scope of the Project}{3}{section.1.5}%
+\contentsline {section}{\numberline {1.6}Report Organization}{3}{section.1.6}%
+\contentsline {chapter}{\numberline {2}Review of Literature}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Fake News Detection and Credibility Scoring}{5}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Automated Claim Verification and Evidence Retrieval}{5}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Multi-Source Evidence Fusion Frameworks}{6}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Source Redundancy, Syndication, and Dependency Modeling}{6}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Contradiction Detection via Natural Language Inference}{6}{section.2.5}%
+\contentsline {section}{\numberline {2.6}Uncertainty Quantification and Model Calibration}{7}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Literature Gap Analysis and Synthesis}{7}{section.2.7}%
+\contentsline {chapter}{\numberline {3}Methodology}{8}{chapter.3}%
+\contentsline {section}{\numberline {3.1}System Architecture Overview}{8}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Underlying Component Foundations}{9}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Module M1: Evidence Retrieval and Processing}{10}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Module M2: Contextual Text Encoding}{10}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Contextual Claim-Evidence Representations (RoBERTa-base)}{10}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Semantic Embeddings (Sentence-BERT)}{10}{subsection.3.4.2}%
+\contentsline {section}{\numberline {3.5}Module M3: Source Independence Proxy}{10}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Module M4: NLI Contradiction Detection}{11}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Module M5: Evidence Aggregation}{12}{section.3.7}%
+\contentsline {section}{\numberline {3.8}Module M6: Credibility Scoring and Calibration}{12}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}A5 Independence Regularization Loss}{13}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Post-Hoc Temperature Scaling}{13}{subsection.3.8.2}%
+\contentsline {subsection}{\numberline {3.8.3}Composite Uncertainty Estimation}{13}{subsection.3.8.3}%
+\contentsline {chapter}{\numberline {4}Data Collection and Preprocessing}{14}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Benchmark Datasets Overview}{14}{section.4.1}%
+\contentsline {section}{\numberline {4.2}MultiFC Dataset (PolitiFact Portal)}{14}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Binary Label Mapping and Filtering}{14}{subsection.4.2.1}%
+\contentsline {section}{\numberline {4.3}Emergent Dataset}{15}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Empirical Retrieval Feasibility Audit}{15}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Inclusion Filtering and Boundary Policy}{16}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Dataset Partitions and Zero-Leakage Audit}{16}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Analysis and Experimental Setup}{17}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Hardware and Computational Environment}{17}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Ablation Study Architecture}{17}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Training Protocol and Frozen-Encoder Policy}{18}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Frozen Encoder Policy (Constraint C-4)}{18}{subsection.5.3.1}%
+\contentsline {section}{\numberline {5.4}Evaluation Metrics Formulation}{19}{section.5.4}%
+\contentsline {section}{\numberline {5.5}Pre-Registered Statistical Hypothesis Testing}{19}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Paired McNemar Tests and Bonferroni Correction}{20}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Bootstrap Confidence Intervals and Effect Sizes}{20}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Exploratory vs Confirmatory Designations}{20}{subsection.5.5.3}%
+\contentsline {chapter}{\numberline {6}Results, Findings, and Outcomes}{21}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Overall Experimental Performance}{21}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Statistical Hypothesis Testing Outcomes}{21}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Detailed Analysis of Key Findings}{21}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Finding 1: External Evidence Decisively Outperforms Claim-Only Assessment}{21}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}Finding 2: Uniform Evidence Pooling Acts as a Resilient Baseline}{22}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Finding 3: Contradiction Modeling Improves Soft Ranking and Calibration}{22}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.3.4}Finding 4: Equivalence of A4b and A5 Under Fixed Embeddings}{23}{subsection.6.3.4}%
+\contentsline {subsection}{\numberline {6.3.5}Finding 5: Temperature Scaling Mitigates Neural Overconfidence}{23}{subsection.6.3.5}%
+\contentsline {section}{\numberline {6.4}Visualization and Figure Analysis}{23}{section.6.4}%
+\contentsline {chapter}{\numberline {7}Limitations and Delimitations of the Study}{26}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Dataset and Metadata Limitations}{26}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Methodological and Architectural Limitations}{26}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Data Engineering and Web Retrieval Constraints}{27}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Scope and Delimitations}{27}{section.7.4}%
+\contentsline {chapter}{\numberline {8}Future Scope and Extensions}{28}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Causal Provenance and Citation Lineage Modeling}{28}{section.8.1}%
+\contentsline {section}{\numberline {8.2}Temporal-Aware Fact-Checking Benchmarks}{28}{section.8.2}%
+\contentsline {section}{\numberline {8.3}End-to-End Differentiable Fusion}{28}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Multilingual and Regional Language Verification}{28}{section.8.4}%
+\contentsline {section}{\numberline {8.5}Multimodal Evidence Verification}{29}{section.8.5}%
+\contentsline {section}{\numberline {8.6}Interactive Decision Dashboards for Journalists}{29}{section.8.6}%
+\contentsline {chapter}{\numberline {9}Conclusions}{30}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Summary of Research Accomplished}{30}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Core Empirical Conclusions}{30}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Concluding Remarks}{31}{section.9.3}%
+\contentsline {chapter}{References}{32}{section*.9}%
+\contentsline {chapter}{NTCC Project Summary and Progress Reports (WPR 1--6)}{35}{section*.11}%
+\contentsline {chapter}{\numberline {A}Algorithms and Mathematical Formulations}{43}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Algorithm 1: Source Independence Weight Computation (Module M3)}{43}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Algorithm 2: Cross-Encoder Contradiction Detection (Module M4)}{44}{section.A.2}%
+\contentsline {chapter}{\numberline {B}Hyperparameter Configuration}{45}{appendix.B}%
+\contentsline {chapter}{\numberline {C}Feature Vector Dimension Schema}{46}{appendix.C}%

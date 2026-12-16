@@ -1,0 +1,33 @@
+% =============================================================================
+% SECTION 1: INTRODUCTION
+% =============================================================================
+
+\section{Introduction}
+\label{sec:introduction}
+
+The rapid diffusion of unverified news and digital misinformation across online platforms poses severe risks to democratic processes, public health communication, and financial market stability~\cite{oshikawa2020survey, thorne2018survey}. Early automated approaches to misinformation detection framed the task primarily as single-document or claim-only text classification, relying on lexical style, affective sentiment, clickbait syntax, or domain-level reputational priors~\cite{wang2017liar, shu2020fakenewsnet}. While stylometric classifiers achieve reasonable accuracy on closed, synthetic datasets, they generalize poorly to sophisticated real-world misinformation where falsehoods are framed in objective, authoritative journalistic prose.
+
+To overcome the inherent limitations of isolated claim analysis, modern fact-checking architectures adopt an \textit{evidence-based} verification paradigm: given a controversial claim statement, the system retrieves external reporting articles from news corpora and assesses veracity through cross-document evidence aggregation~\cite{thorne2018fever, augenstein2019multifc, dmonte2024survey}. 
+
+However, existing multi-source evidence fusion systems predominantly operate under an unexamined simplifying assumption: they treat all retrieved evidence documents as mutually independent observations of the truth~\cite{dong2024emif, xu2022get}. In real-world journalism, this assumption frequently fails due to information cascades and syndicated republishing. When a major wire service (e.g., Reuters or Associated Press) or a prominent digital outlet releases a report, dozens of downstream regional outlets republish identical or near-identical text verbatim. If an unverified rumor is propagated through syndicated republication, an automated system that pools evidence naively may misinterpret fifty non-independent reprints as fifty independent confirmations of the claim.
+
+Furthermore, news coverage surrounding developing stories often contains explicit narrative contradictions. When reporting outlets disagree on key facts, the presence of cross-document conflict signals high epistemic uncertainty, which should lower confidence in a conclusive veracity judgment.
+
+\subsection{Research Objective}
+In this paper, we conduct a rigorous, pre-registered empirical investigation into the following core research question:
+\begin{quote}
+\textit{Does an evidence aggregation model that explicitly accounts for pairwise source redundancy and cross-document contradiction outperform naive evidence pooling in automated news credibility assessment?}
+\end{quote}
+
+Rather than treating the superiority of complex evidence weighting as an assumed foregone conclusion, we establish an end-to-end modular evaluation framework and evaluate multiple ablation architectures ($A_0$ through $A_5$) under strict pre-registered hypothesis testing ($\alpha = 0.0083$ with Bonferroni correction) and bootstrap confidence estimation ($B = 10{,}000$).
+
+\subsection{Key Verified Contributions}
+Our primary findings and contributions are as follows:
+\begin{enumerate}
+    \item \textbf{Empirical Confirmation of Multi-Source Benefit}: We demonstrate that aggregating multi-source evidence documents ($A_1$) yields a statistically significant improvement over evaluating claim statements in isolation ($A_0$) across 1,800 benchmark news claims ($\chi^2 = 20.25, p = 6.80 \times 10^{-6}$, Macro-F1 increases from $0.6088$ to $0.6387$).
+    \item \textbf{Rigorous Evaluation of Source Independence Weighting}: We formulate a multi-factor source independence proxy incorporating semantic similarity and outlet domain overlap. Our pre-registered statistical tests reveal that heuristic independence weighting ($A_4$, Acc = $65.17\%$) does not statistically outperform naive uniform evidence pooling ($A_1$, Acc = $65.47\%$, $p = 1.00000$). This establishes an important, scientifically conservative negative/neutral finding: uniform pooling is a surprisingly robust baseline under frozen encoder representations.
+    \item \textbf{Contradiction Modeling for Calibration and Ranking}: We integrate cross-encoder Natural Language Inference (DeBERTa-v3-large) to detect pairwise sentence-level contradictions. While contradiction scores ($\kappa_c$) do not significantly alter discrete binary accuracy cutoffs, they improve soft ranking (AUC-ROC reaching $0.6978$) and enable superior probability calibration.
+    \item \textbf{Probability Calibration via Temperature Scaling}: We show that post-hoc temperature scaling ($T \approx 0.5589$) effectively transforms raw neural logits into well-calibrated credibility estimates, achieving a $33.1\%$ relative reduction in Expected Calibration Error ($0.0867 \rightarrow 0.0580$).
+\end{enumerate}
+
+The remainder of this paper is organized as follows: Section~\ref{sec:related_work} surveys related literature; Section~\ref{sec:research_gap} formalizes the research gap and hypotheses; Section~\ref{sec:problem_formulation} defines mathematical notation; Section~\ref{sec:datasets} details the benchmark corpora; Section~\ref{sec:proposed_system} describes the proposed modular architecture; Section~\ref{sec:experimental_setup} outlines the experimental protocol; Section~\ref{sec:results} presents empirical findings; Section~\ref{sec:discussion} discusses implications; Section~\ref{sec:limitations} and Section~\ref{sec:threats_to_validity} evaluate limitations and validity; Section~\ref{sec:conclusion} concludes; and Section~\ref{sec:future_work} suggests future directions.

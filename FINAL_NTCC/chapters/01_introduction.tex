@@ -1,0 +1,73 @@
+% =============================================================================
+% CHAPTER 1: INTRODUCTION
+% =============================================================================
+
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Background and Motivation}
+\label{sec:intro_background}
+Online platforms and automated recommendation feeds deliver news faster than traditional editorial pipelines can verify it. While this broadens access to information, it also accelerates the spread of unverified claims, clickbait, and coordinated disinformation campaigns. The resulting pollution of digital media undermines public discourse, election integrity, emergency response efforts, and trust in institutional reporting~\cite{oshikawa2020survey, thorne2018survey}.
+
+To tackle this problem, automated fact-checking and news credibility systems have emerged as an active area within NLP and machine learning~\cite{dmonte2024survey}. Early detection systems framed veracity assessment as isolated document classification~\cite{wang2017liar, shu2020fakenewsnet}. They relied heavily on surface stylometry, emotional polarity, punctuation patterns, and linguistic exaggeration within isolated claim texts. However, stylometric cues present structural flaws:
+\begin{itemize}
+    \item \textbf{Stylistic Mismatch}: Deceptive narratives and state-sponsored propaganda can be written in neutral, formal journalistic prose that easily tricks stylistic filters.
+    \item \textbf{Domain Brittleness}: Models trained on narrow domains, such as political speeches, degrade sharply when exposed to breaking international reports or scientific disputes.
+    \item \textbf{Absence of Grounding}: Verifying a real-world assertion---such as an infrastructure collapse or policy change---fundamentally requires cross-checking external reporting rather than analyzing the grammar of the assertion itself.
+\end{itemize}
+
+\section{Problem Statement}
+\label{sec:intro_problem}
+Modern fact-checking frameworks address this limitation by shifting toward \textit{multi-source evidence-based retrieval}. For a given query claim $q_c$, the pipeline fetches a set of relevant external articles $\mathcal{A}_c = \{a_1, a_2, \dots, a_N\}$ from journalistic sources and aggregates their semantic representations to produce a credibility probability $\hat{y} \in [0, 1]$.
+
+Despite this progress, most multi-source fusion models carry a critical implicit assumption: \textbf{they treat all retrieved articles as mutually independent observations of reality}~\cite{dong2024emif, xu2022get}. In digital journalism, this assumption frequently fails:
+\begin{enumerate}
+    \item \textbf{Syndication Cascades}: When an agency like Reuters or the Associated Press publishes a dispatch, dozens of regional outlets republish the text verbatim or with minor edits. A naive model treating each URL as a separate vote mistakes a single duplicated wire report for widespread corroboration.
+    \item \textbf{Unverified Echo Chambers}: Speculative claims often diffuse rapidly across blogs and partisan aggregators without independent editorial verification.
+    \item \textbf{Conflicting Coverage}: Breaking stories often carry contradictory accounts across outlets. Standard fusion architectures that average embeddings blur these conflicts instead of flagging the underlying disagreement.
+\end{enumerate}
+
+\section{Research Objectives}
+\label{sec:intro_objectives}
+The central goal of this Non-Teaching Credit Course (NTCC) research project is to:
+\begin{quote}
+\textit{Design, implement, and empirically evaluate a multi-source news credibility assessment framework that explicitly models pairwise source redundancy and cross-document contradiction, determining whether heuristic independence weighting yields measurable improvements over uniform evidence pooling.}
+\end{quote}
+
+The concrete research objectives are:
+\begin{enumerate}
+    \item Construct a modular six-stage pipeline spanning evidence retrieval (M1), frozen transformer feature extraction with RoBERTa and Sentence-BERT (M2), a multi-factor source independence proxy (M3), cross-encoder Natural Language Inference for contradiction detection (M4), independence-modulated attention aggregation (M5), and a calibrated MLP scoring head (M6).
+    \item Measure the performance gap between multi-source evidence fusion and isolated claim classification across 1,800 real-world news claims from the MultiFC and Emergent benchmarks.
+    \item Run a controlled ablation study ($A_0$ to $A_5$) backed by pre-registered hypothesis tests (Bonferroni-adjusted $\alpha = 0.0083$) to quantify the individual effects of independence weighting, contradiction indices, and regularized loss functions.
+    \item Apply post-hoc temperature scaling to evaluate and mitigate overconfidence via Expected Calibration Error (ECE) and Brier scores.
+    \item Provide an honest empirical assessment comparing heuristic surface weighting against uniform evidence pooling under frozen representation constraints.
+\end{enumerate}
+
+\section{Research Questions}
+\label{sec:intro_rqs}
+Our investigation focuses on four core research questions:
+\begin{itemize}
+    \item \textbf{RQ1 (Value of Evidence)}: Does incorporating multiple external articles significantly improve accuracy and Macro-F1 over assessing claim text alone?
+    \item \textbf{RQ2 (Independence Weighting)}: Does down-weighting redundant sources via a pairwise independence proxy outperform uniform evidence pooling?
+    \item \textbf{RQ3 (Contradiction Modeling)}: Does cross-document NLI contradiction detection provide an informative signal for credibility scoring and uncertainty quantification?
+    \item \textbf{RQ4 (Calibration)}: Can temperature scaling reduce Expected Calibration Error and produce trustworthy confidence estimates for neural veracity models?
+\end{itemize}
+
+\section{Scope of the Project}
+\label{sec:intro_scope}
+This study examines English-language news claims and journalistic evidence documents drawn from the MultiFC and Emergent benchmarks. To prevent representation fine-tuning from confounding our fusion analysis, we freeze all underlying transformer backbones (C-4 constraint). The source independence mechanism is formulated as a computational proxy integrating semantic similarity, temporal proximity (when available), and domain overlap.
+
+\section{Report Organization}
+\label{sec:intro_org}
+The remainder of this report is organized as follows:
+\begin{itemize}
+    \item \textbf{Chapter~\ref{chap:literature_review}}: Surveys existing literature in fake news detection, automated claim verification, multi-source evidence fusion, source dependency, Natural Language Inference, and uncertainty calibration.
+    \item \textbf{Chapter~\ref{chap:methodology}}: Formulates the modular M1–M6 system architecture, mathematical equations, independence weighting, contradiction metrics, and scoring head.
+    \item \textbf{Chapter~\ref{chap:data_collection}}: Describes the MultiFC and Emergent benchmark datasets, evidence extraction, inclusion filtering, and train/val/test splits.
+    \item \textbf{Chapter~\ref{chap:analysis}}: Details the experimental setup, ablation definitions (A0–A5), frozen-encoder policy, training hyperparameters, and pre-registered statistical testing framework.
+    \item \textbf{Chapter~\ref{chap:results}}: Presents comprehensive empirical results, ablation tables, hypothesis test outcomes, calibration figures, and reliability diagrams.
+    \item \textbf{Chapter~\ref{chap:limitations}}: Discusses limitations including missing article timestamps, heuristic proxy boundaries, and frozen encoder bottlenecks.
+    \item \textbf{Chapter~\ref{chap:future_scope}}: Outlines concrete future extensions in causal provenance modeling, temporal corpora, and multimodal verification.
+    \item \textbf{Chapter~\ref{chap:conclusion}}: Summarizes the verified findings and core conclusions of the project.
+    \item \textbf{Chapter~\ref{chap:wpr}}: Presents the structured NTCC Weekly Progress Reports (WPR 1 to 7) documenting project milestones throughout the 7-week research duration.
+\end{itemize}

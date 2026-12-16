@@ -1,0 +1,525 @@
+% =============================================================================
+% AI-Based News Credibility Assessment — BibTeX References
+% =============================================================================
+% Citation style: IEEE numbered [1][2]...
+% Bibliography style: IEEEtran
+% Status: Populated from initial literature review (2026-08-22)
+%
+% INTEGRITY RULE:
+% - Every entry in this file must correspond to a real, verifiable publication
+% - Do NOT add entries for papers that do not exist
+% - Mark entries where metadata needs verification with: % VERIFY
+% - Sources confirmed via: ACL Anthology, arXiv, DOI resolvers
+% =============================================================================
+
+% ---------------------------------------------------------------------------
+% DATASETS AND BENCHMARKS
+% ---------------------------------------------------------------------------
+
+@inproceedings{wang2017liar,
+  author    = {Wang, William Yang},
+  title     = {{``Liar, Liar Pants on Fire'': A New Benchmark Dataset for Fake News Detection}},
+  booktitle = {Proceedings of the 55th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2017},
+  pages     = {422--426},
+  url       = {https://aclanthology.org/P17-2067/},
+  note      = {Open access via ACL Anthology}
+}
+
+@inproceedings{thorne2018fever,
+  author    = {Thorne, James and Vlachos, Andreas and Christodoulopoulos, Christos and Mittal, Arpit},
+  title     = {{FEVER: A Large-Scale Dataset for Fact Extraction and VERification}},
+  booktitle = {Proceedings of the 2018 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)},
+  year      = {2018},
+  url       = {https://aclanthology.org/N18-1074/},
+  note      = {Open access via ACL Anthology}
+}
+
+@article{shu2020fakenewsnet,
+  author    = {Shu, Kai and Mahudeswaran, Deepak and Wang, Suhang and Lee, Dongwon and Liu, Huan},
+  title     = {{FakeNewsNet: A Data Repository with News Content, Social Context, and Spatial-Temporal Information for Studying Fake News}},
+  journal   = {Big Data},
+  year      = {2020},
+  doi       = {10.1089/big.2020.0062},
+  url       = {https://doi.org/10.1089/big.2020.0062},
+  note      = {Open access preprint available}
+}
+
+% VERIFY: Exact authors and venue for ISOT dataset paper
+@misc{ahmed2017isot,
+  author    = {Ahmed, H. and Traore, I. and Saad, S.},
+  title     = {{Detection of Online Fake News Using N-Gram Analysis and Machine Learning Techniques}},
+  year      = {2017},
+  url       = {https://www.uvic.ca/ecs/ece/isot/datasets/fake-news/index.php},
+  }
+
+@inproceedings{augenstein2019multifc,
+  author    = {Augenstein, Isabelle and others},
+  title     = {{MultiFC: A Real-World Multi-Domain Dataset for Evidence-Based Fact Checking of Claims}},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)},
+  year      = {2019},
+  url       = {https://aclanthology.org/D19-1475/},
+  note      = {Open access via ACL Anthology}
+}
+
+@inproceedings{mitra2015credbank,
+  author    = {Mitra, Tanushree and Gilbert, Eric},
+  title     = {{CREDBANK: A Large-Scale Social Media Corpus With Associated Credibility Annotations}},
+  booktitle = {Proceedings of the Ninth International AAAI Conference on Web and Social Media (ICWSM)},
+  year      = {2015},
+  url       = {https://aaai.org/ojs/index.php/ICWSM/article/view/14670},
+  note      = {Open access via AAAI}
+}
+
+@article{zubiaga2016pheme,
+  author    = {Zubiaga, Arkaitz and Liakata, Maria and Procter, Rob and Hoi, Gerald Weikum and Tolmie, Peter},
+  title     = {{Analysing How People Orient to and Spread Rumours in Social Media by Looking at Conversational Threads}},
+  journal   = {PLOS ONE},
+  year      = {2016},
+  doi       = {10.1371/journal.pone.0150989},
+  url       = {https://doi.org/10.1371/journal.pone.0150989},
+  note      = {Open access}
+}
+
+@inproceedings{derczynski2017rumoureval,
+  author    = {Derczynski, Leon and others},
+  title     = {{SemEval-2017 Task 8: RumourEval: Determining Rumour Veracity and Support for Rumours}},
+  booktitle = {Proceedings of the 11th International Workshop on Semantic Evaluation (SemEval-2017)},
+  year      = {2017},
+  url       = {https://aclanthology.org/S17-2006/},
+  note      = {Open access via ACL Anthology}
+}
+
+@misc{pomerleau2017fnc,
+  author    = {Pomerleau, Dean and Rao, Delip},
+  title     = {{Fake News Challenge: Stage 1 (FNC-1): Stance Detection}},
+  year      = {2017},
+  url       = {http://www.fakenewschallenge.org/},
+  note      = {Open access challenge dataset}
+}
+
+@misc{nakov2018checkthat,
+  author    = {Nakov, Preslav and others},
+  title     = {{CLEF2018 CheckThat! Lab: Automatic Identification and Verification of Political Claims}},
+  year      = {2018},
+  url       = {https://checkthat.cs.uni-paderborn.de/},
+  }
+
+@inproceedings{fabbri2019multinews,
+  author    = {Fabbri, Alexander R. and Li, Irene and She, Tianwei and Li, Suyi and Radev, Dragomir R.},
+  title     = {{Multi-News: A Large-Scale Multi-Document Summarization Dataset and Abstractive Hierarchical Model}},
+  booktitle = {Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2019},
+  url       = {https://arxiv.org/abs/1906.01749},
+  note      = {Open access on arXiv}
+}
+
+@misc{potthast2017buzzfeed,
+  author    = {Potthast, Martin and others},
+  title     = {{BuzzFeed-Webis Fake News Corpus 2016}},
+  year      = {2017},
+  doi       = {10.5281/zenodo.1239675},
+  url       = {https://zenodo.org/record/1239675},
+  note      = {Open access on Zenodo}
+}
+
+% ---------------------------------------------------------------------------
+% FAKE NEWS DETECTION
+% ---------------------------------------------------------------------------
+
+@inproceedings{oshikawa2020survey,
+  author    = {Oshikawa, Ray and Qian, Jing and Wang, William Yang},
+  title     = {{A Survey on Natural Language Processing for Fake News Detection}},
+  booktitle = {Proceedings of the 12th Language Resources and Evaluation Conference (LREC)},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/1811.00770},
+  note      = {Open access on arXiv}
+}
+
+@inproceedings{yuan2020early,
+  author    = {Yuan, Chunyuan and Ma, Qianwen and Zhou, Wei and Han, Jizhong and Hu, Songlin},
+  title     = {{Early Detection of Fake News by Utilizing the Credibility of News, Publishers, and Users Based on Weakly Supervised Learning}},
+  booktitle = {Proceedings of the 28th International Conference on Computational Linguistics (COLING)},
+  year      = {2020},
+  url       = {https://aclanthology.org/2020.coling-main.476},
+  }
+
+@inproceedings{wang2020wefend,
+  author    = {Wang, Yaqing and Yang, Weifeng and Ma, Fenglong and Xu, Jin and Zheng, Bin and Ye, Qi and Gao, Jing},
+  title     = {{Weak Supervision for Fake News Detection via Reinforcement Learning}},
+  booktitle = {Proceedings of the 34th AAAI Conference on Artificial Intelligence},
+  year      = {2020},
+  url       = {https://arxiv.org/abs/1912.11260},
+  note      = {Open access on arXiv}
+}
+
+% VERIFY: Authors and exact venue for Abdali et al. (ACM Computing Surveys)
+@article{abdali2025survey,
+  author    = {Abdali, Sara and Shah, S. and Papalexakis, E. E.},
+  title     = {{Multi-modal Misinformation Detection: Approaches, Challenges and Opportunities}},
+  journal   = {ACM Computing Surveys},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2203.13883},
+  }
+
+% ---------------------------------------------------------------------------
+% CLAIM VERIFICATION AND FACT-CHECKING
+% ---------------------------------------------------------------------------
+
+@inproceedings{thorne2018survey,
+  author    = {Thorne, James and Vlachos, Andreas},
+  title     = {{Automated Fact Checking: Task Formulations, Methods and Future Directions}},
+  booktitle = {Proceedings of the 27th International Conference on Computational Linguistics (COLING)},
+  year      = {2018},
+  url       = {https://aclanthology.org/C18-1283/},
+  note      = {Open access via ACL Anthology}
+}
+
+@misc{dmonte2024survey,
+  author    = {Dmonte, Alphaeus and Oruche, Roland and Zampieri, Marcos and Calyam, Prasad and Augenstein, Isabelle},
+  title     = {{Claim Verification in the Age of Large Language Models: A Survey}},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2408.14317},
+  note      = {Open access on arXiv}
+}
+
+@misc{mitra2025factlens,
+  author    = {Mitra, Kushan and Zhang, Dan and Rahman, Sajjadur and Hruschka, Estevam},
+  title     = {{FactLens: Benchmarking Fine-Grained Fact Verification}},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2411.05980},
+  note      = {Open access on arXiv. Accepted at ACL 2025 Findings.}
+}
+
+@misc{dharmavaram2025sanctuary,
+  author    = {Dharmavaram, Arbaaz and Hakak, Saqib},
+  title     = {{SANCTUARY: An Efficient Evidence-based Automated Fact Checking System}},
+  year      = {2025},
+  booktitle = {Proceedings of the FEVER Workshop at ACL 2025},
+  }
+
+@misc{akhtar2026ev2r,
+  author    = {Akhtar, Mubashara and Schlichtkrull, Michael and Vlachos, Andreas},
+  title     = {{Ev2R: Evaluating Evidence Retrieval in Automated Fact-Checking}},
+  year      = {2026},
+  journal   = {Transactions of the Association for Computational Linguistics},
+  }
+
+% ---------------------------------------------------------------------------
+% MULTI-SOURCE EVIDENCE FUSION
+% ---------------------------------------------------------------------------
+
+@misc{dong2024emif,
+  author    = {Dong, Qingxing and Zhang, Mengyi and Wu, Shiyuan and Wu, Xiaozhen},
+  title     = {{EMIF: Evidence-aware Multi-source Information Fusion Network for Explainable Fake News Detection}},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2407.01213},
+  note      = {Open access on arXiv}
+}
+
+@misc{gong2024wkgfc,
+  author    = {Gong, Shuzhi and Sinnott, Richard O. and Qi, Jianzhong and Paris, Cecile and Nakov, Preslav and Xie, Zhuohan},
+  title     = {{Multi-Sourced, Multi-Agent Evidence Retrieval for Fact-Checking}},
+  year      = {2024},
+  }
+
+@article{algawiaz2026corefact,
+  author    = {Algawiaz, Danah},
+  title     = {{Causal Optimization and Reliability-Enhanced Fact-Tracking: A Privacy-Preserving Federated Approach to Misinformation Detection}},
+  journal   = {Information},
+  volume    = {17},
+  number    = {8},
+  pages     = {719},
+  year      = {2026},
+  }
+
+@inproceedings{xu2022get,
+  author    = {Xu, Weizhi and Wu, Junfei and Liu, Qiang and Wu, Shu and Wang, Liang},
+  title     = {{Evidence-aware Fake News Detection with Graph Neural Networks}},
+  booktitle = {Proceedings of the ACM Web Conference (WWW)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2201.06885},
+  note      = {Open access on arXiv}
+}
+
+% ---------------------------------------------------------------------------
+% SOURCE DEPENDENCY AND INFORMATION PROPAGATION
+% ---------------------------------------------------------------------------
+
+@misc{niu2026arbgraph,
+  author    = {Niu, Qingying and Wang, Yuhao and Ren, Ruiyang and Fang, Bohui and Zhao, Wayne Xin},
+  title     = {{ArbGraph: Conflict-Aware Evidence Arbitration for Reliable Long-Form Retrieval-Augmented Generation}},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2604.18362},
+  note      = {Open access on arXiv}
+}
+
+@misc{ge2025confact,
+  author    = {Ge, Ziyu and Wu, Yuhao and Chin, Daniel Wai Kit and Lee, Roy Ka-Wei and Cao, Rui},
+  title     = {{Resolving Conflicting Evidence in Automated Fact-Checking: A Study on Retrieval-Augmented LLMs}},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2505.17762},
+  note      = {Open access on arXiv}
+}
+
+% ---------------------------------------------------------------------------
+% NEWS AND EVENT CLUSTERING
+% ---------------------------------------------------------------------------
+
+@misc{jiang2021tdt,
+  author    = {Jiang, Hang and Beeferman, Doug and Mao, Weiquan and Roy, Deb},
+  title     = {{Topic Detection and Tracking with Time-Aware Document Embeddings}},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2112.06166},
+  note      = {Open access on arXiv}
+}
+
+@misc{ustory2023,
+  title     = {{Unsupervised Story Discovery from Continuous News Streams via Scalable Thematic Embedding}},
+  year      = {2023},
+  url       = {https://arxiv.org/abs/2304.04099},
+  }
+
+@inproceedings{fabbri2019multinews_clustering,
+  author    = {Fabbri, Alexander R. and others},
+  title     = {{Multi-News: A Large-Scale Multi-Document Summarization Dataset}},
+  booktitle = {ACL 2019},
+  year      = {2019},
+  note      = {See fabbri2019multinews above. Dataset also relevant for event clustering.}
+}
+
+% ---------------------------------------------------------------------------
+% TEMPORAL MISINFORMATION
+% ---------------------------------------------------------------------------
+
+@misc{abdollahinejad2026momenta,
+  author    = {Abdollahinejad, Yeganeh and Mousavi, Ahmad and Hassan, Naeemul and Shu, Kai and Japkowicz, Nathalie and others},
+  title     = {{MOMENTA: Mixture-of-Experts Over Multimodal Embeddings with Neural Temporal Aggregation for Misinformation Detection}},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2604.16172},
+  note      = {Open access on arXiv}
+}
+
+@misc{mousavi2025ecatch,
+  author    = {Mousavi, Ahmad and Abdollahinejad, Yeganeh and Corizzo, Roberto and Japkowicz, Nathalie and Boukouvalas, Zois},
+  title     = {{E-CaTCH: Event-Centric Cross-Modal Attention with Temporal Consistency and Class-Imbalance Handling for Misinformation Detection}},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2508.11197},
+  note      = {Open access on arXiv}
+}
+
+% ---------------------------------------------------------------------------
+% SOCIAL MEDIA AND STANCE DETECTION
+% ---------------------------------------------------------------------------
+
+@inproceedings{hardalov2022stance,
+  author    = {Hardalov, Momchil and Arora, Arnav and Nakov, Preslav and Augenstein, Isabelle},
+  title     = {{A Survey on Stance Detection for Mis- and Disinformation Identification}},
+  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2022},
+  year      = {2022},
+  }
+
+@inproceedings{ratsd2025,
+  author    = {Zhu, Zhengyuan and Zhang, Zeyu and Zhang, Haiqi and Li, Chengkai},
+  title     = {{RATSD: Retrieval Augmented Truthfulness Stance Detection from Social Media Posts Toward Factual Claims}},
+  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2025},
+  year      = {2025},
+  }
+
+@inproceedings{forum4,
+  author    = {Häring, Marlo and others},
+  title     = {{Forum 4.0: An Open-Source User Comment Analysis Framework}},
+  booktitle = {Proceedings of the 16th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations (EACL)},
+  year      = {2021},
+  note      = {Open access via ACL Anthology.}
+}
+
+@misc{kazemi2022tiplines,
+  author    = {Kazemi, Ashkan and Garimella, Kiran and Shahi, Gautam Kishore and Gaffney, Devin and Hale, Scott A.},
+  title     = {{Tiplines to Uncover Misinformation on Encrypted Platforms: A Case Study of the 2019 Indian General Election on WhatsApp}},
+  year      = {2022},
+  journal   = {Harvard Kennedy School Misinformation Review},
+  }
+
+% ---------------------------------------------------------------------------
+% INDIAN AND MULTILINGUAL MISINFORMATION
+% ---------------------------------------------------------------------------
+
+@misc{bansal2024mmcfnd,
+  author    = {Bansal, Shubhi and Singh, Nishith Sushil and Dar, Shahid Shafi and Kumar, Nagendra},
+  title     = {{MMCFND: Multimodal Multilingual Caption-aware Fake News Detection for Low-resource Indic Languages}},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2410.10407},
+  note      = {Open access on arXiv}
+}
+
+@misc{trivedi2026f2ind,
+  author    = {Trivedi, Kushal and Shaikh, Murtuza and Singh, Khushi and S., Jeevaraj},
+  title     = {{F2IND-IT! -- Multimodal Fuzzy Fake Indian News Detection using Images and Text}},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2605.17115},
+  note      = {Open access on arXiv}
+}
+
+@misc{gupta2021hindi,
+  author    = {Gupta, Ayush and Sukumaran, Rohan and John, Kevin and Teki, Sundeep},
+  title     = {{Hostility Detection and Covid-19 Fake News Detection in Social Media}},
+  year      = {2021},
+  url       = {https://arxiv.org/abs/2101.05953},
+  note      = {Open access on arXiv}
+}
+
+% VERIFY: Journal name and page numbers for HinFakeNews paper
+@misc{sharma2023hinfakenews,
+  author    = {Sharma, Richa and Arya, Arti},
+  title     = {{Linguistic Feature Based Word Embedding for HinFakeNews}},
+  year      = {2023},
+  }
+
+% ---------------------------------------------------------------------------
+% EXPLAINABLE AI
+% ---------------------------------------------------------------------------
+
+@misc{siwek2026xai,
+  author    = {Siwek, Krzysztof and Stankowski, Daniel and Stodolski, Maciej},
+  title     = {{Trust Oriented Explainable AI for Fake News Detection}},
+  year      = {2026},
+  url       = {https://arxiv.org/abs/2603.11778},
+  note      = {Open access on arXiv}
+}
+
+@misc{athira2022xai,
+  author    = {Athira, A. B. and {Madhu Kumar}, S. D. and Chacko, Anu Mary},
+  title     = {{Towards Smart Fake News Detection Through Explainable AI}},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2207.11490},
+  note      = {Open access on arXiv}
+}
+
+@misc{xai2023modest,
+  title     = {{XAI in Automated Fact-Checking? The Benefits Are Modest and There's No One-Explanation-Fits-All}},
+  year      = {2023},
+  url       = {https://arxiv.org/abs/2308.03372},
+  }
+
+@misc{fooled2024,
+  title     = {{Don't be Fooled: The Misinformation Effect of Explanations in Human-AI Collaboration}},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2409.12809},
+  }
+
+% ---------------------------------------------------------------------------
+% MULTI-DOCUMENT SUMMARIZATION
+% ---------------------------------------------------------------------------
+
+@inproceedings{belem2025hallucination,
+  author    = {Belém, Catarina G. and Pezeshkpour, Pouya and Iso, Hayate and Maekawa, Seiji and Bhutani, Nikita and Hruschka, Estevam},
+  title     = {{From Single to Multi: How LLMs Hallucinate in Multi-Document Summarization}},
+  booktitle = {Findings of the Association for Computational Linguistics: NAACL 2025},
+  year      = {2025},
+  }
+
+% ---------------------------------------------------------------------------
+% UNCERTAINTY AND PROBABILISTIC APPROACHES
+% ---------------------------------------------------------------------------
+
+@misc{guilbeault2020probabilistic,
+  author    = {Guilbeault, Douglas and others},
+  title     = {{The Probabilistic Social Learning Approach to Misinformation}},
+  year      = {2020},
+  }
+
+@misc{yang2026pcgr,
+  author    = {Yang and others},
+  title     = {{Probabilistic Concept Graph Reasoning for Multimodal Misinformation Detection}},
+  year      = {2026},
+  }
+
+% ---------------------------------------------------------------------------
+% NEWS CREDIBILITY ASSESSMENT (RECENT)
+% ---------------------------------------------------------------------------
+
+@inproceedings{neves2026credibility,
+  author    = {Neves, Pia Wenzel and Jakob, Charlott and Schmitt, Vera},
+  title     = {{News Credibility Assessment by LLMs and Humans: Implications for Political Bias}},
+  booktitle = {Proceedings of the WASSA 2026 Workshop, ACL},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.wassa-1.15},
+  note      = {Open access via ACL Anthology}
+}
+
+@inproceedings{abril2026arabic,
+  author    = {Abril, Sanaa and Mouanid, Sihame and Benlahmar, El Habib and Zahour, Omar},
+  title     = {{Credibility Assessment for Arabic News on the Gaza War: A Hybrid Neural-Symbolic Pipeline}},
+  booktitle = {Proceedings of the Nakba-NLP 2026 Workshop, LREC},
+  year      = {2026},
+  url       = {https://aclanthology.org/2026.nakbanlp-1.5},
+  note      = {Open access via ACL Anthology}
+}
+
+@inproceedings{vargas2023factuality,
+  author    = {Vargas, Francielle and Jaidka, Kokil and Pardo, Thiago A. S. and Benevenuto, Fabrício},
+  title     = {{Predicting Sentence-Level Factuality of News and Bias of Media Outlets}},
+  booktitle = {Proceedings of the 61st Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2023},
+  }
+
+% ---------------------------------------------------------------------------
+% FOUNDATIONAL MODELS, CALIBRATION, AND STATISTICAL METHODS
+% ---------------------------------------------------------------------------
+
+@article{liu2019roberta,
+  author    = {Liu, Yinhan and Ott, Myle and Goyal, Naman and Du, Jingfei and Joshi, Mandar and Chen, Danqi and Levy, Omer and Lewis, Mike and Zettlemoyer, Luke and Stoyanov, Veselin},
+  title     = {{RoBERTa: A Robustly Optimized BERT Pretraining Approach}},
+  journal   = {arXiv preprint arXiv:1907.11692},
+  year      = {2019}
+}
+
+@inproceedings{reimers2019sbert,
+  author    = {Reimers, Nils and Gurevych, Iryna},
+  title     = {{Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks}},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing (EMNLP-IJCNLP)},
+  pages     = {3982--3992},
+  year      = {2019}
+}
+
+@inproceedings{he2020deberta,
+  author    = {He, Pengcheng and Liu, Xiaodong and Gao, Jianfeng and Chen, Weizhu},
+  title     = {{DeBERTa: Decoding-enhanced BERT with Disentangled Attention}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2021}
+}
+
+@inproceedings{guo2017calibration,
+  author    = {Guo, Chuan and Pleiss, Geoff and Sun, Yu and Weinberger, Kilian Q.},
+  title     = {{On Calibration of Modern Neural Networks}},
+  booktitle = {Proceedings of the 34th International Conference on Machine Learning (ICML)},
+  pages     = {1321--1330},
+  year      = {2017}
+}
+
+@inproceedings{ferreira2016emergent,
+  author    = {Ferreira, William and Vlachos, Andreas},
+  title     = {{Emergent: a novel dataset for stance classification}},
+  booktitle = {Proceedings of the 2016 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)},
+  pages     = {1163--1168},
+  year      = {2016}
+}
+
+@article{mcnemar1947,
+  author    = {McNemar, Quinn},
+  title     = {{Note on the sampling error of the difference between correlated proportions or percentages}},
+  journal   = {Psychometrika},
+  volume    = {12},
+  number    = {2},
+  pages     = {153--157},
+  year      = {1947}
+}
+
+@book{cohen1988,
+  author    = {Cohen, Jacob},
+  title     = {{Statistical Power Analysis for the Behavioral Sciences}},
+  edition   = {2nd},
+  publisher = {Lawrence Erlbaum Associates},
+  year      = {1988}
+}

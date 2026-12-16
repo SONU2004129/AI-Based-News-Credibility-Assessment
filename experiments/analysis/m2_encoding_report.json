@@ -1,0 +1,123 @@
+{
+  "gate_status": "PASS",
+  "total_claims_encoded": 1800,
+  "failed_claims": 0,
+  "total_evidence_items_encoded": 16482,
+  "sbert_model": "all-mpnet-base-v2 (frozen)",
+  "sbert_dim": 768,
+  "sbert_l2_normalized": true,
+  "roberta_model": "roberta-base (frozen)",
+  "roberta_dim": 768,
+  "total_processing_time_seconds": 2229.91,
+  "encoding_throughput_claims_sec": 0.81,
+  "total_disk_usage_mb": 101.74,
+  "cached_files_count": 1800,
+  "validation_failures": [],
+  "sample_records": [
+    {
+      "claim_id": "pomt-15191",
+      "claim_text": "Peachtree and Pine is one of the leading sites for tuberculosis in the nation....",
+      "n_evidence": 9,
+      "label": 1,
+      "e_c_shape": [
+        768
+      ],
+      "e_c_l2_norm": 1.0,
+      "h_c_shape": [
+        768
+      ],
+      "e_a_shape": [
+        9,
+        768
+      ],
+      "h_a_shape": [
+        9,
+        768
+      ]
+    },
+    {
+      "claim_id": "pomt-01749",
+      "claim_text": "Global warming is a hoax....",
+      "n_evidence": 10,
+      "label": 0,
+      "e_c_shape": [
+        768
+      ],
+      "e_c_l2_norm": 1.0,
+      "h_c_shape": [
+        768
+      ],
+      "e_a_shape": [
+        10,
+        768
+      ],
+      "h_a_shape": [
+        10,
+        768
+      ]
+    },
+    {
+      "claim_id": "pomt-00665",
+      "claim_text": "Says that as president, Barack Obama has not gone to the Texas-Mexico border...",
+      "n_evidence": 9,
+      "label": 0,
+      "e_c_shape": [
+        768
+      ],
+      "e_c_l2_norm": 1.0,
+      "h_c_shape": [
+        768
+      ],
+      "e_a_shape": [
+        9,
+        768
+      ],
+      "h_a_shape": [
+        9,
+        768
+      ]
+    },
+    {
+      "claim_id": "pomt-11224",
+      "claim_text": "Tammy Baldwin cosponsored legislation that wanted to establish the Department of...",
+      "n_evidence": 9,
+      "label": 1,
+      "e_c_shape": [
+        768
+      ],
+      "e_c_l2_norm": 1.0,
+      "h_c_shape": [
+        768
+      ],
+      "e_a_shape": [
+        9,
+        768
+      ],
+      "h_a_shape": [
+        9,
+        768
+      ]
+    },
+    {
+      "claim_id": "pomt-13769",
+      "claim_text": "Forty-three million Americans are on food stamps....",
+      "n_evidence": 10,
+      "label": 1,
+      "e_c_shape": [
+        768
+      ],
+      "e_c_l2_norm": 1.0,
+      "h_c_shape": [
+        768
+      ],
+      "e_a_shape": [
+        10,
+        768
+      ],
+      "h_a_shape": [
+        10,
+        768
+      ]
+    }
+  ]
+}

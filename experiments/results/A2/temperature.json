@@ -1,0 +1,8 @@
+{
+  "ablation": "A2",
+  "temperature_T": 0.56834,
+  "val_nll_before": 0.23651,
+  "val_nll_after": 0.23347,
+  "val_ece_before": 0.06934,
+  "val_ece_after": 0.06381
+}

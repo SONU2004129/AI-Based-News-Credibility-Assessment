@@ -1,0 +1,91 @@
+% =============================================================================
+% CHAPTER 4: DATA COLLECTION AND PREPROCESSING
+% =============================================================================
+
+\chapter{Data Collection and Preprocessing}
+\label{chap:data_collection}
+
+This chapter describes our data curation strategy, the benchmark corpora used, text preprocessing steps, empirical feasibility findings regarding live search APIs, and the stratified partitioning protocols applied across experiments.
+
+\section{Benchmark Datasets Overview}
+\label{sec:data_overview}
+To ensure reproducible and verifiable evaluation, our experiments use two standard journalistic fact-checking benchmarks: MultiFC~\cite{augenstein2019multifc} and Emergent~\cite{ferreira2016emergent}. The combined benchmark contains \textbf{1,800 claims} and \textbf{16,482 evidence documents}.
+
+\section{MultiFC Dataset (PolitiFact Portal)}
+\label{sec:data_multifc}
+MultiFC compiles claims from 26 fact-checking outlets alongside search-retrieved journalistic contexts. We focus on the PolitiFact subset (\texttt{pomt}), which provides:
+\begin{itemize}
+    \item \textbf{Claim Statements}: Assertions evaluated by professional journalists.
+    \item \textbf{Search Evidence}: Up to 10 search results per claim, reflecting real-world journalistic coverage.
+    \item \textbf{Veracity Ratings}: Labels assigned on PolitiFact's six-point Truth-O-Meter (\textit{True}, \textit{Mostly True}, \textit{Half-True}, \textit{Mostly False}, \textit{False}, and \textit{Pants on Fire}).
+\end{itemize}
+
+\subsection{Binary Label Mapping and Filtering}
+Following standard fact-checking evaluation protocols, we map categorical ratings into binary ground truth:
+\begin{itemize}
+    \item \textbf{Credible ($y = 1$)}: \textit{True}, \textit{Mostly True}.
+    \item \textbf{Not Credible ($y = 0$)}: \textit{Mostly False}, \textit{False}, \textit{Pants on Fire}.
+    \item \textbf{Ambiguous Ratings}: Claims categorized as \textit{Half-True} or \textit{In-Between} are omitted from the supervised test set to avoid ground-truth label noise.
+\end{itemize}
+In total, 1,500 PolitiFact claims from MultiFC are included, subsequently partitioned into a stratified 60/20/20 split (899 train, 300 validation, 300 test) alongside the Emergent benchmark.
+
+\section{Emergent Dataset}
+\label{sec:data_emergent}
+Emergent is a digital rumor verification dataset comprising 300 claims accompanied by 2,595 news articles collected during breaking news cycles. Each sample contains:
+\begin{itemize}
+    \item \textbf{Claim Text}: The rumor statement under active discussion.
+    \item \textbf{Article Body \& Headline}: Full journalistic text, headline, and domain of the reporting outlet.
+    \item \textbf{Stance Annotations}: Stance classification per article (\textit{for}, \textit{against}, or \textit{observing} the rumor).
+    \item \textbf{Veracity Resolution}: Official resolution of the rumor (\textit{TRUE}, \textit{FALSE}, or \textit{UNVERIFIED}).
+\end{itemize}
+In Emergent, 277 claims with resolved outcomes ($y \in \{0, 1\}$) provide ground-truth targets. In our test partition ($n = 356$ total claims comprising 300 MultiFC and 56 Emergent claims), 23 Emergent rumors were never resolved during data collection ($y = \text{None}$). While features and contradiction scores are computed for all 356 test claims, supervised metrics (Accuracy, Macro-F1, paired McNemar tests, ECE, and Brier scores) are evaluated strictly on the $n = 333$ test instances with verified binary ground truth.
+
+\section{Empirical Retrieval Feasibility Audit}
+\label{sec:data_feasibility}
+During initial project planning, we evaluated dynamically retrieving fresh evidence for historical claims in FakeNewsNet~\cite{shu2020fakenewsnet} via the GDELT DOC 2.0 API. However, an empirical audit revealed major obstacles:
+\begin{enumerate}
+    \item \textbf{URL Link-Rot}: More than $78\%$ of original news URLs published between 2016 and 2020 returned HTTP 404 (Not Found) or parked domain errors.
+    \item \textbf{Paywalls & Blocking}: Archival recovery using the Wayback Machine CDX API was heavily constrained by rate limits, captcha gates, and client-side JavaScript rendering.
+    \item \textbf{Reproducibility Drift}: Live search API results change dynamically over time, making it impossible for external researchers to reproduce exact evidence sets.
+\end{enumerate}
+Consequently, utilizing the verified, static multi-source corpora of MultiFC and Emergent was chosen as the methodologically sound strategy for reproducible ablation benchmarking.
+
+\section{Inclusion Filtering and Boundary Policy}
+\label{sec:data_inclusion}
+Multi-source evidence fusion requires at least two articles per claim to evaluate pairwise independence and contradiction metrics:
+\begin{itemize}
+    \item \textbf{Multi-Article Set ($N \ge 2$)}: 1,776 claims (1,499 MultiFC and 277 Emergent), constituting \textbf{98.67\%} of the corpus.
+    \item \textbf{Boundary Claims ($N < 2$)}: 24 claims (1 MultiFC and 23 Emergent) have only one associated article. For these boundary instances, $\kappa_c = 0.0$ and $\bar{w}_1 = 1.0$ by definition; they are evaluated in baseline claim-only benchmarks ($A_0$).
+\end{itemize}
+
+\section{Dataset Partitions and Zero-Leakage Audit}
+\label{sec:data_splits}
+The combined corpus is split into stratified 60/20/20 train/validation/test partitions based on class labels. Table~\ref{tab:dataset_splits} summarizes the exact claim and document statistics.
+
+\begin{table}[t]
+\centering
+\caption{Dataset Partition Distribution and Evidence Statistics}
+\label{tab:dataset_splits}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Partition / Metric} & \textbf{MultiFC} & \textbf{Emergent} & \textbf{Total Corpus} \\
+\midrule
+Total Claims & 1,500 & 300 & \textbf{1,800} \\
+Total Evidence Documents & 13,887 & 2,595 & \textbf{16,482} \\
+Average Documents / Claim & 9.26 & 8.65 & \textbf{9.16} \\
+Multi-Source Claims ($N \ge 2$) & 1,499 & 277 & \textbf{1,776} \\
+Boundary Claims ($N < 2$) & 1 & 23 & \textbf{24} \\
+\midrule
+\textbf{Train Partition (60\%)} & 899 & 166 & \textbf{1,065} \\
+\textbf{Validation Partition (20\%)} & 300 & 55 & \textbf{355} \\
+\textbf{Test Partition (20\%)} & 300 & 56 & \textbf{356} \\
+\textit{Supervised Test Claims ($y \in \{0, 1\}$)} & 300 & 33 & \textbf{333} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A partition audit verified that no claims overlap across splits:
+\begin{equation}
+\text{Train} \cap \text{Val} = \emptyset, \quad \text{Train} \cap \text{Test} = \emptyset, \quad \text{Val} \cap \text{Test} = \emptyset
+\end{equation}
+All embeddings and features were pre-computed offline and cached, guaranteeing zero data leakage into validation or test evaluations.

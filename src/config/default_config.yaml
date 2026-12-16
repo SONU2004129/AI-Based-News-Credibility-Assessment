@@ -1,0 +1,71 @@
+# default_config.yaml
+# All hyperparameters for AI-Based News Credibility Assessment
+# Source of truth: research/algorithm_spec.md §11
+# DO NOT change values here without updating decision_log.md
+
+reproducibility:
+  seed: 42
+
+retrieval:
+  max_records_gdelt: 250          # GDELT API maxrecords parameter
+  time_window_days: 14            # ΔT: ±14 days around anchor date
+  top_n: 10                       # N: top-N articles after temporal filter
+  dedup_threshold: 0.9            # θ_dedup: Jaccard threshold
+  shingle_size: 5                 # character n-gram size for shingles
+  bm25_k1: 1.5
+  bm25_b: 0.75
+  min_delay_gdelt: 3.0            # seconds between GDELT requests
+  max_retries_gdelt: 3            # maximum retries on HTTP 429/timeout
+  backoff_factor_gdelt: 2.0       # exponential backoff multiplier
+  min_meaningful_tokens: 5        # claims with fewer tokens marked A0_only
+
+
+encoding:
+  sbert_model: "all-mpnet-base-v2"
+  roberta_model: "roberta-base"
+  max_tokens: 512                 # L_max: RoBERTa context window
+  lead_sentences: 5               # L_lead: sentences for SBERT embedding
+
+independence_proxy:
+  beta_1: 0.5                     # semantic similarity weight
+  beta_2: 0.3                     # temporal proximity weight
+  beta_3: 0.2                     # outlet overlap weight
+  tau: 3600                       # τ: temporal decay constant (seconds)
+  weight_floor: 0.01              # ε: minimum raw independence weight
+
+contradiction:
+  nli_model: "cross-encoder/nli-deberta-v3-large"
+  nli_sentences: 3                # L_nli: key sentences per article
+  symmetrization: "mean"          # "mean" or "max"
+
+aggregation:
+  n_max: 10                       # N_max for N/N_max feature
+
+training:
+  mlp_hidden_dim: 256             # d_hidden
+  learning_rate_head: 0.0001      # lr for MLP head only (encoder frozen)
+  batch_size: 16
+  max_epochs: 10
+  early_stopping_patience: 3     # patience on val macro-F1
+  nu: 0.05                       # ν: L_ind regularizer weight (A5 only)
+  optimizer: "adamw"
+  weight_decay: 0.01
+
+uncertainty:
+  lambda_1: 0.6                   # contradiction uncertainty weight
+  lambda_2: 0.4                   # entropy uncertainty weight
+
+evaluation:
+  ece_bins: 10                    # B: ECE bins
+  bootstrap_iterations: 10000    # B for bootstrap CIs
+  bonferroni_tests: 6             # T1-T6
+  bonferroni_threshold: 0.0083   # 0.05 / 6
+  mcnemar_exact_threshold: 25    # use exact test if discordant pairs < 25
+
+dataset:
+  min_articles_multi_source: 2   # minimum N for multi-source experiments
+  split_train: 0.60
+  split_val: 0.20
+  split_test: 0.20
+  crossval_folds: 5              # used if n < 100
+  crossval_threshold: 100        # switch to CV if usable n < this

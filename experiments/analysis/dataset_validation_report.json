@@ -1,0 +1,216 @@
+{
+  "multifc_full_train": {
+    "dataset_name": "MultiFC (Full, Train)",
+    "total_claims": 27674,
+    "total_evidence_items": 255147,
+    "mean_evidence_per_claim": 9.22,
+    "median_evidence_per_claim": 9.0,
+    "min_evidence": 1,
+    "max_evidence": 11,
+    "claims_multi_source_n_ge_2": 27598,
+    "claims_single_or_zero_n_lt_2": 76,
+    "binary_label_distribution": {
+      "credible_y1": 5611,
+      "non_credible_y0": 11099,
+      "ambiguous_none": 10964
+    },
+    "top_original_labels": {
+      "false": 5533,
+      "mostly true": 2458,
+      "mostly false": 2447,
+      "true": 2439,
+      "half-true": 2422,
+      "0": 1957,
+      "pants on fire!": 1287,
+      "fiction!": 1245
+    },
+    "same_domain_evidence_claims": 16730,
+    "same_domain_percentage": 60.5,
+    "exact_duplicate_url_claims": 31,
+    "unique_domains_total": 29510,
+    "timestamp_available_claims": 27254,
+    "timestamp_percentage": 98.5,
+    "evidence_with_text_percentage": 100.0
+  },
+  "multifc_full_dev": {
+    "dataset_name": "MultiFC (Full, Dev)",
+    "total_claims": 3462,
+    "total_evidence_items": 31969,
+    "mean_evidence_per_claim": 9.23,
+    "median_evidence_per_claim": 9.0,
+    "min_evidence": 1,
+    "max_evidence": 10,
+    "claims_multi_source_n_ge_2": 3457,
+    "claims_single_or_zero_n_lt_2": 5,
+    "binary_label_distribution": {
+      "credible_y1": 705,
+      "non_credible_y0": 1383,
+      "ambiguous_none": 1374
+    },
+    "top_original_labels": {
+      "false": 688,
+      "mostly true": 309,
+      "mostly false": 306,
+      "true": 305,
+      "half-true": 303,
+      "0": 244,
+      "pants on fire!": 160,
+      "fiction!": 156
+    },
+    "same_domain_evidence_claims": 2126,
+    "same_domain_percentage": 61.4,
+    "exact_duplicate_url_claims": 0,
+    "unique_domains_total": 7373,
+    "timestamp_available_claims": 3409,
+    "timestamp_percentage": 98.5,
+    "evidence_with_text_percentage": 100.0
+  },
+  "multifc_full_test": {
+    "dataset_name": "MultiFC (Full, Test)",
+    "total_claims": 3486,
+    "total_evidence_items": 31856,
+    "mean_evidence_per_claim": 9.14,
+    "median_evidence_per_claim": 9.0,
+    "min_evidence": 0,
+    "max_evidence": 10,
+    "claims_multi_source_n_ge_2": 3450,
+    "claims_single_or_zero_n_lt_2": 36,
+    "binary_label_distribution": {
+      "credible_y1": 0,
+      "non_credible_y0": 0,
+      "ambiguous_none": 3486
+    },
+    "top_original_labels": {
+      "https://africacheck.org/reports/does-the-da-create-change-that-moves-sa-forward-we-weigh-up-key-claims/": 3,
+      "https://africacheck.org/reports/national-youth-policy-unemployment-and-education/": 3,
+      "https://africacheck.org/reports/does-south-africas-democratic-alliance-really-deliver-we-assess-their-claims/": 3,
+      "https://africacheck.org/reports/is-the-das-western-cape-story-a-good-story-to-tell-we-examine-the-claims/": 3,
+      "https://africacheck.org/reports/teen-suicide-in-south-africa-getting-the-facts-right-helps-combat-the-problem/": 2,
+      "https://africacheck.org/reports/a-first-look-at-president-jacob-zumas-2014-state-of-the-nation-address/": 2,
+      "": 2,
+      "https://africacheck.org/reports/facts-alternative-facts-zumas-10th-state-nation-address-checked/": 2
+    },
+    "same_domain_evidence_claims": 2102,
+    "same_domain_percentage": 60.3,
+    "exact_duplicate_url_claims": 5,
+    "unique_domains_total": 7120,
+    "timestamp_available_claims": 1561,
+    "timestamp_percentage": 44.8,
+    "evidence_with_text_percentage": 100.0
+  },
+  "multifc_pomt_train_binary": {
+    "dataset_name": "MultiFC PolitiFact (Train, Binary)",
+    "total_claims": 9681,
+    "total_evidence_items": 89601,
+    "mean_evidence_per_claim": 9.26,
+    "median_evidence_per_claim": 9.0,
+    "min_evidence": 1,
+    "max_evidence": 10,
+    "claims_multi_source_n_ge_2": 9669,
+    "claims_single_or_zero_n_lt_2": 12,
+    "binary_label_distribution": {
+      "credible_y1": 4047,
+      "non_credible_y0": 5634,
+      "ambiguous_none": 0
+    },
+    "top_original_labels": {
+      "false": 2312,
+      "mostly true": 2263,
+      "mostly false": 2045,
+      "true": 1784,
+      "pants on fire!": 1277
+    },
+    "same_domain_evidence_claims": 6269,
+    "same_domain_percentage": 64.8,
+    "exact_duplicate_url_claims": 20,
+    "unique_domains_total": 12311,
+    "timestamp_available_claims": 9681,
+    "timestamp_percentage": 100.0,
+    "evidence_with_text_percentage": 100.0
+  },
+  "multifc_pomt_dev_binary": {
+    "dataset_name": "MultiFC PolitiFact (Dev, Binary)",
+    "total_claims": 1209,
+    "total_evidence_items": 11177,
+    "mean_evidence_per_claim": 9.24,
+    "median_evidence_per_claim": 9.0,
+    "min_evidence": 1,
+    "max_evidence": 10,
+    "claims_multi_source_n_ge_2": 1208,
+    "claims_single_or_zero_n_lt_2": 1,
+    "binary_label_distribution": {
+      "credible_y1": 507,
+      "non_credible_y0": 702,
+      "ambiguous_none": 0
+    },
+    "top_original_labels": {
+      "false": 287,
+      "mostly true": 284,
+      "mostly false": 257,
+      "true": 223,
+      "pants on fire!": 158
+    },
+    "same_domain_evidence_claims": 805,
+    "same_domain_percentage": 66.6,
+    "exact_duplicate_url_claims": 0,
+    "unique_domains_total": 2913,
+    "timestamp_available_claims": 1209,
+    "timestamp_percentage": 100.0,
+    "evidence_with_text_percentage": 100.0
+  },
+  "emergent_full": {
+    "dataset_name": "Emergent (All Claims)",
+    "total_claims": 300,
+    "total_evidence_items": 2595,
+    "mean_evidence_per_claim": 8.65,
+    "median_evidence_per_claim": 7.0,
+    "min_evidence": 1,
+    "max_evidence": 50,
+    "claims_multi_source_n_ge_2": 277,
+    "claims_single_or_zero_n_lt_2": 23,
+    "binary_label_distribution": {
+      "credible_y1": 63,
+      "non_credible_y0": 112,
+      "ambiguous_none": 125
+    },
+    "top_original_labels": {
+      "unknown": 125,
+      "false": 112,
+      "true": 63
+    },
+    "same_domain_evidence_claims": 52,
+    "same_domain_percentage": 17.3,
+    "exact_duplicate_url_claims": 0,
+    "unique_domains_total": 720,
+    "timestamp_available_claims": 0,
+    "timestamp_percentage": 0.0,
+    "evidence_with_text_percentage": 100.0
+  },
+  "emergent_binary": {
+    "dataset_name": "Emergent (Binary True/False Claims)",
+    "total_claims": 175,
+    "total_evidence_items": 1568,
+    "mean_evidence_per_claim": 8.96,
+    "median_evidence_per_claim": 7.0,
+    "min_evidence": 1,
+    "max_evidence": 50,
+    "claims_multi_source_n_ge_2": 160,
+    "claims_single_or_zero_n_lt_2": 15,
+    "binary_label_distribution": {
+      "credible_y1": 63,
+      "non_credible_y0": 112,
+      "ambiguous_none": 0
+    },
+    "top_original_labels": {
+      "false": 112,
+      "true": 63
+    },
+    "same_domain_evidence_claims": 29,
+    "same_domain_percentage": 16.6,
+    "exact_duplicate_url_claims": 0,
+    "unique_domains_total": 530,
+    "timestamp_available_claims": 0,
+    "timestamp_percentage": 0.0,
+    "evidence_with_text_percentage": 100.0
+  }
+}

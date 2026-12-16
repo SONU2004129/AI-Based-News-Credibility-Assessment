@@ -1,0 +1,19 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces End-to-End Modular System Architecture across Modules M1–M6.}}{9}{figure.3.1}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Classification Performance across Ablations A0–A5 with 95\% Bootstrap Confidence Intervals.}}{23}{figure.6.1}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Expected Calibration Error (ECE) Comparison: Raw vs. Post-Hoc Temperature Scaled.}}{24}{figure.6.2}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Reliability Diagrams for A0 (Claim-Only), A1 (Naive Uniform), and A5 (Full Proposed System) Before and After Calibration.}}{24}{figure.6.3}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Distribution of Global Contradiction Index ($\kappa _c$) across MultiFC and Emergent Datasets.}}{25}{figure.6.4}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Distribution of Raw ($w_i$) and Normalized ($\bar {w}_i$) Source Independence Weights.}}{25}{figure.6.5}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Summary of Pre-Registered Hypothesis Tests T1–T6: Significance Thresholds and Effect Sizes.}}{25}{figure.6.6}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

@@ -1,0 +1,55 @@
+{
+  "ablation": "A2",
+  "best_val_macro_f1": 0.5998295544632948,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.68691,
+      "val_loss": 0.67898,
+      "val_macro_f1": 0.48744,
+      "elapsed_s": 0.29
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.67226,
+      "val_loss": 0.67391,
+      "val_macro_f1": 0.5877,
+      "elapsed_s": 0.25
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.67003,
+      "val_loss": 0.66712,
+      "val_macro_f1": 0.56062,
+      "elapsed_s": 0.19
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.65989,
+      "val_loss": 0.66594,
+      "val_macro_f1": 0.59983,
+      "elapsed_s": 0.19
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6545,
+      "val_loss": 0.6604,
+      "val_macro_f1": 0.57254,
+      "elapsed_s": 0.19
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.64981,
+      "val_loss": 0.66185,
+      "val_macro_f1": 0.44425,
+      "elapsed_s": 0.2
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.64648,
+      "val_loss": 0.65741,
+      "val_macro_f1": 0.5491,
+      "elapsed_s": 0.2
+    }
+  ]
+}

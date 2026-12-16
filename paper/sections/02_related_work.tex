@@ -1,0 +1,26 @@
+% =============================================================================
+% SECTION 2: RELATED WORK
+% =============================================================================
+
+\section{Related Work}
+\label{sec:related_work}
+
+Research into automated credibility assessment spans multiple interconnected subfields within natural language processing, information retrieval, and computational social science.
+
+\subsection{Fake News Detection and Credibility Scoring}
+Early computational approaches to fake news detection focused on stylistic and content-based text classification~\cite{wang2017liar, oshikawa2020survey}. Wang~\cite{wang2017liar} introduced the LIAR benchmark, evaluating surface linguistic signals from political statements. Shu et al.~\cite{shu2020fakenewsnet} developed FakeNewsNet, expanding evaluation to incorporate social engagement metadata such as retweets and user reply networks. However, content-only models frequently suffer from domain overfitting, brittle generalization, and vulnerability to adversarial stylistic manipulation~\cite{yuan2020early, wang2020wefend}.
+
+\subsection{Automated Claim Verification and Evidence Retrieval}
+To move beyond surface stylometry, automated fact-checking systems retrieve external reference evidence to verify factual assertions~\cite{thorne2018survey, thorne2018fever}. Thorne et al.~\cite{thorne2018fever} established the FEVER benchmark for verifying synthetic claims against Wikipedia sentences. In real-world news settings, Augenstein et al.~\cite{augenstein2019multifc} introduced MultiFC, compiling claims across diverse fact-checking portals accompanied by search-retrieved news articles. Recent surveys by Dmonte et al.~\cite{dmonte2024survey} emphasize that modern verification pipelines increasingly rely on dense semantic retrieval and retrieval-augmented language models to gather multi-document contexts.
+
+\subsection{Multi-Source Evidence Fusion}
+When multiple evidence documents are retrieved for a single claim, combining their signals into a unified prediction is non-trivial. Recent architectures explore graph neural networks and hierarchical attention mechanisms to model document-claim relationships~\cite{dong2024emif, xu2022get}. Dong et al.~\cite{dong2024emif} proposed EMIF, employing multi-source information fusion for explainable misinformation detection. However, prevailing fusion frameworks assume that each retrieved document represents an independent observation, aggregating them via uniform averaging or standard dot-product attention without assessing source redundancy.
+
+\subsection{Source Redundancy, Syndication, and Dependency Modeling}
+In journalism, syndicated wire reporting and news copying create heavy correlations across published articles. While document deduplication and near-duplicate detection have been studied in news clustering and topic detection~\cite{jiang2021tdt, fabbri2019multinews}, explicit modeling of source dependency for evidential credibility remains nascent. Recent works in retrieval-augmented generation such as ArbGraph~\cite{niu2026arbgraph} and ConFact~\cite{ge2025confact} investigate evidence arbitration under conflicting sources, but do not integrate statistical independence weighting into discriminative credibility classifiers.
+
+\subsection{Contradiction Detection via Natural Language Inference}
+Natural Language Inference (NLI) models categorize the relationship between premise and hypothesis sentences into entailment, neutrality, or contradiction. State-of-the-art transformer cross-encoders such as DeBERTa-v3~\cite{he2020deberta}, pre-trained on large-scale NLI corpora (MNLI and FEVER), provide sensitive sentence-level contradiction detection capabilities. In multi-source fact-checking, pairwise cross-document NLI can reveal internal disagreements among reporting outlets, serving as a vital indicator of contested narratives.
+
+\subsection{Model Calibration and Uncertainty Quantification}
+Neural text classifiers frequently exhibit overconfident predictions, producing uncalibrated probability estimates that do not reflect true posterior correctness~\cite{guo2017calibration}. Guo et al.~\cite{guo2017calibration} demonstrated that post-hoc temperature scaling effectively restores probability calibration on validation partitions without degrading classification accuracy. In high-stakes credibility assessment, calibrated confidence and epistemic uncertainty metrics (e.g., Expected Calibration Error and Brier score) are essential for reliable human-in-the-loop decision-making~\cite{siwek2026xai, athira2022xai}.

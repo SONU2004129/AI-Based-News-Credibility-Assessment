@@ -1,0 +1,445 @@
+{
+  "Experiment A: Same Claim, Evidence Variations": [
+    {
+      "label": "A.1 (Original 4 Articles)",
+      "claim": "Monsoon flash floods and landslides damaged dozens of residential houses and displaced families in central Nepal.",
+      "n_articles": 4,
+      "domains": [
+        "kathmandupost.com",
+        "reuters.com",
+        "bbc.com",
+        "nepalnews.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.4683975875377655,
+        0.4007745385169983,
+        0.38733911514282227
+      ],
+      "w_bar": [
+        0.4431619942188263,
+        0.20757600665092468,
+        0.17760804295539856,
+        0.17165397107601166
+      ],
+      "kappa_c": 0.206972,
+      "a_tilde": [
+        0.42843565344810486,
+        0.2142934501171112,
+        0.185232013463974,
+        0.17203882336616516
+      ],
+      "raw_prob": 0.5126031637191772,
+      "cal_prob": 0.5225393772125244,
+      "temperature": 0.5589,
+      "uncertainty": 0.5061516982299805,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 13.584154900046997,
+      "device": "cuda"
+    },
+    {
+      "label": "A.2 (Single Relevant Article - Kathmandu Post)",
+      "claim": "Monsoon flash floods and landslides damaged dozens of residential houses and displaced families in central Nepal.",
+      "n_articles": 1,
+      "domains": [
+        "kathmandupost.com"
+      ],
+      "w_raw": [
+        1.0
+      ],
+      "w_bar": [
+        1.0
+      ],
+      "kappa_c": 0.0,
+      "a_tilde": [
+        1.0
+      ],
+      "raw_prob": 0.5131797194480896,
+      "cal_prob": 0.5235694646835327,
+      "temperature": 0.5589,
+      "uncertainty": 0.38114442825317385,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 10.759107199963182,
+      "device": "cuda"
+    },
+    {
+      "label": "A.3 (Two Relevant Articles - Kathmandu + Reuters)",
+      "claim": "Monsoon flash floods and landslides damaged dozens of residential houses and displaced families in central Nepal.",
+      "n_articles": 2,
+      "domains": [
+        "kathmandupost.com",
+        "reuters.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.4683975577354431
+      ],
+      "w_bar": [
+        0.6810144782066345,
+        0.3189854919910431
+      ],
+      "kappa_c": 0.392807,
+      "a_tilde": [
+        0.6665886044502258,
+        0.3334113657474518
+      ],
+      "raw_prob": 0.5091078281402588,
+      "cal_prob": 0.5162920355796814,
+      "temperature": 0.5589,
+      "uncertainty": 0.6226505715362549,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 10.148740400094539,
+      "device": "cuda"
+    },
+    {
+      "label": "A.4 (Mixed Set: 3 Flood Articles + 1 Unrelated Tech Article)",
+      "claim": "Monsoon flash floods and landslides damaged dozens of residential houses and displaced families in central Nepal.",
+      "n_articles": 4,
+      "domains": [
+        "kathmandupost.com",
+        "reuters.com",
+        "bbc.com",
+        "bloomberg.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.4683975875377655,
+        0.4007745385169983,
+        0.7290304899215698
+      ],
+      "w_bar": [
+        0.3848814368247986,
+        0.18027754127979279,
+        0.15425068140029907,
+        0.280590295791626
+      ],
+      "kappa_c": 0.488295,
+      "a_tilde": [
+        0.3691917955875397,
+        0.18466107547283173,
+        0.15961819887161255,
+        0.28652891516685486
+      ],
+      "raw_prob": 0.5090691447257996,
+      "cal_prob": 0.5162228345870972,
+      "temperature": 0.5589,
+      "uncertainty": 0.6799987323303223,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 14.977412899956107,
+      "device": "cuda"
+    },
+    {
+      "label": "A.5 (Contradictory Evidence Set: Flood Articles + Drought Report)",
+      "claim": "Monsoon flash floods and landslides damaged dozens of residential houses and displaced families in central Nepal.",
+      "n_articles": 3,
+      "domains": [
+        "kathmandupost.com",
+        "reuters.com",
+        "himalayantimes.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.4683975875377655,
+        0.5896758437156677
+      ],
+      "w_bar": [
+        0.48589128255844116,
+        0.22759030759334564,
+        0.2865183651447296
+      ],
+      "kappa_c": 0.797587,
+      "a_tilde": [
+        0.470541775226593,
+        0.23535367846488953,
+        0.29410457611083984
+      ],
+      "raw_prob": 0.5097956657409668,
+      "cal_prob": 0.5175217390060425,
+      "temperature": 0.5589,
+      "uncertainty": 0.8645348087951661,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 13.741924399975687,
+      "device": "cuda"
+    }
+  ],
+  "Experiment B: Same Evidence, Claim Variations": [
+    {
+      "label": "B.1 (Directly Supported Claim)",
+      "claim": "Monsoon flash floods and landslides damaged dozens of residential houses and displaced families in central Nepal.",
+      "n_articles": 4,
+      "domains": [
+        "kathmandupost.com",
+        "reuters.com",
+        "bbc.com",
+        "nepalnews.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.4683975875377655,
+        0.4007745385169983,
+        0.38733911514282227
+      ],
+      "w_bar": [
+        0.4431619942188263,
+        0.20757600665092468,
+        0.17760804295539856,
+        0.17165397107601166
+      ],
+      "kappa_c": 0.206972,
+      "a_tilde": [
+        0.42843565344810486,
+        0.2142934501171112,
+        0.185232013463974,
+        0.17203882336616516
+      ],
+      "raw_prob": 0.5126031637191772,
+      "cal_prob": 0.5225393772125244,
+      "temperature": 0.5589,
+      "uncertainty": 0.5061516982299805,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 12.499786000000313,
+      "device": "cuda"
+    },
+    {
+      "label": "B.2 (Directly Contradicted Claim)",
+      "claim": "Nepal experienced a complete nationwide drought with absolutely no rainfall or flood damage recorded in August.",
+      "n_articles": 4,
+      "domains": [
+        "kathmandupost.com",
+        "reuters.com",
+        "bbc.com",
+        "nepalnews.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.4683975875377655,
+        0.4007745385169983,
+        0.38733911514282227
+      ],
+      "w_bar": [
+        0.4431619942188263,
+        0.20757600665092468,
+        0.17760804295539856,
+        0.17165397107601166
+      ],
+      "kappa_c": 0.206972,
+      "a_tilde": [
+        0.42759042978286743,
+        0.2132871448993683,
+        0.18682129681110382,
+        0.17230106890201569
+      ],
+      "raw_prob": 0.5108038783073425,
+      "cal_prob": 0.5193238854408264,
+      "temperature": 0.5589,
+      "uncertainty": 0.5087240916473389,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 13.392222700058483,
+      "device": "cuda"
+    },
+    {
+      "label": "B.3 (Partially Supported Claim)",
+      "claim": "Hundreds of villagers in Nepal were relocated to temporary relief shelters and schools following heavy rains.",
+      "n_articles": 4,
+      "domains": [
+        "kathmandupost.com",
+        "reuters.com",
+        "bbc.com",
+        "nepalnews.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.4683975875377655,
+        0.4007745385169983,
+        0.38733911514282227
+      ],
+      "w_bar": [
+        0.4431619942188263,
+        0.20757600665092468,
+        0.17760804295539856,
+        0.17165397107601166
+      ],
+      "kappa_c": 0.206972,
+      "a_tilde": [
+        0.42424333095550537,
+        0.2170562595129013,
+        0.1860663890838623,
+        0.1726340353488922
+      ],
+      "raw_prob": 0.5152762532234192,
+      "cal_prob": 0.5273140668869019,
+      "temperature": 0.5589,
+      "uncertainty": 0.5023319464904785,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 12.667121700011194,
+      "device": "cuda"
+    },
+    {
+      "label": "B.4 (Exaggerated / Extreme Claim)",
+      "claim": "A catastrophic flood in Nepal destroyed all hospitals and killed over ten thousand people across Kathmandu.",
+      "n_articles": 4,
+      "domains": [
+        "kathmandupost.com",
+        "reuters.com",
+        "bbc.com",
+        "nepalnews.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.4683975875377655,
+        0.4007745385169983,
+        0.38733911514282227
+      ],
+      "w_bar": [
+        0.4431619942188263,
+        0.20757600665092468,
+        0.17760804295539856,
+        0.17165397107601166
+      ],
+      "kappa_c": 0.206972,
+      "a_tilde": [
+        0.42853474617004395,
+        0.21288947761058807,
+        0.18626321852207184,
+        0.17231260240077972
+      ],
+      "raw_prob": 0.4905669093132019,
+      "cal_prob": 0.48312637209892273,
+      "temperature": 0.5589,
+      "uncertainty": 0.5106842976791381,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 12.146442899946123,
+      "device": "cuda"
+    },
+    {
+      "label": "B.5 (Unrelated / Out-of-Domain Claim)",
+      "claim": "Major semiconductor chip manufacturers announced new quarterly revenue records driven by enterprise artificial intelligence demand.",
+      "n_articles": 4,
+      "domains": [
+        "kathmandupost.com",
+        "reuters.com",
+        "bbc.com",
+        "nepalnews.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.4683975875377655,
+        0.4007745385169983,
+        0.38733911514282227
+      ],
+      "w_bar": [
+        0.4431619942188263,
+        0.20757600665092468,
+        0.17760804295539856,
+        0.17165397107601166
+      ],
+      "kappa_c": 0.206972,
+      "a_tilde": [
+        0.4249420166015625,
+        0.21491338312625885,
+        0.1852484792470932,
+        0.17489612102508545
+      ],
+      "raw_prob": 0.5132104158401489,
+      "cal_prob": 0.5236243009567261,
+      "temperature": 0.5589,
+      "uncertainty": 0.5052837592346191,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 11.632304499973543,
+      "device": "cuda"
+    }
+  ],
+  "Experiment C: Evidence Quality & Independence Dynamics": [
+    {
+      "label": "C.1 (Diverse Independent Outlets)",
+      "claim": "Monsoon flash floods and landslides damaged dozens of residential houses and displaced families in central Nepal.",
+      "n_articles": 3,
+      "domains": [
+        "kathmandupost.com",
+        "bbc.com",
+        "reuters.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.49512979388237,
+        0.4007745683193207
+      ],
+      "w_bar": [
+        0.5274527668952942,
+        0.2611575722694397,
+        0.21138964593410492
+      ],
+      "kappa_c": 0.131026,
+      "a_tilde": [
+        0.5096588730812073,
+        0.2722249925136566,
+        0.2181161791086197
+      ],
+      "raw_prob": 0.5128509998321533,
+      "cal_prob": 0.5229822397232056,
+      "temperature": 0.5589,
+      "uncertainty": 0.46022980822143555,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 10.536023100023158,
+      "device": "cuda"
+    },
+    {
+      "label": "C.2 (High Syndication / Redundant Copies)",
+      "claim": "Monsoon flash floods and landslides damaged dozens of residential houses and displaced families in central Nepal.",
+      "n_articles": 2,
+      "domains": [
+        "reuters.com",
+        "reuters.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.009999999776482582
+      ],
+      "w_bar": [
+        0.9900990128517151,
+        0.009900989942252636
+      ],
+      "kappa_c": 0.009467,
+      "a_tilde": [
+        0.9900990128517151,
+        0.009900989942252636
+      ],
+      "raw_prob": 0.5064928531646729,
+      "cal_prob": 0.5116158127784729,
+      "temperature": 0.5589,
+      "uncertainty": 0.39638754977722174,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 9.91298869997263,
+      "device": "cuda"
+    },
+    {
+      "label": "C.3 (Conflicting News Outlets with Disagreement)",
+      "claim": "Monsoon flash floods and landslides damaged dozens of residential houses and displaced families in central Nepal.",
+      "n_articles": 2,
+      "domains": [
+        "kathmandupost.com",
+        "himalayantimes.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.5896758437156677
+      ],
+      "w_bar": [
+        0.6290590167045593,
+        0.3709409236907959
+      ],
+      "kappa_c": 0.999979,
+      "a_tilde": [
+        0.6153717637062073,
+        0.3846282660961151
+      ],
+      "raw_prob": 0.5083783864974976,
+      "cal_prob": 0.5149877071380615,
+      "temperature": 0.5589,
+      "uncertainty": 0.9879972342895508,
+      "verdict": "UNCERTAIN / AMBIGUOUS EVIDENCE",
+      "runtime_sec": 10.34394729998894,
+      "device": "cuda"
+    }
+  ]
+}

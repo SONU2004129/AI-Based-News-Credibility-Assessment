@@ -1,0 +1,35 @@
+% =============================================================================
+% CHAPTER 7: LIMITATIONS AND DELIMITATIONS OF THE STUDY
+% =============================================================================
+
+\chapter{Limitations and Delimitations of the Study}
+\label{chap:limitations}
+
+A rigorous scientific evaluation requires a clear accounting of the structural boundaries, data constraints, and methodological assumptions that shape our experimental results. This chapter outlines the primary constraints identified during the project.
+
+\section{Dataset and Metadata Limitations}
+\label{sec:lim_metadata}
+\begin{enumerate}
+    \item \textbf{Missing Publication Timestamps}: The MultiFC and Emergent benchmarks do not include verified ISO publication timestamps for retrieved search snippets. Consequently, the temporal decay term ($\phi_\text{tmp}$) defaulted to $0.5$ (the neutral maximum-entropy prior). As a result, the proxy relied primarily on semantic embeddings and domain matching, preventing the model from inferring chronological reporting sequences.
+    \item \textbf{Search Snippets vs. Full Investigative Texts}: Benchmark evidence consists mostly of search snippets and introductory paragraphs (capped at 512 tokens). While lead paragraphs capture the core factual assertions, deeper investigative nuances present in long-form journalism are omitted.
+\end{enumerate}
+
+\section{Methodological and Architectural Limitations}
+\label{sec:lim_methodology}
+\begin{enumerate}
+    \item \textbf{Heuristic Redundancy vs. True Provenance}: The pairwise similarity function $\phi(a_i, a_j)$ measures surface text and domain overlap. It serves as a computational proxy for evidential redundancy rather than a true causal reconstruction of wire licensing, editorial attribution, or citation chains.
+    \item \textbf{Frozen Encoder Bottleneck (Constraint C-4)}: To isolate fusion mechanics and avoid representation confounding, transformer encoders (RoBERTa, SBERT, DeBERTa) were kept frozen. While methodologically necessary for controlled comparison, frozen representations restrict the model from learning task-specific semantic adjustments.
+    \item \textbf{Fixed Proxy Hyperparameters}: The mixing weights ($\beta_1=0.5, \beta_2=0.3, \beta_3=0.2$) were pre-registered based on domain intuition rather than optimized end-to-end via gradient descent.
+\end{enumerate}
+
+\section{Data Engineering and Web Retrieval Constraints}
+\label{sec:lim_retrieval}
+During early development, we assessed querying the GDELT DOC 2.0 API to retrieve live evidence for historical claims in FakeNewsNet~\cite{shu2020fakenewsnet}. However, more than $78\%$ of historical URLs failed due to link-rot (HTTP 404 errors) or paywall restrictions. We therefore restricted our focus to static, curated benchmarks (MultiFC and Emergent) to ensure fully reproducible evaluation.
+
+\section{Scope and Delimitations}
+\label{sec:lim_scope}
+\begin{itemize}
+    \item \textbf{Monolingual Scope}: This study evaluates English-language news text. Multilingual news ecosystems and low-resource regional languages were outside the current scope.
+    \item \textbf{Binary Credibility Formulation}: Claims are evaluated under a binary credibility formulation ($y \in \{0, 1\}$). Intermediate ratings (such as \textit{Half-True}) were excluded to maintain clean evaluation boundaries.
+    \item \textbf{Text-Only Modality}: Our framework focuses exclusively on written text, excluding synthetic media, altered imagery, and video misinformation.
+\end{itemize}

@@ -1,0 +1,122 @@
+% =============================================================================
+% APPENDIX: ALGORITHMS, HYPERPARAMETERS, AND SCHEMAS
+% =============================================================================
+
+\chapter{Algorithms and Mathematical Formulations}
+\label{app:algorithms}
+
+\section{Algorithm 1: Source Independence Weight Computation (Module M3)}
+\label{app:alg_m3}
+
+\begin{algorithm}[H]
+\caption{Pairwise Source Independence Weighting}
+\label{alg:m3_indep}
+\begin{algorithmic}[1]
+\REQUIRE Set of $N$ retrieved articles $\mathcal{A}_c = \{a_1, \dots, a_N\}$ with embeddings $\hat{\mathbf{e}}_i$, domain labels $s_i$, timestamps $t_i$.
+\ENSURE Normalized independence weights $\bar{\mathbf{w}} = [\bar{w}_1, \dots, \bar{w}_N]^\top \in \mathbb{R}^N$.
+\STATE Initialize raw weight array $\mathbf{w} \leftarrow [1.0, \dots, 1.0]$.
+\FOR{$i = 1$ \TO $N$}
+    \STATE $\phi_\text{max} \leftarrow 0.0$
+    \FOR{$j = 1$ \TO $i-1$}
+        \STATE $\phi_\text{sem} \leftarrow \frac{1}{2}(\hat{\mathbf{e}}_i \cdot \hat{\mathbf{e}}_j + 1)$
+        \STATE $\phi_\text{tmp} \leftarrow \exp(-|t_i - t_j| / 3600)$ \COMMENT{Defaults to $0.5$ if timestamps missing}
+        \STATE $\phi_\text{out} \leftarrow \mathbb{1}[s_i = s_j]$
+        \STATE $\phi_{ji} \leftarrow 0.5 \cdot \phi_\text{sem} + 0.3 \cdot \phi_\text{tmp} + 0.2 \cdot \phi_\text{out}$
+        \IF{$\phi_{ji} > \phi_\text{max}$}
+            \STATE $\phi_\text{max} \leftarrow \phi_{ji}$
+        \ENDIF
+    \ENDFOR
+    \STATE $w_i \leftarrow \max(1.0 - \phi_\text{max}, \; 0.01)$
+\ENDFOR
+\STATE $W_\text{sum} \leftarrow \sum_{i=1}^N w_i$
+\FOR{$i = 1$ \TO $N$}
+    \STATE $\bar{w}_i \leftarrow w_i / W_\text{sum}$
+\ENDFOR
+\RETURN $\bar{\mathbf{w}}$
+\end{algorithmic}
+\end{algorithm}
+
+\section{Algorithm 2: Cross-Encoder Contradiction Detection (Module M4)}
+\label{app:alg_m4}
+
+\begin{algorithm}[H]
+\caption{Cross-Document Contradiction Signal Detection}
+\label{alg:m4_contra}
+\begin{algorithmic}[1]
+\REQUIRE Set of $N$ articles $\mathcal{A}_c$, claim embedding $\hat{\mathbf{e}}_c$, NLI model $\mathcal{M}_\text{NLI}$.
+\ENSURE Global contradiction index $\kappa_c \in [0, 1]$.
+\IF{$N < 2$}
+    \RETURN $0.0$
+\ENDIF
+\FOR{$i = 1$ \TO $N$}
+    \STATE Extract top-3 sentences $\mathcal{S}_i \subset a_i$ maximizing cosine similarity to $\hat{\mathbf{e}}_c$.
+\ENDFOR
+\FOR{$i = 1$ \TO $N$}
+    \FOR{$j = i+1$ \TO $N$}
+        \STATE $k_{ij} \leftarrow \max_{\sigma \in \mathcal{S}_i, \rho \in \mathcal{S}_j} P_\text{NLI}(\text{contradiction} \mid \sigma, \rho)$
+        \STATE $k_{ji} \leftarrow \max_{\rho \in \mathcal{S}_j, \sigma \in \mathcal{S}_i} P_\text{NLI}(\text{contradiction} \mid \rho, \sigma)$
+        \STATE $\tilde{K}_{ij} \leftarrow \frac{1}{2}(k_{ij} + k_{ji})$
+    \ENDFOR
+\ENDFOR
+\STATE $\kappa_c \leftarrow \frac{2}{N(N-1)} \sum_{i=1}^N \sum_{j=i+1}^N \tilde{K}_{ij}$
+\RETURN $\kappa_c$
+\end{algorithmic}
+\end{algorithm}
+
+% -----------------------------------------------------------------------------
+\chapter{Hyperparameter Configuration}
+\label{app:hyperparameters}
+
+Table~\ref{tab:app_hyperparams} provides the complete hyperparameter settings utilized throughout all modules of the pipeline.
+
+\begin{table}[H]
+\centering
+\caption{Master Pipeline Hyperparameter Settings}
+\label{tab:app_hyperparams}
+\begin{tabular}{lllc}
+\toprule
+\textbf{Module} & \textbf{Parameter} & \textbf{Description} & \textbf{Value} \\
+\midrule
+\textbf{M1} & $\theta_\text{dedup}$ & 5-gram Jaccard deduplication threshold & 0.90 \\
+\textbf{M1} & $N_\text{max}$ & Maximum retrieved articles per claim & 10 \\
+\textbf{M1} & $L_\text{max}$ & Maximum token length per article & 512 \\
+\midrule
+\textbf{M2} & Encoders & RoBERTa / SBERT / DeBERTa & Frozen (Zero grad) \\
+\textbf{M2} & $d_h$ & Hidden representation dimension & 768 \\
+\midrule
+\textbf{M3} & $\beta_1, \beta_2, \beta_3$ & Semantic / Temporal / Outlet mixing weights & $0.5, 0.3, 0.2$ \\
+\textbf{M3} & $\tau$ & Temporal exponential decay constant & $3600\text{s}$ \\
+\textbf{M3} & $\epsilon$ & Minimum independence weight floor & 0.01 \\
+\midrule
+\textbf{M4} & $K_\text{sent}$ & Top sentences selected per article & 3 \\
+\textbf{M4} & NLI Model & \texttt{cross-encoder/nli-deberta-v3-large} & 435M params \\
+\midrule
+\textbf{M6} & Hidden Units & MLP first layer hidden dimension & 256 \\
+\textbf{M6} & Activation & Intermediate non-linearity & GELU \\
+\textbf{M6} & Optimizer & Optimization algorithm & AdamW \\
+\textbf{M6} & Learning Rate & Base optimizer learning rate & $10^{-4}$ \\
+\textbf{M6} & Weight Decay & $L_2$ regularization penalty & 0.01 \\
+\textbf{M6} & Batch Size & Minibatch sample count & 16 \\
+\textbf{M6} & Early Stopping & Validation Macro-F1 patience & 3 epochs \\
+\textbf{M6} & $\nu$ & Independence regularization loss weight & 0.05 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% -----------------------------------------------------------------------------
+\chapter{Feature Vector Dimension Schema}
+\label{app:schema}
+
+The concatenated feature vector $\mathbf{z}$ fed into the MLP credibility scoring head has the following structure:
+\begin{equation}
+\mathbf{z} = \underbrace{[\mathbf{h}_c]}_{1 \dots 768} \;\|\; \underbrace{[\mathbf{z}_\text{ev}]}_{769 \dots 1536} \;\|\; \underbrace{[\kappa_c]}_{1537} \;\|\; \underbrace{[\text{std}(\tilde{\mathbf{a}})]}_{1538} \;\|\; \underbrace{[N/N_\text{max}]}_{1539} \in \mathbb{R}^{1539}
+\end{equation}
+where:
+\begin{itemize}
+    \item $\mathbf{h}_c \in \mathbb{R}^{768}$: Frozen RoBERTa claim embedding ($[\text{CLS}]$ token).
+    \item $\mathbf{z}_\text{ev} \in \mathbb{R}^{768}$: Independence-modulated attention aggregated evidence embedding.
+    \item $\kappa_c \in [0, 1]$: Pairwise cross-encoder NLI contradiction index.
+    \item $\text{std}(\tilde{\mathbf{a}}) \in \mathbb{R}^1$: Standard deviation of the normalized evidence weights across the $N$ retrieved articles.
+    \item $N/N_\text{max} \in [0, 1]$: Normalized article count ($N_\text{max} = 10$).
+\end{itemize}
+For baseline $A_0$ (Claim-Only), $\mathbf{z} = \mathbf{h}_c \in \mathbb{R}^{768}$.

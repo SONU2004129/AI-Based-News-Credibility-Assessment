@@ -1,0 +1,56 @@
+% =============================================================================
+% SECTION 7: EXPERIMENTAL SETUP AND EVALUATION PROTOCOL
+% =============================================================================
+
+\section{Experimental Setup and Evaluation Protocol}
+\label{sec:experimental_setup}
+
+\subsection{Ablation Systems}
+To isolate the contribution of each architectural component, we evaluate seven systems spanning $A_0$ through $A_5$, summarized in Table~\ref{tab:ablation_design}.
+
+\begin{table}[t]
+\centering
+\caption{Ablation System Definitions and Component Isolation}
+\label{tab:ablation_design}
+\begin{tabular}{lllcc}
+\toprule
+\textbf{System} & \textbf{Description} & \textbf{Weights} & \textbf{$\kappa_c$?} & \textbf{$\mathcal{L}_\text{ind}$?} \\
+\midrule
+\textbf{A0} & Claim-Only (No Evidence) & None & No & No \\
+\textbf{A1} & Naive Multi-Source & Uniform ($1/N$) & No & No \\
+\textbf{A2} & Relevance-Weighted & Attention ($r_i$) & No & No \\
+\textbf{A3} & Relevance + Contradiction & Attention ($r_i$) & Yes & No \\
+\textbf{A4} & Independence-Weighted & Proxy ($\tilde{a}_i$) & No & No \\
+\textbf{A4b}& Independence + Contradiction & Proxy ($\tilde{a}_i$) & Yes & No \\
+\textbf{A5} & Full Proposed System & Proxy ($\tilde{a}_i$) & Yes & Yes ($\nu=0.05$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Training Hyperparameters and Frozen-Encoder Policy}
+All models were trained using PyTorch with AdamW optimizer ($\text{lr} = 10^{-4}, \text{weight\_decay} = 0.01$, $\text{batch\_size} = 16$) for a maximum of 10 epochs with early stopping patience of 3 epochs on validation Macro-F1. Random seeds were fixed to 42.
+
+\textit{Frozen Encoder Policy (C-4)}: In order to prevent confounding between representation adaptation and aggregation mechanisms, all transformer encoders (RoBERTa-base, SBERT, DeBERTa-v3-large) remained completely frozen. Only the MLP scoring head parameters (197,121 parameters for $A_0$; 394,497 parameters for $A_1$--$A_5$) were trained.
+
+\subsection{Evaluation Metrics}
+\begin{itemize}
+    \item \textbf{Classification Metrics}: Accuracy, Macro-F1 (primary metric, balancing true and false claim classes), and Area Under the ROC Curve (AUC-ROC).
+    \item \textbf{Calibration Metrics}: Expected Calibration Error (ECE, computed over $B=10$ equal-width probability bins) and Brier Score ($\frac{1}{n}\sum (\hat{y}_i - y_i)^2$), evaluated both before and after post-hoc temperature scaling.
+\end{itemize}
+
+\subsection{Pre-Registered Statistical Testing Protocol}
+To guard against post-hoc p-hacking and selective reporting, six hypothesis tests (T1–T6) were pre-registered in the project specification prior to running final experiments:
+\begin{itemize}
+    \item \textbf{T1 ($A_0$ vs $A_1$)}: Does multi-source evidence help over claim-only text?
+    \item \textbf{T2 ($A_1$ vs $A_2$)}: Does relevance attention help over uniform pooling?
+    \item \textbf{T3 ($A_2$ vs $A_3$)}: Does contradiction information help over relevance-only? ($H_2$)
+    \item \textbf{T4 ($A_2$ vs $A_4$)}: Does independence weighting help over relevance-only? ($H_1$)
+    \item \textbf{T5 ($A_4$ vs $A_{4b}$)}: Does adding contradiction to independence help?
+    \item \textbf{T6 ($A_{4b}$ vs $A_5$)}: Does the $\mathcal{L}_\text{ind}$ regularizer improve performance?
+\end{itemize}
+
+For each matched pair, McNemar's test~\cite{mcnemar1947} is applied (exact binomial if discordant pairs $< 25$, $\chi^2$ approximation otherwise). The nominal significance threshold $\alpha = 0.05$ is corrected via Bonferroni adjustment for the six pre-registered tests:
+\begin{equation}
+\alpha_\text{corrected} = \frac{0.05}{6} \approx 0.0083
+\end{equation}
+Effect sizes are reported as Cohen's $h$~\cite{cohen1988}. Non-parametric bootstrap resampling ($B = 10{,}000$ iterations) is employed to generate 95\% confidence intervals for all metrics. Any test outside T1–T6 (such as direct $A_0$ vs $A_5$ comparison) is explicitly designated as \textbf{exploratory/post-hoc}.

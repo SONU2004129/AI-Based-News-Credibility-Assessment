@@ -1,0 +1,14 @@
+% =============================================================================
+% SECTION 12: CONCLUSION
+% =============================================================================
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+In this paper, we presented a comprehensive, pre-registered empirical investigation into multi-source evidence aggregation for AI-based news credibility assessment. Evaluating across 1,800 real-world news claims from the MultiFC and Emergent benchmarks, our experiments demonstrate that incorporating multi-source evidence documents provides a statistically significant improvement over evaluating claim statements in isolation ($\chi^2 = 20.25, p = 6.80 \times 10^{-6}$, Macro-F1 increases from $0.6088$ to $0.6387$).
+
+However, our ablation study and pre-registered statistical tests reveal that heuristic source independence weighting does not demonstrate a statistically significant performance advantage over naive uniform evidence pooling ($p = 1.00000$, Cohen's $h \le 0.0126$). In the frozen-representation regime, simple uniform pooling over retrieved evidence documents acts as an effective variance reduction baseline that is challenging to outperform with heuristic surface proxies. 
+
+At the same time, cross-document contradiction detection via pre-trained NLI models improves continuous ranking (AUC-ROC reaching $0.6978$) and enables superior confidence calibration. Post-hoc temperature scaling effectively transforms raw model predictions into well-calibrated credibility estimates, achieving a $33.1\%$ relative reduction in Expected Calibration Error ($0.0867 \rightarrow 0.0580$).
+
+By reporting both positive calibration gains and neutral/negative aggregation findings with complete transparency and pre-registered statistical rigor, this study provides an empirically grounded benchmark for future research in evidence-based fact-checking and automated credibility evaluation.

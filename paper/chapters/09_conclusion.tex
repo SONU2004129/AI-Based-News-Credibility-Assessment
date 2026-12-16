@@ -1,0 +1,25 @@
+% =============================================================================
+% CHAPTER 9: CONCLUSIONS
+% =============================================================================
+
+\chapter{Conclusions}
+\label{chap:conclusion}
+
+\section{Summary of Research Accomplished}
+\label{sec:conc_summary}
+In this project, we conducted a pre-registered empirical study examining multi-source evidence fusion, source independence modeling, and cross-document contradiction detection for neural news credibility assessment. Across 1,800 claims from the MultiFC and Emergent benchmarks (encompassing 16,482 evidence documents), we implemented and evaluated an end-to-end six-stage pipeline (M1--M6) integrating frozen transformer encoders, pairwise redundancy heuristics, cross-encoder NLI conflict scoring, and post-hoc temperature calibration.
+
+\section{Core Empirical Conclusions}
+\label{sec:conc_conclusions}
+Our experiments establish four central conclusions:
+
+\begin{enumerate}
+    \item \textbf{External Evidence Is Indispensable}: Pre-registered test \textbf{T1} confirms that retrieving external evidence ($A_1$) provides a statistically significant gain over analyzing claim text alone ($A_0$) ($\chi^2 = 20.25, p = 6.80 \times 10^{-6} < 0.0083$). Macro-F1 improves from $0.6088$ to $0.6387$, demonstrating that external reporting supplies essential factual grounding that surface linguistics cannot replicate.
+    \item \textbf{Resilience of Uniform Pooling}: Pre-registered tests \textbf{T2} ($p = 1.00000$) and \textbf{T4} ($p = 1.00000$) show that heuristic independence weighting ($A_4$, Acc = $65.17\%$) does not statistically outperform simple uniform pooling ($A_1$, Acc = $65.47\%$). Under fixed transformer representations, uniform mean pooling serves as an exceptionally strong variance-reduction baseline that is robust to heuristic proxy noise.
+    \item \textbf{Contradiction Signal for Ranking \& Calibration}: Explicitly modeling cross-document contradiction ($\kappa_c$) via NLI cross-encoders enhances soft ranking discrimination (AUC-ROC = $0.6978$) and achieves the lowest calibrated ECE ($0.0580$) and best Brier score ($0.2183$).
+    \item \textbf{Effective Temperature Calibration}: Post-hoc temperature scaling ($T \approx 0.5589$) effectively resolves model overconfidence, yielding a $33.1\%$ relative reduction in Expected Calibration Error ($0.0867 \rightarrow 0.0580$).
+\end{enumerate}
+
+\section{Concluding Remarks}
+\label{sec:conc_remarks}
+By following pre-registered statistical testing, reporting both positive evidence gains and neutral independence weighting outcomes with full transparency, and maintaining a strict frozen-encoder experimental control, this study delivers a grounded, reproducible benchmark for provenance-aware fact-checking systems.

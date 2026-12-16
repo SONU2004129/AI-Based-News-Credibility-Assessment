@@ -1,0 +1,263 @@
+{
+  "gate_status": "PASS",
+  "total_claims_processed": 1800,
+  "total_evidence_items": 16482,
+  "total_pairs_evaluated": 75691,
+  "processing_time_seconds": 3.7,
+  "throughput_claims_sec": 485.87,
+  "hyperparameters": {
+    "beta_1_semantic": 0.5,
+    "beta_2_temporal": 0.3,
+    "beta_3_outlet": 0.2,
+    "tau_seconds": 3600.0,
+    "epsilon_floor": 0.01
+  },
+  "phi_distribution_all_pairs": {
+    "mean": 0.552,
+    "std": 0.0601,
+    "median": 0.5516,
+    "min": 0.3742,
+    "max": 0.85,
+    "q25": 0.5157,
+    "q75": 0.5829
+  },
+  "phi_same_domain_pairs": {
+    "mean": 0.7709,
+    "std": 0.0439,
+    "median": 0.7762,
+    "min": 0.6037,
+    "max": 0.85,
+    "q25": 0.7449,
+    "q75": 0.8027
+  },
+  "same_domain_pairs_count": 2293,
+  "phi_cross_domain_pairs": {
+    "mean": 0.5452,
+    "std": 0.0461,
+    "median": 0.5496,
+    "min": 0.3742,
+    "max": 0.65,
+    "q25": 0.5143,
+    "q75": 0.5799
+  },
+  "cross_domain_pairs_count": 73398,
+  "w_raw_distribution": {
+    "mean": 0.5546,
+    "std": 0.156,
+    "median": 0.5,
+    "min": 0.5,
+    "max": 1.0,
+    "q25": 0.5,
+    "q75": 0.5
+  },
+  "w_bar_distribution": {
+    "mean": 0.1092,
+    "std": 0.0602,
+    "median": 0.1,
+    "min": 0.0196,
+    "max": 1.0,
+    "q25": 0.0909,
+    "q75": 0.1
+  },
+  "extreme_redundancy_count_w_le_eps": 0,
+  "extreme_redundancy_percentage": 0.0,
+  "high_independence_count_w_ge_08": 1800,
+  "high_independence_percentage": 10.92,
+  "normalization_check_failures": 0,
+  "sample_claims": [
+    {
+      "claim_id": "emergent-01b83440-75e4-11e4-99be-fb3662a4a6dd",
+      "claim_text": "A woman lost her eye after being hit with a bean bag shot by police in Ferguson...",
+      "n_evidence": 11,
+      "domains": [
+        "mashable.com",
+        "mediablackoutusa.com",
+        "nypost.com",
+        "stlouis.cbslocal.com",
+        "twitter.com",
+        "thesource.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "w_bar": [
+        0.1667,
+        0.0833,
+        0.0833,
+        0.0833,
+        0.0833,
+        0.0833,
+        0.0833,
+        0.0833,
+        0.0833,
+        0.0833,
+        0.0833
+      ],
+      "mean_phi": 0.5233
+    },
+    {
+      "claim_id": "emergent-023ac5b0-b6a6-11e4-8507-b58af63d1078",
+      "claim_text": "TBS speeds up Seinfeld episodes to fit in more commercials...",
+      "n_evidence": 6,
+      "domains": [
+        "2paragraphs.com",
+        "collider.com",
+        "uproxx.com",
+        "avsforum.com",
+        "reddit.com",
+        "thestranger.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "w_bar": [
+        0.2857,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429,
+        0.1429
+      ],
+      "mean_phi": 0.4749
+    },
+    {
+      "claim_id": "emergent-0305ec60-ab0a-11e4-9a23-0b6010caa867",
+      "claim_text": "A fourth-grade student from Texas was suspended after threatening another student with mag...",
+      "n_evidence": 8,
+      "domains": [
+        "io9.com",
+        "dailymail.co.uk",
+        "mtv.com",
+        "nydailynews.com",
+        "oaoa.com",
+        "thesudburystar.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "w_bar": [
+        0.2222,
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111,
+        0.1111
+      ],
+      "mean_phi": 0.5162
+    },
+    {
+      "claim_id": "emergent-03eb2ff0-9809-11e4-bb36-07f7e019de19",
+      "claim_text": "Fidel Castro has died...",
+      "n_evidence": 12,
+      "domains": [
+        "abcnews.go.com",
+        "blogs.miaminewtimes.com",
+        "fusion.net",
+        "mashable.com",
+        "nytimes.com",
+        "breitbart.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "w_bar": [
+        0.1538,
+        0.0769,
+        0.0769,
+        0.0769,
+        0.0769,
+        0.0769,
+        0.0769,
+        0.0769,
+        0.0769,
+        0.0769,
+        0.0769,
+        0.0769
+      ],
+      "mean_phi": 0.5309
+    },
+    {
+      "claim_id": "emergent-0769b550-6917-11e4-b528-9d5aa2d2e8e7",
+      "claim_text": "New York Police will start issuing tickets, rather than make arrests, for small amounts of...",
+      "n_evidence": 15,
+      "domains": [
+        "cir.ca",
+        "mashable.com",
+        "nymag.com",
+        "nypost.com",
+        "nypost.com",
+        "time.com"
+      ],
+      "w_raw": [
+        1.0,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "w_bar": [
+        0.125,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625,
+        0.0625
+      ],
+      "mean_phi": 0.5428
+    }
+  ]
+}

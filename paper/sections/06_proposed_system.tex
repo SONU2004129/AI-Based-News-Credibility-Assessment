@@ -1,0 +1,85 @@
+% =============================================================================
+% SECTION 6: PROPOSED SYSTEM ARCHITECTURE
+% =============================================================================
+
+\section{Proposed System Architecture}
+\label{sec:proposed_system}
+
+The proposed credibility assessment architecture comprises six modular stages: evidence retrieval/processing (M1), contextual text encoding (M2), source independence proxy (M3), pairwise contradiction detection (M4), independence-weighted evidence aggregation (M5), and calibrated credibility scoring (M6). Fig.~\ref{fig:architecture} illustrates the end-to-end pipeline.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig1_pipeline_architecture.png}
+\caption{End-to-End System Architecture for AI-Based News Credibility Assessment across Modules M1–M6.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Module M1: Evidence Processing and Selection}
+For each claim $c$, retrieved candidate articles undergo text cleaning via Trafilatura, deduplication at character 5-gram Jaccard threshold $\theta_\text{dedup} = 0.9$, and local BM25 ranking over extracted bodies to select the top $N = 10$ relevant documents $\mathcal{A}_c = \{a_1, \dots, a_N\}$.
+
+\subsection{Module M2: Text Representation Encoding}
+To isolate aggregation mechanics without representation drift across ablation variants, all underlying transformer encoders remain \textbf{100\% frozen} (pre-trained weights, zero fine-tuning).
+\begin{itemize}
+    \item \textbf{Contextual Encodings (RoBERTa-base)}: For each article $a_i$, the claim text $q_c$ and truncated body text $a_i^\text{trunc}$ (max 512 tokens) are concatenated and passed through RoBERTa-base~\cite{liu2019roberta} to extract the contextual evidence representation:
+    \begin{equation}
+    \mathbf{h}_i = \text{RoBERTa}([q_c \,;\, a_i^\text{trunc}])_{[\text{CLS}]} \in \mathbb{R}^{768}
+    \end{equation}
+    The claim in isolation is encoded as $\mathbf{h}_c = \text{RoBERTa}(q_c)_{[\text{CLS}]} \in \mathbb{R}^{768}$.
+    \item \textbf{Sentence Embeddings (SBERT)}: For similarity and sentence extraction, Sentence-BERT (\texttt{all-mpnet-base-v2})~\cite{reimers2019sbert} encodes the lead-5 sentences of $a_i$ into $\ell_2$-normalized vectors $\hat{\mathbf{e}}_i \in \mathbb{R}^{768}$ and claim statement into $\hat{\mathbf{e}}_c \in \mathbb{R}^{768}$.
+\end{itemize}
+
+\subsection{Module M3: Source Independence Proxy}
+To model whether article $a_j$ provides independent corroboration or redundant syndication relative to earlier-published article $a_i$, we define a composite pairwise non-independence score $\phi(a_i, a_j) \in [0, 1]$:
+\begin{equation}
+\phi(a_i, a_j) = \beta_1 \cdot \phi_\text{sem}(a_i, a_j) + \beta_2 \cdot \phi_\text{tmp}(a_i, a_j) + \beta_3 \cdot \phi_\text{out}(a_i, a_j)
+\end{equation}
+where $\beta_1 + \beta_2 + \beta_3 = 1$ ($\beta_1=0.5, \beta_2=0.3, \beta_3=0.2$):
+\begin{itemize}
+    \item \textbf{Semantic Similarity}: $\phi_\text{sem}(a_i, a_j) = \frac{1}{2}(\hat{\mathbf{e}}_i \cdot \hat{\mathbf{e}}_j + 1) \in [0, 1]$.
+    \item \textbf{Temporal Proximity}: $\phi_\text{tmp}(a_i, a_j) = \exp(-|t_j - t_i| / \tau)$ with decay constant $\tau = 3600\text{s}$.
+    \item \textbf{Outlet Overlap}: $\phi_\text{out}(a_i, a_j) = \mathbb{1}[s_i = s_j] \in \{0, 1\}$.
+\end{itemize}
+
+\textit{Empirical Note (DEC-012)}: Because MultiFC and Emergent do not provide reliable article-level publication timestamps, $\phi_\text{tmp}$ defaulted to the neutral maximum-uncertainty value $0.5$. The proxy thus evaluated semantic and outlet redundancy.
+
+The article-level independence weight $w_i$ and normalized weight $\bar{w}_i$ are:
+\begin{equation}
+w_i = \max\left(1 - \max_{j < i} \phi(a_j, a_i), \; \epsilon\right), \quad \epsilon = 0.01
+\end{equation}
+\begin{equation}
+\bar{w}_i = \frac{w_i}{\sum_{k=1}^N w_k}, \quad \sum_{i=1}^N \bar{w}_i = 1.0
+\end{equation}
+
+\subsection{Module M4: NLI-Based Contradiction Detection}
+To detect cross-source narrative conflict, we extract the top-3 claim-relevant sentences $\mathcal{S}_i$ from each article $a_i$ using SBERT cosine similarity to $\hat{\mathbf{e}}_c$. For every ordered article pair $(a_i, a_j)$, sentence pairs are evaluated by a frozen DeBERTa-v3-large NLI cross-encoder~\cite{he2020deberta}:
+\begin{equation}
+k_{ij} = \max_{\sigma \in \mathcal{S}_i, \rho \in \mathcal{S}_j} P(\text{contradiction} \mid \sigma, \rho) \in [0, 1]
+\end{equation}
+Mean symmetrization is applied: $\tilde{K}_{ij} = \frac{1}{2}(k_{ij} + k_{ji})$ with $\tilde{K}_{ii} = 0$. The global claim-level contradiction signal $\kappa_c$ is computed as:
+\begin{equation}
+\kappa_c = \frac{2}{N(N-1)} \sum_{i=1}^N \sum_{j=i+1}^N \tilde{K}_{ij} \in [0, 1]
+\end{equation}
+For boundary cases where $N < 2$, $\kappa_c = 0.0$ by definition. Contradiction execution was GPU-accelerated on an NVIDIA GeForce RTX 4050 GPU, requiring 7,907.9 seconds across 1,800 claims (4.393 seconds/claim average).
+
+\subsection{Module M5: Independence-Weighted Evidence Aggregation}
+Relevance attention scores $r_i$ are computed via scaled dot-product attention without learned projection weights:
+\begin{equation}
+r_i = \frac{\exp(\mathbf{h}_c^\top \mathbf{h}_i / \sqrt{d_h})}{\sum_{j=1}^N \exp(\mathbf{h}_c^\top \mathbf{h}_j / \sqrt{d_h})}, \quad d_h = 768
+\end{equation}
+Relevance scores are modulated by independence weights $\bar{w}_i$:
+\begin{equation}
+\tilde{a}_i = \frac{r_i \cdot \bar{w}_i}{\sum_{j=1}^N r_j \cdot \bar{w}_j}
+\end{equation}
+The aggregated evidence representation is $\mathbf{z}_\text{ev} = \sum_{i=1}^N \tilde{a}_i \mathbf{h}_i$. The full feature vector $\mathbf{z} \in \mathbb{R}^{1539}$ fed to the classifier is:
+\begin{equation}
+\mathbf{z} = [\mathbf{h}_c \;\|\; \mathbf{z}_\text{ev} \;\|\; \kappa_c \;\|\; \text{std}(\tilde{\mathbf{a}}) \;\|\; N/N_\text{max}] \in \mathbb{R}^{2d_h + 3}
+\end{equation}
+where $\text{std}(\tilde{\mathbf{a}})$ is the population standard deviation of attention weights and $N/N_\text{max}$ ($N_\text{max}=10$) normalizes evidence richness.
+
+\subsection{Module M6: Credibility Head and Regularization}
+A two-layer MLP ($1539 \rightarrow 256 \rightarrow 1$) with GELU activation maps $\mathbf{z}$ to raw credibility score $\hat{y} \in [0, 1]$.
+For the full proposed system ($A_5$), an independence consistency regularizer is added to the binary cross-entropy loss:
+\begin{equation}
+\mathcal{L} = \mathcal{L}_\text{BCE} + \nu \cdot \mathcal{L}_\text{ind}, \quad \mathcal{L}_\text{ind} = \frac{1}{N} \sum_{i=1}^N \tilde{a}_i (1 - w_i)
+\end{equation}
+where $\nu = 0.05$. Minimizing $\mathcal{L}_\text{ind}$ penalizes placing high attention weight $\tilde{a}_i$ on articles with low raw independence $w_i$.

@@ -1,0 +1,365 @@
+{
+  "title": "AI-Based News Credibility Assessment: Final Experimental Report",
+  "date": "2026-09-01",
+  "dataset_summary": {
+    "total_claims": 1800,
+    "multi_source_claims": 1776,
+    "split_counts": {
+      "train": 1065,
+      "val": 355,
+      "test": 356
+    }
+  },
+  "training_configuration": {
+    "model_architecture": "MLP(input_dim -> 256 -> 1), GELU, Sigmoid",
+    "optimizer": "AdamW(lr=1e-4, weight_decay=0.01)",
+    "batch_size": 16,
+    "max_epochs": 10,
+    "patience": 3,
+    "frozen_encoders": [
+      "roberta-base",
+      "all-mpnet-base-v2",
+      "cross-encoder/nli-deberta-v3-large"
+    ],
+    "random_seed": 42
+  },
+  "ablation_results": {
+    "A0": {
+      "ablation": "A0",
+      "input_dim": 768,
+      "temperature_T": 0.7751,
+      "metrics": {
+        "accuracy": 0.6426,
+        "accuracy_ci_95": [
+          0.5916,
+          0.6937
+        ],
+        "macro_f1": 0.6088,
+        "macro_f1_ci_95": [
+          0.5546,
+          0.6622
+        ],
+        "auc_roc": 0.6977,
+        "auc_roc_ci_95": [
+          0.6396,
+          0.7533
+        ],
+        "ece_raw": 0.0618,
+        "ece_cal": 0.0578,
+        "ece_cal_ci_95": [
+          0.034,
+          0.1107
+        ],
+        "brier_raw": 0.2245,
+        "brier_cal": 0.2208,
+        "brier_cal_ci_95": [
+          0.2092,
+          0.2326
+        ]
+      }
+    },
+    "A1": {
+      "ablation": "A1",
+      "input_dim": 1539,
+      "temperature_T": 0.5692,
+      "metrics": {
+        "accuracy": 0.6547,
+        "accuracy_ci_95": [
+          0.6036,
+          0.7057
+        ],
+        "macro_f1": 0.6387,
+        "macro_f1_ci_95": [
+          0.5863,
+          0.6891
+        ],
+        "auc_roc": 0.6951,
+        "auc_roc_ci_95": [
+          0.6373,
+          0.7528
+        ],
+        "ece_raw": 0.0897,
+        "ece_cal": 0.0604,
+        "ece_cal_ci_95": [
+          0.0411,
+          0.1184
+        ],
+        "brier_raw": 0.2277,
+        "brier_cal": 0.219,
+        "brier_cal_ci_95": [
+          0.2065,
+          0.2316
+        ]
+      }
+    },
+    "A2": {
+      "ablation": "A2",
+      "input_dim": 1539,
+      "temperature_T": 0.5683,
+      "metrics": {
+        "accuracy": 0.6486,
+        "accuracy_ci_95": [
+          0.5976,
+          0.6968
+        ],
+        "macro_f1": 0.6324,
+        "macro_f1_ci_95": [
+          0.5795,
+          0.6827
+        ],
+        "auc_roc": 0.6955,
+        "auc_roc_ci_95": [
+          0.6378,
+          0.7531
+        ],
+        "ece_raw": 0.0838,
+        "ece_cal": 0.0628,
+        "ece_cal_ci_95": [
+          0.0424,
+          0.1195
+        ],
+        "brier_raw": 0.2277,
+        "brier_cal": 0.219,
+        "brier_cal_ci_95": [
+          0.2065,
+          0.2316
+        ]
+      }
+    },
+    "A3": {
+      "ablation": "A3",
+      "input_dim": 1539,
+      "temperature_T": 0.5596,
+      "metrics": {
+        "accuracy": 0.6486,
+        "accuracy_ci_95": [
+          0.5976,
+          0.6997
+        ],
+        "macro_f1": 0.6324,
+        "macro_f1_ci_95": [
+          0.5799,
+          0.6835
+        ],
+        "auc_roc": 0.6972,
+        "auc_roc_ci_95": [
+          0.6397,
+          0.7546
+        ],
+        "ece_raw": 0.0836,
+        "ece_cal": 0.0596,
+        "ece_cal_ci_95": [
+          0.0423,
+          0.119
+        ],
+        "brier_raw": 0.2275,
+        "brier_cal": 0.2184,
+        "brier_cal_ci_95": [
+          0.2057,
+          0.2311
+        ]
+      }
+    },
+    "A4": {
+      "ablation": "A4",
+      "input_dim": 1539,
+      "temperature_T": 0.5673,
+      "metrics": {
+        "accuracy": 0.6517,
+        "accuracy_ci_95": [
+          0.6006,
+          0.7027
+        ],
+        "macro_f1": 0.6351,
+        "macro_f1_ci_95": [
+          0.5824,
+          0.6854
+        ],
+        "auc_roc": 0.6961,
+        "auc_roc_ci_95": [
+          0.6388,
+          0.7539
+        ],
+        "ece_raw": 0.0869,
+        "ece_cal": 0.0636,
+        "ece_cal_ci_95": [
+          0.044,
+          0.1213
+        ],
+        "brier_raw": 0.2277,
+        "brier_cal": 0.2189,
+        "brier_cal_ci_95": [
+          0.2064,
+          0.2315
+        ]
+      }
+    },
+    "A4b": {
+      "ablation": "A4b",
+      "input_dim": 1539,
+      "temperature_T": 0.5589,
+      "metrics": {
+        "accuracy": 0.6517,
+        "accuracy_ci_95": [
+          0.6006,
+          0.7027
+        ],
+        "macro_f1": 0.6351,
+        "macro_f1_ci_95": [
+          0.5826,
+          0.6858
+        ],
+        "auc_roc": 0.6978,
+        "auc_roc_ci_95": [
+          0.6405,
+          0.755
+        ],
+        "ece_raw": 0.0867,
+        "ece_cal": 0.058,
+        "ece_cal_ci_95": [
+          0.0413,
+          0.1181
+        ],
+        "brier_raw": 0.2274,
+        "brier_cal": 0.2183,
+        "brier_cal_ci_95": [
+          0.2057,
+          0.231
+        ]
+      }
+    },
+    "A5": {
+      "ablation": "A5",
+      "input_dim": 1539,
+      "temperature_T": 0.5589,
+      "metrics": {
+        "accuracy": 0.6517,
+        "accuracy_ci_95": [
+          0.6006,
+          0.7027
+        ],
+        "macro_f1": 0.6351,
+        "macro_f1_ci_95": [
+          0.5826,
+          0.6858
+        ],
+        "auc_roc": 0.6978,
+        "auc_roc_ci_95": [
+          0.6405,
+          0.755
+        ],
+        "ece_raw": 0.0867,
+        "ece_cal": 0.058,
+        "ece_cal_ci_95": [
+          0.0413,
+          0.1181
+        ],
+        "brier_raw": 0.2274,
+        "brier_cal": 0.2183,
+        "brier_cal_ci_95": [
+          0.2057,
+          0.231
+        ]
+      }
+    }
+  },
+  "statistical_tests": {
+    "T1": {
+      "comparison": "A0 vs A1",
+      "description": "T1: Does multi-source evidence help over claim-only?",
+      "accuracy_a": 0.6426,
+      "accuracy_b": 0.6547,
+      "mcnemar": {
+        "b": 4,
+        "c": 32,
+        "statistic": 20.25,
+        "p_value": 6.795346249477419e-06,
+        "test_type": "chi_squared"
+      },
+      "cohens_h": 0.0252,
+      "p_corrected_threshold": 0.0083,
+      "significant_after_bonferroni": true
+    },
+    "T2": {
+      "comparison": "A1 vs A2",
+      "description": "T2: Does relevance attention help over uniform aggregation?",
+      "accuracy_a": 0.6547,
+      "accuracy_b": 0.6486,
+      "mcnemar": {
+        "b": 1,
+        "c": 1,
+        "statistic": 2.0,
+        "p_value": 1.0,
+        "test_type": "exact_binomial"
+      },
+      "cohens_h": 0.0126,
+      "p_corrected_threshold": 0.0083,
+      "significant_after_bonferroni": false
+    },
+    "T3": {
+      "comparison": "A2 vs A3",
+      "description": "T3: Does contradiction signal help over relevance-only? (H2)",
+      "accuracy_a": 0.6486,
+      "accuracy_b": 0.6486,
+      "mcnemar": {
+        "b": 1,
+        "c": 1,
+        "statistic": 2.0,
+        "p_value": 1.0,
+        "test_type": "exact_binomial"
+      },
+      "cohens_h": 0.0,
+      "p_corrected_threshold": 0.0083,
+      "significant_after_bonferroni": false
+    },
+    "T4": {
+      "comparison": "A2 vs A4",
+      "description": "T4: Does independence weighting help over relevance-only? (H1, primary)",
+      "accuracy_a": 0.6486,
+      "accuracy_b": 0.6517,
+      "mcnemar": {
+        "b": 2,
+        "c": 1,
+        "statistic": 3.0,
+        "p_value": 1.0,
+        "test_type": "exact_binomial"
+      },
+      "cohens_h": 0.0063,
+      "p_corrected_threshold": 0.0083,
+      "significant_after_bonferroni": false
+    },
+    "T5": {
+      "comparison": "A4 vs A4b",
+      "description": "T5: Does adding contradiction to independence-weighted system help?",
+      "accuracy_a": 0.6517,
+      "accuracy_b": 0.6517,
+      "mcnemar": {
+        "b": 1,
+        "c": 1,
+        "statistic": 2.0,
+        "p_value": 1.0,
+        "test_type": "exact_binomial"
+      },
+      "cohens_h": 0.0,
+      "p_corrected_threshold": 0.0083,
+      "significant_after_bonferroni": false
+    },
+    "T6": {
+      "comparison": "A4b vs A5",
+      "description": "T6: Does L_ind regularizer improve A4b?",
+      "accuracy_a": 0.6517,
+      "accuracy_b": 0.6517,
+      "mcnemar": {
+        "b": 0,
+        "c": 0,
+        "statistic": 0.0,
+        "p_value": 1.0,
+        "test_type": "exact"
+      },
+      "cohens_h": 0.0,
+      "p_corrected_threshold": 0.0083,
+      "significant_after_bonferroni": false
+    }
+  },
+  "total_runtime_seconds": 212.16
+}
